@@ -1,6 +1,6 @@
 ### Mac OSX compilation
 ## hvtkm HPX+VTKM
-
+```
 cmake
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
@@ -20,3 +20,4 @@ cmake
  -DVTKm_ENABLE_CUDA:BOOL=ON \
  -DVTKm_ENABLE_HPX:BOOL=ON \
  ~/src/hvtkm
+```
