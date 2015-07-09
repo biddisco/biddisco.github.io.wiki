@@ -1,0 +1,99 @@
+# Daint
+### ParaView
+Generate list of plugin setting from cmake cache file
+```
+grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g' | sed 's/FALSE/OFF/g'
+```
+```
+# modules we want 
+module load cudatoolkit
+module unload PrgEnv-cray
+module load PrgEnv-gnu
+module swap craype/2.2.0
+module swap cray-libsci/13.0.1
+module swap cray-mpich/7.0.3
+module load cmake
+module load viz
+
+# compiler wrapper makes MPI easier, CMake will pick this up
+export CC=/opt/cray/craype/default/bin/cc
+export CXX=/opt/cray/craype/default/bin/CC
+
+cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DPARAVIEW_ENABLE_PYTHON:BOOL=OFF \
+ -DPARAVIEW_USE_MPI:BOOL=ON \
+ -DPARAVIEW_BUILD_QT_GUI:BOOL=OFF \
+ -DBUILD_TESTING:BOOL=OFF \
+ -DOPENGL_INCLUDE_DIR:PATH=/opt/cray/nvidia/default/include \
+ -DOPENGL_gl_LIBRARY:FILEPATH=/opt/cray/nvidia/default/lib64/libGL.so \
+ -DPARAVIEW_BUILD_PLUGIN_AdiosReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_AnalyzeNIfTIIO:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_ArrowGlyph:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_CGNSReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_EyeDomeLighting:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_ForceTime:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_GMVReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_GeodesicMeasurement:BOOL=TRUE \
+ -DPARAVIEW_BUILD_PLUGIN_H5PartReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_InSituExodus:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_MantaView:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_Moments:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_Nektar:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_NonOrthogonalSource:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_PacMan:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_PointSprite:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_PrismPlugin:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_QuadView:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_RGBZView:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SLACTools:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SciberQuestToolKit:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SierraPlotTools:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_StreamingParticles:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SurfaceLIC:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_UncertaintyRendering:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_VaporPlugin:BOOL=OFF \
+ /scratch/daint/biddisco/src/paraview
+```
+### BBP-pv
+```
+cmake \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCUDA_NVCC_FLAGS=-std=c++11 \
+ -DCUDA_PROPAGATE_HOST_FLAGS=OFF \
+ -DCMAKE_OSX_ARCHITECTURES=x86_64 \
+ -DBUILDYARD_DISABLED=ON \
+ -DDISABLE_BUILDYARD=ON \
+ -DBBP_SDK_JAVA=OFF \
+ -DBBP_SDK_PYTHON=OFF \
+ -DSUBPROJECT_BBPSDK:BOOL=ON \
+ -DSUBPROJECT_BBPTestData:BOOL=OFF \
+ -DSUBPROJECT_Brion:BOOL=ON \
+ -DSUBPROJECT_Collage:BOOL=OFF \
+ -DSUBPROJECT_DSM-Manager:BOOL=ON \
+ -DSUBPROJECT_FlatBuffers:BOOL=OFF \
+ -DSUBPROJECT_Lunchbox:BOOL=ON \
+ -DSUBPROJECT_codash:BOOL=OFF \
+ -DSUBPROJECT_dash:BOOL=OFF \
+ -DSUBPROJECT_pv_bbp:BOOL=ON \
+ -DSUBPROJECT_pv_cuda_piston:BOOL=ON \
+ -DSUBPROJECT_pv_meshless:BOOL=ON \
+ -DSUBPROJECT_pv_splotch:BOOL=ON \
+ -DSUBPROJECT_pv_zoltan:BOOL=ON \
+ -DSUBPROJECT_vmmlib:BOOL=ON \
+ -DSUBPROJECT_zeq:BOOL=OFF \
+ -DPV_CUDA_PISTON_USE_BOOST_TUPLE=OFF \
+ -DPV_CUDA_PISTON_BUILD_REPRESENTATION=ON \
+ -DPV_MESHLESS_USE_HDF5=ON \
+ -DPV_MESHLESS_USE_OPENMP=ON \
+ -DPV_SPLOTCH_DISABLE_READERS=ON \
+ -DPV_SPLOTCH_USE_CUDA=ON \
+ -DPV_SPLOTCH_USE_OPENMP=OFF \
+ -DParaView_DIR=/scratch/daint/biddisco/build/pv4 \
+ -DH5FDdsm_DIR:PATH=/users/biddisco/apps/daint/h5fddsm/share/cmake/h5fddsm \
+ -DHDF5_DIR=/users/biddisco/apps/daint/hdf5_1_8_cmake/share/cmake/hdf5 \
+ -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482/ \
+ -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include\
+ -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
+ /project/csvis/biddisco/src/bbp-pv
+``` 
