@@ -1,4 +1,4 @@
-# Mac OSX compilation
+# Mac OSX
 
 ### Boost
 ```
