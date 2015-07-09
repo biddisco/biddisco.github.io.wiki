@@ -5,3 +5,7 @@
 [[daint]]
 
 [[brisi]]
+
+[[windows]]
+
+[[Raspberry Pi]]
