@@ -43,13 +43,15 @@ cmake \
 ### Spin glass master project
 ```
 cmake \
--DCMAKE_BUILD_TYPE=Debug \
--DHWLOC_ROOT=~/apps/hwloc-1.9.1\
--DBOOST_ROOT=/Users/biddisco/apps/boost-1_57_0 \
--DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_57_0/include/boost-1_57 \ -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_57_0/lib \
--DBoost_COMPILER=-xgcc42 \
--DHPX_DIR=/Users/biddisco/build/hpx/lib/cmake/hpx  \
-~/src/spin_glass_solver
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_CXX_FLAGS="-std=c++11" \
+ -DHWLOC_ROOT=/Users/biddisco/apps/hwloc-1.9.1 \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost-1_57_0 \
+ -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_57_0/include/boost-1_57 \
+ -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_57_0/lib \
+ -DBoost_COMPILER=-xgcc42 \
+ -Dspin_glass_solver_SKIP_FIND=ON 
+ ~/src/spin_master
 ```
 
 ### ParaView
