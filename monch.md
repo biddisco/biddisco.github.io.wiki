@@ -28,3 +28,7 @@ compile MongoDB using scons
 ```
 ~/apps/monch/scons/bin/scons all --prefix=/users/biddisco/apps/monch/mongodb-r3.03 --cxx=/mnt/lnec/biddisco/build/g++wrapper --cc=/mnt/lnec/biddisco/build/gccwrapper --config=force
 ```
+#Spin glass master project
+```
+
+```
