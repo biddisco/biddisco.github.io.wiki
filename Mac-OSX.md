@@ -104,12 +104,12 @@ cmake \
  -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/hvtkm \
  -DHPX_WITH_PARCELPORT_MPI=OFF \
  -DHPX_WITH_PARCELPORT_TCP=ON \
- -DHPX_WITH_TESTS:BOOL=OFF 
+ -DHPX_WITH_TESTS:BOOL=OFF \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_EXAMPLES:BOOL=OFF \
  -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc-1.9.1 \
  -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc-1.9.1/include \
  -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc-1.9.1/lib/libhwloc.dylib \
- -DHPX_BUILD_TESTS_EXTERNAL_BUILD=OFF \
  -DBOOST_ROOT=/Users/biddisco/apps/boost-1_57_0 \
  -DBoost_COMPILER=-xgcc42 \
  -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
