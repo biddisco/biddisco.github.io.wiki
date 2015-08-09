@@ -1,13 +1,14 @@
 # bbpviz1
 ### HPX
+```
 cmake \
 -DCMAKE_CXX_FLAGS=-std=c++11 \
 -DCMAKE_BUILD_TYPE=Debug \
 -DHPX_WITH_GENERIC_CONTEXT_COROUTINES:BOOL=OFF \
 -DHPX_WITH_MALLOC=system \
--DHPX_WITH_HWLOC=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/hwloc-1.8.1 \
+-DHPX_WITH_HWLOC=ON \
 -DBOOST_ROOT=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost_1_56_0 \
--DHWLOC_ROOT=/gpfs/bbp.cscs.ch/home/biddisco/apps/gcc-4.8.2/hwloc-1.8.1 \
+-DHWLOC_ROOT=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/hwloc-1.10.1 \
 -DHPX_WITH_PARCELPORT_VERBS:BOOL=ON \
 -DHPX_PARCELPORT_VERBS_DEVICE:STRING=mlx4_0 \
 -DHPX_PARCELPORT_VERBS_INTERFACE:STRING=ib0 \
@@ -17,3 +18,4 @@ cmake \
 -DRDMAHELPER_WITH_LOGGING:BOOL=ON \
 -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
 -DBoost_DEBUG=ON ~/src/hpx
+```
