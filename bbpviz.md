@@ -25,3 +25,8 @@ To work around cpubind issues with hwloc, make sure nodes are allocated fully by
 salloc -N 2 --cpus-per-task=16 --account=proj11 --partition=test
 srun --tasks-per-node=1 -n 2 bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16
 ```
+### Testing from nodes individually
+```
+bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16 --hpx:localities 2 --hpx:nodes bbpviz008 bbpviz009 --hpx:endnodes --hpx:node 0
+bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16 --hpx:localities 2 --hpx:nodes bbpviz008 bbpviz009 --hpx:endnodes --hpx:node 1
+```
