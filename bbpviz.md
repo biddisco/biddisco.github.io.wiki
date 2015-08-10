@@ -19,3 +19,9 @@ cmake \
 -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
 -DBoost_DEBUG=ON ~/src/hpx
 ```
+### Testing network_storage
+To work around cpubind issues with hwloc, make sure nodes are allocated fully by specifying --cpus-per-task=16 to get all cores on each node exclusively.
+```
+salloc -N 2 --cpus-per-task=16 --account=proj11 --partition=test
+srun --tasks-per-node=1 -n 2 bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16
+```
