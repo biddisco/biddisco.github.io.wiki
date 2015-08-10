@@ -22,11 +22,14 @@ cmake \
 ### Testing network_storage
 To work around cpubind issues with hwloc, make sure nodes are allocated fully by specifying --cpus-per-task=16 to get all cores on each node exclusively.
 ```
-salloc -N 2 --cpus-per-task=16 --account=proj11 --partition=test
+salloc -N 2 --cpus-per-task=16 --account=proj11 --partition=test --time=04:00:00
 srun --tasks-per-node=1 -n 2 bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16
 ```
 ### Testing from nodes individually
 ```
 bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16 --hpx:localities 2 --hpx:nodes bbpviz008 bbpviz009 --hpx:endnodes --hpx:node 0
 bin/network_storage -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --transferKB=16 --localMB=1024 --hpx:threads=16 --hpx:localities 2 --hpx:nodes bbpviz008 bbpviz009 --hpx:endnodes --hpx:node 1
+```
+```bash
+/gpfs/bbp.cscs.ch/home/biddisco/src/python-hostlist/hostlist -e $(squeue -o "%.8u %N" | awk '/biddisco/ {print $2'})
 ```
