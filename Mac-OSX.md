@@ -2,25 +2,29 @@
 
 ### Boost
 ```
-./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_56_0
-/b2 cxxflags="-stdlib=libstdc++" linkflags="-stdlib=libstdc++" --prefix=/Users/biddisco/apps/boost-1_56_0 --layout=versioned threading=multi link=shared variant=release address-model=64 -j8 install
+./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_59_0
+./b2 cxxflags="-std=c++11" --prefix=/Users/biddisco/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release address-model=64 -j8 install
 ```
-
+### HWLoc
+```
+./configure --prefix=/Users/biddisco/apps/hwloc-1.10.1
+make -j8 install
+```
 ### hpx
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/hpx \
- -DHWLOC_ROOT=~/apps/hwloc-1.9.1/ \
- -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.9.1/lib/libhwloc.dylib \
- -DHWLOC_LIBRARY=~/apps/hwloc-1.9.1/lib/libhwloc.dylib \
+ -DHWLOC_ROOT=/Users/biddisco/apps/hwloc-1.10.1 \
+ -DHWLOC_INCLUDE_DIR=/Users/biddisco/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DHWLOC_LIBRARY=/Users/biddisco/apps/hwloc-1.10.1/lib/libhwloc.dylib \
  -DHPX_WITH_PARCELPORT_MPI=ON \
  -DHPX_WITH_PARCELPORT_TCP=OFF \
  -DHPX_BUILD_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_EXAMPLES=OFF \
- -DBOOST_ROOT=/Users/biddisco/apps/boost-1_57_0 \
- -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_57_0/include/boost-1_57 \
- -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_57_0/lib \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
+ -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib \
  -DBoost_COMPILER=-xgcc42 \
  ~/src/hpx
 ```
@@ -107,10 +111,10 @@ cmake \
  -DHPX_WITH_TESTS:BOOL=OFF \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_EXAMPLES:BOOL=OFF \
- -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc-1.9.1 \
- -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc-1.9.1/include \
- -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc-1.9.1/lib/libhwloc.dylib \
- -DBOOST_ROOT=/Users/biddisco/apps/boost-1_57_0 \
+ -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc-1.10.1 \
+ -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc-1.10.1/include \
+ -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
  -DBoost_COMPILER=-xgcc42 \
  -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
  -DCUDA_NVCC_FLAGS:STRING="-gencode=arch=compute_20,code=compute_20;-std=c++11;-D_HAS_CPP0X" \
