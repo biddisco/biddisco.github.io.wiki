@@ -73,9 +73,19 @@ cmake
  ~/src/paraview
 
 cmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL=ON -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0/ -DBUILD_TESTING:BOOL=OFF -DPARAVIEW_QT_VERSION:STRING=5 ~/src/paraview
+
+ccmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL=ON -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0/ -DBUILD_TESTING:BOOL=OFF -DPARAVIEW_QT_VERSION:STRING=5 -DVTK_USE_SYSTEM_HDF5:BOOL=ON -DHDF5_DIR=~/apps/hdf5_1_8_cmake/share/cmake/hdf5  ~/src/paraview
 ```
 
 ### bbp-pv
+
+Fixing various python generation problems
+```
+python /Users/biddisco/src/bbp-pv/ZeroBuf/zerobuf/share/zerobuf/CMake/../../../bin/zerobufCxx.py -o /Users/biddisco/build/bbp/ZeroBuf/include/zerobuf/render /Users/biddisco/src/bbp-pv/ZeroBuf/zerobuf/render/camera.fbs
+python /Users/biddisco/src/bbp-pv/ZeroBuf/zerobuf/share/zerobuf/CMake/../../../bin/zerobufCxx.py -o /Users/biddisco/build/bbp/ZeroBuf/tests /Users/biddisco/src/bbp-pv/ZeroBuf/tests/testSchema.fbs
+python /Users/biddisco/build/bbp/ZeroBuf/share/ZeroBuf/CMake/../../../bin/zerobufCxx.py -o /Users/biddisco/build/bbp/zeq/tests /Users/biddisco/src/bbp-pv/zeq/tests/../zeq/detail/echo.fbs
+```
+
 ```
 # splotch needs -D_HAS_CPP0X for cuda compilation
 cmake \
