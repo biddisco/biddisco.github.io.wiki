@@ -71,6 +71,8 @@ cmake
  -DMPI_C_COMPILER:STRING=/Users/biddisco/apps/mpich-3.1/bin/mpi-g++ \
  -DMPI_FOUND:BOOL=On \
  ~/src/paraview
+
+cmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL=ON -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0/ -DBUILD_TESTING:BOOL=OFF -DPARAVIEW_QT_VERSION:STRING=5 ~/src/paraview
 ```
 
 ### bbp-pv
