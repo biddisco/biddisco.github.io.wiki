@@ -1,5 +1,9 @@
 # Mac OSX
-
+##
+Fetch the subproject settings and make them into a cmake string
+```
+grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
+```
 ### Boost
 ```
 ./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_59_0
