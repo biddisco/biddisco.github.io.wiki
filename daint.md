@@ -1,5 +1,5 @@
 # Daint
-### HWloc
+### hwloc
 ```
 ./configure --prefix=/users/biddisco/apps/daint/hwloc-1.10.1
 ```
