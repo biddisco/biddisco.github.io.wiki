@@ -3,6 +3,10 @@
 ```
 ./configure --prefix=/users/biddisco/apps/daint/hwloc-1.10.1
 ```
+### jemalloc
+```
+./configure --prefix=/users/biddisco/apps/daint/jemalloc-4.0.1
+```
 ### HPX
 ```
 cmake \
