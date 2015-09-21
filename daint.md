@@ -5,7 +5,17 @@
 ```
 ### HPX
 ```
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-std=c++11 -DHPX_WITH_MALLOC=system -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib -DHPX_WITH_HWLOC:BOOL=ON -DHPX_WITH_PARCELPORT_MPI:BOOL=ON -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.10.1 /project/csvis/biddisco/src/hpx
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DHPX_WITH_MALLOC=system \
+ -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
+ -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
+ -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.10.1 \
+ /project/csvis/biddisco/src/hpx
 ```
 
 ### ParaView
