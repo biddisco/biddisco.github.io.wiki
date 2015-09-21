@@ -13,6 +13,9 @@ cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DHPX_WITH_MALLOC=system \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/home/biddisco/apps/daint/jemalloc-4.0.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/home/biddisco/apps/daint/jemalloc-4.0.1/lib/libjemalloc.so \
  -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
  -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
  -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
