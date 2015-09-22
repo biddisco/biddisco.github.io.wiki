@@ -7,6 +7,7 @@ grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ 
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
+ -DBUILD_TESTING=OFF \
  -DPARAVIEW_QT_VERSION:STRING=5 \
  -DPARAVIEW_USE_MPI=ON \
  -DHDF5_DIR:PATH=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/hdf5_1_8_cmake/share/cmake/hdf5 \
