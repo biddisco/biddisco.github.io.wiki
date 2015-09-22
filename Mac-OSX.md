@@ -101,7 +101,7 @@ xcmake -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0 -DCMAKE_CXX_FLAGS=
 ```
 ## 2-Madrid
 ```
-cmake -DCMAKE_CXX_FLAGS="-std=c++11" -DCMAKE_OSX_ARCHITECTURES=x86_64 -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5 -DH5FDdsm_DIR=/Users/biddisco/apps/h5fddsm/share/cmake/h5fddsm -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0  -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59/  -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib  -DBoost_COMPILER=-xgcc42 -DCUDA_NVCC_FLAGS="-gencode=arch=compute_20,code=compute_20 -std=c++11 -D_HAS_CPP0X" -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/ -DParaView_DIR=/Users/biddisco/build/pv4 ~/src/madrid/
+cmake -DCMAKE_CXX_FLAGS="-std=c++11" -DCMAKE_OSX_ARCHITECTURES=x86_64 -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5 -DH5FDdsm_DIR=/Users/biddisco/apps/h5fddsm/share/cmake/h5fddsm -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0  -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59/  -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib  -DBoost_COMPILER=-xgcc42 -DCUDA_NVCC_FLAGS="-gencode=arch=compute_20,code=compute_20 -std=c++11 -D_HAS_CPP0X" -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/ -DParaView_DIR=/Users/biddisco/build/pv4 ~/src/madrid/
 ```
 ```
 # splotch needs -D_HAS_CPP0X for cuda compilation
