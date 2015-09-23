@@ -2,7 +2,10 @@
 ### ParaView
 Disable all plugins
 ```
-grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g' | sed 's/TRUE/FALSE/g'
+grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt \
+  | sed 's/^/ -D/g' \
+  | sed 's/$/ \\/g' \
+  | sed 's/TRUE/FALSE/g'
 ```
 ```
 cmake \
