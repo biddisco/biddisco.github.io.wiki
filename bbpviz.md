@@ -1,4 +1,8 @@
 # bbpviz1
+### Boost
+./bootstrap.sh --with-python=python3.4 --prefix=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost-1_59_0
+./b2 cxxflags="-std=c++11" --prefix=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost-1_59_0 --layout=versioned threading=multi link=shared variant=debug,release address-model=64 -j8 install
+
 ### ParaView
 Disable all plugins
 ```
