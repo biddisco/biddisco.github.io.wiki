@@ -11,7 +11,7 @@ grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
 ```
 Then to build python support
 ```
-./b2 --with-python include=/usr/local/Cellar/python3/3.4.2_1/Frameworks/Python.framework/Versions/3.4/include  cxxflags="-std=c++11" --prefix=/Users/biddisco/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 --with-python include=/usr/local/Cellar/python3/3.4.2_1/Frameworks/Python.framework/Versions/3.4/include/python3.4m/  cxxflags="-std=c++11" --prefix=/Users/biddisco/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 ### HWLoc
 ```
