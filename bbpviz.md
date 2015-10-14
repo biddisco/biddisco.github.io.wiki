@@ -55,7 +55,10 @@ cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DBUILD_TESTING=OFF \
  -DHDF5_DIR:PATH=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/hdf5_1_8_cmake/share/cmake/hdf5 \
- -DCMAKE_CXX_FLAGS="-std=c++11" \
+ -DCMAKE_CXX_FLAGS="-std=c++11 -fPIC" \
+ -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
+ -DCUDA_SEPARABLE_COMPILATION:BOOL=OFF \
+ -DPV_SPLOTCH_USE_CUDA:BOOL=ON \
  -DBOOST_ROOT=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost-1_59_0 \
  -DBoost_INCLUDE_DIR=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost-1_59_0/include/boost-1_59 \
  -DBoost_LIBRARY_DIR=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/boost-1_59_0/lib/ \
