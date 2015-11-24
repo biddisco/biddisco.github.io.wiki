@@ -25,3 +25,7 @@ cmake \
  -DTBB_LIBRARY_RELEASE:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb.so \
  ~/src/hvtkm/
 ```
+### FastCodeML
+```
+cmake -DUSE_HPX:BOOL=ON -DUSE_MPI:BOOL=OFF -DUSE_OPENMP:BOOL=OFF -DINCLUDE_DIR_NLOPT=~/apps/nlopt-2.4.2/include/ -DLINK_DIR_NLOPT=~/apps/nlopt-2.4.2/lib/  -DBOOST_ROOT=/users/biddisco/apps/boost-1_57_0 -DBoost_COMPILER=-gcc48  -DBoost_LIB_PREFIX:CACHE:STRING=lib  -DBoost_DEBUG=OFF -DHPX_IGNORE_COMPILER_COMPATIBILITY=ON -DLINK_DIR_LAPACK=/cm/shared/apps/lapack/gcc/64/3.5.0 -DLINK_DIR_BLAS=/cm/shared/apps/blas/gcc/1/lib64 -DCMAKE_EXE_LINKER_FLAGS="-llapack -lblas" ~/src/fastcodeml/
+```
