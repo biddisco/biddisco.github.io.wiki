@@ -169,5 +169,11 @@ cmake \
 ```
 ### pv-zoltan
 ```
-cmake -DParaView_DIR=~/build/pv4 -DQt5_DIR=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5 -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/qhelpgenerator -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/xmlpatterns -DTrilinos_ASSERT_MISSING_PACKAGES=OFF ~/src/pv-zoltan/
+cmake \
+ -DParaView_DIR=~/build/pv4 \
+ -DMPIEXEC_MAX_NUMPROCS:STRING=4 \
+ -DQt5_DIR=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5 \
+ -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/qhelpgenerator \
+ -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/xmlpatterns \
+ ~/src/pv-zoltan/
 ```
