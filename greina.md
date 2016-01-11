@@ -2,8 +2,8 @@
 
 ### compiler module doesn't set these, so CMake chokes
 ```
-export CC=/cm/shared/apps/gcc/4.8.4/bin/gcc
-export CXX=/cm/shared/apps/gcc/4.8.4/bin/g++
+export CC=/cm/shared/apps/gcc/5.1.0/bin/gcc
+export CXX=/cm/shared/apps/gcc/5.1.0/bin/g++
 ```
 
 ### hvtkm
