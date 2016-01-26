@@ -29,3 +29,22 @@ cmake \
 ```
 cmake -DUSE_HPX:BOOL=ON -DUSE_MPI:BOOL=OFF -DUSE_OPENMP:BOOL=OFF -DINCLUDE_DIR_NLOPT=~/apps/nlopt-2.4.2/include/ -DLINK_DIR_NLOPT=~/apps/nlopt-2.4.2/lib/  -DBOOST_ROOT=/users/biddisco/apps/boost-1_57_0 -DBoost_COMPILER=-gcc48  -DBoost_LIB_PREFIX:CACHE:STRING=lib  -DBoost_DEBUG=OFF -DHPX_IGNORE_COMPILER_COMPATIBILITY=ON -DLINK_DIR_LAPACK=/cm/shared/apps/lapack/gcc/64/3.5.0 -DLINK_DIR_BLAS=/cm/shared/apps/blas/gcc/1/lib64 -DCMAKE_EXE_LINKER_FLAGS="-llapack -lblas" ~/src/fastcodeml/
 ```
+### PAPI
+```
+wget http://icl.cs.utk.edu/projects/papi/downloads/papi-5.4.1.tar.gz
+tar -xzf papi-5.4.1.tar.gz
+cd papi-5.4.1
+./configure --prefix=/users/biddisco/apps/papi-5.4.1
+```
+### TAU
+```
+# download the latest TAU release
+wget http://www.cs.uoregon.edu/research/paracomp/tau/tauprofile/dist/tau_latest.tar.gz
+# expand the tar file
+tar -xvzf tau_latest.tar.gz
+cd tau-2.25
+# configure TAU
+./configure -papi=/users/biddisco/apps/papi-5.4.1 -pthread -prefix=/users/biddisco/apps/tau-2.25
+# build
+make -j install
+```
