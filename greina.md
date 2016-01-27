@@ -36,6 +36,13 @@ tar -xzf papi-5.4.1.tar.gz
 cd papi-5.4.1
 ./configure --prefix=/users/biddisco/apps/papi-5.4.1
 ```
+### OTF2 (use 1.2.1 not later 1.5.1 or 2.x)
+```
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-1.2.1.tar.gz
+tar -xzf otf2-1.2.1.tar.gz
+./configure --prefix=/users/biddisco/apps/otf2-1.2.1
+
+```
 ### TAU
 ```
 # download the latest TAU release
@@ -44,7 +51,7 @@ wget http://www.cs.uoregon.edu/research/paracomp/tau/tauprofile/dist/tau_latest.
 tar -xvzf tau_latest.tar.gz
 cd tau-2.25
 # configure TAU
-./configure -papi=/users/biddisco/apps/papi-5.4.1 -pthread -prefix=/users/biddisco/apps/tau-2.25
+./configure -papi=/users/biddisco/apps/papi-5.4.1 -otf=/users/biddisco/apps/otf2-1.2.1 -pthread -prefix=/users/biddisco/apps/tau-2.25 
 # build
 make -j install
 ```
