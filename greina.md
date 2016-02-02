@@ -51,7 +51,7 @@ wget http://www.cs.uoregon.edu/research/paracomp/tau/tauprofile/dist/tau_latest.
 tar -xvzf tau_latest.tar.gz
 cd tau-2.25
 # configure TAU
-./configure -papi=/users/biddisco/apps/papi-5.4.1 -otf=/users/biddisco/apps/otf2-1.2.1 -pthread -prefix=/users/biddisco/apps/tau-2.25 
+./configure -PROFILE -TRACE -pthread -papi=/users/biddisco/apps/papi-5.4.1 -otf=/users/biddisco/apps/otf2-1.2.1 -prefix=/users/biddisco/apps/tau-2.25
 # build
 make -j install
 ```
