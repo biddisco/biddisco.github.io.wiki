@@ -66,7 +66,7 @@ cmake \
  ~/src/spin_master
 ```
 
-### ParaView
+### ParaView 4
 ```
 cmake 
  -DMPI_ROOT:STRING=/Users/biddisco/apps/mpich-3.1 \
@@ -84,7 +84,46 @@ cmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL=
 
 ccmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL=ON -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0/ -DBUILD_TESTING:BOOL=OFF -DPARAVIEW_QT_VERSION:STRING=5 -DVTK_USE_SYSTEM_HDF5:BOOL=ON -DHDF5_DIR=~/apps/hdf5_1_8_cmake/share/cmake/hdf5  ~/src/paraview
 ```
+### ParaView 5
+```
+grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g' | sed 's/FALSE/OFF/g' | sed 's/TRUE/OFF/g'
 
+cmake \
+ -DPARAVIEW_QT_VERSION:STRING=5 \
+ -DQt5_DIR=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5 \
+ -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/qhelpgenerator \
+ -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/xmlpatterns \
+ -DPARAVIEW_USE_MPI:BOOL=ON \
+ -DBUILD_TESTING:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_AcceleratedAlgorithms:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_AdiosReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_AnalyzeNIfTIIO:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_ArrowGlyph:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_CDIReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_EyeDomeLighting:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_ForceTime:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_GMVReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_GeodesicMeasurement:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_H5PartReader:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_InSituExodus:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_MantaView:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_MobileRemoteControl:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_Moments:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_NonOrthogonalSource:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_PacMan:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_PointSprite:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_RGBZView:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SLACTools:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SciberQuestToolKit:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SierraPlotTools:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_StreamingParticles:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_SurfaceLIC:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_ThickenLayeredCells:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_UncertaintyRendering:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_VRPlugin:BOOL=OFF \
+ -DPARAVIEW_BUILD_PLUGIN_VaporPlugin:BOOL=OFF \
+~/src/paraview
+```
 ### bbp-pv
 
 Fixing various python generation problems
@@ -178,7 +217,7 @@ In CLion + ParaView for HPXsplatter
 -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.4.0
 ```
 
-### Trlinos
+### Trilinos
 ```
 cmake \
  -DTrilinos_ASSERT_MISSING_PACKAGES=OFF \
