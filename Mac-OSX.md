@@ -239,3 +239,24 @@ cmake \
  -DDART_TESTING_TIMEOUT=20 \
  ~/src/pv-zoltan/
 ```
+### Ravel (+muster)
+```
+wget http://tu-dresden.de/die_tu_dresden/zentrale_einrichtungen/zih/forschung/projekte/otf/dateien/OTF-1.12.5salmon.tar.gz
+./configure --prefix=/Users/biddisco/apps/otf-1.12.5
+```
+```
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-1.5.1.tar.gz
+./configure --prefix=/Users/biddisco/apps/otf2-1.5.1
+```
+```
+ccmake \
+ -DQt5_DIR=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5 \
+ -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/qhelpgenerator \
+ -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/xmlpatterns \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
+ -DBoost_COMPILER=-xgcc42 \
+ -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib \
+ -DCMAKE_PREFIX_PATH="/Users/biddisco/apps/otf-1.12.5/;/Users/biddisco/apps/otf2-1.5.1/" 
+ ~/src/ravel/
+```
