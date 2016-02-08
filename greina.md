@@ -23,6 +23,7 @@ cmake \
  -DTBB_ROOT=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss \
  -DTBB_LIBRARY_DEBUG:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb_debug.so \
  -DTBB_LIBRARY_RELEASE:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb.so \
+ -DDART_TESTING_TIMEOUT:STRING=45 \
  ~/src/hvtkm/
 ```
 ### FastCodeML
