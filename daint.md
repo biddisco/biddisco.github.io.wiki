@@ -45,9 +45,10 @@ module load viz
 export CC=/opt/cray/craype/default/bin/cc
 export CXX=/opt/cray/craype/default/bin/CC
 
-cmake \
+cmake -G Ninja \
+ -DCMAKE_MAKE_PROGRAM=/project/csvis/biddisco/src/ninja/ninja \
  -DCMAKE_BUILD_TYPE=Debug \
- -DPARAVIEW_ENABLE_PYTHON:BOOL=OFF \
+ -DPARAVIEW_ENABLE_PYTHON:BOOL=ON \
  -DPARAVIEW_USE_MPI:BOOL=ON \
  -DPARAVIEW_BUILD_QT_GUI:BOOL=OFF \
  -DBUILD_TESTING:BOOL=OFF \
@@ -79,7 +80,9 @@ cmake \
  -DPARAVIEW_BUILD_PLUGIN_SurfaceLIC:BOOL=OFF \
  -DPARAVIEW_BUILD_PLUGIN_UncertaintyRendering:BOOL=OFF \
  -DPARAVIEW_BUILD_PLUGIN_VaporPlugin:BOOL=OFF \
- /scratch/daint/biddisco/src/paraview
+ /project/csvis/biddisco/src/paraview
+
+# /scratch/daint/biddisco/src/paraview
 ```
 ### BBP-pv
 ```
