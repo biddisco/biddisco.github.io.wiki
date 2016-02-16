@@ -128,5 +128,5 @@ cmake \
 ``` 
 ### EGPGV build
 ```
-cmake -G Ninja -DCMAKE_MAKE_PROGRAM=/project/csvis/biddisco/src/ninja/ninja -DPV_ZOLTAN_USE_ZOLTAN_1:BOOL=ON -DCMAKE_BUILD_TYPE=Debug -DMPIEXEC_MAX_NUMPROCS:STRING=4 -DMPIEXEC_NUMPROC_FLAG:STRING=-n -DMPIEXEC:FILEPATH=aprun -DParaView_DIR:STRING=/project/csvis/biddisco/daint/build/pv5 /project/csvis/biddisco/src/egpgv/pv-zoltan/
+cmake -G Ninja -DCMAKE_MAKE_PROGRAM=/project/csvis/biddisco/src/ninja/ninja -DPV_ZOLTAN_USE_ZOLTAN_1:BOOL=ON -DCMAKE_BUILD_TYPE=Debug -DMPIEXEC_MAX_NUMPROCS:STRING=4 -DMPIEXEC_NUMPROC_FLAG:STRING=-n -DMPIEXEC:FILEPATH=aprun -DParaView_DIR:STRING=/project/csvis/biddisco/daint/build/pv5 -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482/ -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include -DH5FDdsm_DIR:PATH=/users/biddisco/apps/daint/h5fddsm/share/cmake/h5fddsm -DHDF5_DIR=/users/biddisco/apps/daint/hdf5_1_8_cmake/share/cmake/hdf5 -DCMAKE_CXX_FLAGS=-std=c++11 -DBBP_SDK_JAVA=OFF -DBBP_SDK_PYTHON=OFF /project/csvis/biddisco/src/egpgv/
 ```
