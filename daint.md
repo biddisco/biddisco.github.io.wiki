@@ -53,6 +53,8 @@ cmake -G Ninja \
  -DPARAVIEW_USE_MPI:BOOL=ON \
  -DPARAVIEW_BUILD_QT_GUI:BOOL=OFF \
  -DBUILD_TESTING:BOOL=OFF \
+ -DHDF5_DIR=/users/biddisco/apps/daint/hdf5_1_8_cmake/share/cmake/hdf5 \
+ -DVTK_USE_SYSTEM_HDF5:BOOL=ON \
  -DOPENGL_INCLUDE_DIR:PATH=/opt/cray/nvidia/default/include \
  -DOPENGL_gl_LIBRARY:FILEPATH=/opt/cray/nvidia/default/lib64/libGL.so \
  -DPARAVIEW_BUILD_PLUGIN_AcceleratedAlgorithms:BOOL=OFF \
