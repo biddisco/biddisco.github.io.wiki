@@ -267,5 +267,5 @@ cmake -G"Eclipse CDT4 - Ninja" -DParaView_DIR=~/build/pv5 -DCMAKE_CXX_FLAGS=-std
 
 ### DCA++
 ```
-cmake -DNFFT_DIR=~/apps/nfft-3.3.0/ -DSPGLIB_DIR=~/apps/spglib-1.9.0/ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ -DDCA_TESTS:BOOL=ON -DDCA_TESTS_INCLUDE_ADVANCED:BOOL=ON -Dgtest_DIR=/Users/
+cmake -G'Eclipse CDT4 - Ninja' -DNFFT_DIR=~/apps/nfft-3.3.0/ -DSPGLIB_DIR=~/apps/spglib-1.9.0/ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ -DDCA_TESTS:BOOL=ON -DDCA_TESTS_INCLUDE_ADVANCED:BOOL=ON -Dgtest_DIR=/Users/
 ```
