@@ -276,12 +276,14 @@ cmake \
  -G'Eclipse CDT4 - Ninja' \
  -DCMAKE_BUILD_TYPE=Debug \
  -DHWLOC_ROOT=~/apps/hwloc-1.10.1/ \
- -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.10.1/lib/include \
  -DHWLOC_LIBRARY=~/apps/hwloc-1.10.1/lib/libhwloc.dylib \
  -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
  -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59 \
  -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib \
  -DBoost_COMPILER=-xgcc42 \
+ -DHPX_WITH_TESTS:BOOL=OFF \
+ -DHPX_WITH_EXAMPLES:BOOL=OFF \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_MALLOC=jemalloc \
  -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc-4.0.4 \
