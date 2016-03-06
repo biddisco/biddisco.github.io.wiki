@@ -267,5 +267,29 @@ cmake -G"Eclipse CDT4 - Ninja" -DParaView_DIR=~/build/pv5 -DCMAKE_CXX_FLAGS=-std
 
 ### DCA++
 ```
-cmake -G'Eclipse CDT4 - Ninja' -DNFFT_DIR=~/apps/nfft-3.3.0/ -DSPGLIB_DIR=~/apps/spglib-1.9.0/ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ -DDCA_TESTS:BOOL=ON -DDCA_TESTS_INCLUDE_ADVANCED:BOOL=ON -Dgtest_DIR=/Users/
+cmake -G'Eclipse CDT4 - Ninja' -DNFFT_DIR=~/apps/nfft-3.3.0/ -DSPGLIB_DIR=~/apps/spglib-1.9.0/ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ -DDCA_TESTS:BOOL=ON -DDCA_TESTS_INCLUDE_ADVANCED:BOOL=ON -Dgtest_DIR=/Users/ ~/src/dcamaster/
+```
+
+### DCA++
+```
+cmake \
+ -G'Eclipse CDT4 - Ninja' \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DHWLOC_ROOT=~/apps/hwloc-1.10.1/ \
+ -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DHWLOC_LIBRARY=~/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
+ -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib \
+ -DBoost_COMPILER=-xgcc42 \
+ -DHPX_WITH_NATIVE_TLS=ON \
+ -DHPX_WITH_MALLOC=jemalloc \
+ -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc-4.0.4 \
+ -DNFFT_DIR=~/apps/nfft-3.3.0/ \
+ -DSPGLIB_DIR=~/apps/spglib-1.9.0/ \
+ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ \
+ -DDCA_TESTS:BOOL=ON \
+ -DDCA_TESTS_INCLUDE_ADVANCED:BOOL=ON \
+ -Dgtest_DIR=/Users/biddisco/src/dcamaster/dca/libs/gmock-1.7.0/gtest \
+ ~/src/dcamaster/
 ```
