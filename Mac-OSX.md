@@ -293,6 +293,7 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=OFF \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_MALLOC=jemalloc \
+ -DHPXCL_WITH_CUDA:BOOL=ON \
  -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc-4.0.4 \
  -DNFFT_DIR=~/apps/nfft-3.3.0/ \
  -DSPGLIB_DIR=~/apps/spglib-1.9.0/ \
