@@ -57,6 +57,7 @@ cmake \
  -DPARAVIEW_USE_MPI=ON \
  -DHDF5_DIR:PATH=/gpfs/bbp.cscs.ch/home/biddisco/apps/viz/hdf5_1_8_cmake/share/cmake/hdf5 \
  -DVTK_USE_SYSTEM_HDF5:BOOL=ON \
+ -DPARAVIEW_ENABLE_PYTHON:BOOL=ON \
  -DPARAVIEW_BUILD_PLUGIN_AcceleratedAlgorithms:BOOL=FALSE \
  -DPARAVIEW_BUILD_PLUGIN_AdiosReader:BOOL=FALSE \
  -DPARAVIEW_BUILD_PLUGIN_AnalyzeNIfTIIO:BOOL=FALSE \
