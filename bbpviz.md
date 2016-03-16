@@ -86,6 +86,9 @@ cmake \
  -DPARAVIEW_BUILD_PLUGIN_VRPlugin:BOOL=FALSE \
  -DPARAVIEW_BUILD_PLUGIN_VaporPlugin:BOOL=FALSE \
  ~/src/paraview/
+
+ cmake -DHDF5_DIR=/gpfs/bbp.cscs.ch/apps/viz/bbp/dev/hdf5/1.8.15 -DHDF5_hdf5_LIBRARY_RELEASE:FILEPATH=/gpfs/bbp.cscs.ch/apps/viz/bbp/dev/hdf5/1.8.15/lib/libhdf5.so -DHDF5_hdf5_hl_LIBRARY_RELEASE:FILEPATH=/gpfs/bbp.cscs.ch/apps/viz/bbp/dev/hdf5/1.8.15/lib/libhdf5_hl.so .
+
 ```
 ### Madrid demo
 ```
