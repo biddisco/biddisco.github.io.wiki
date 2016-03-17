@@ -13,7 +13,10 @@ export CXX=/cm/shared/apps/gcc/5.1.0/bin/g++
 ```
 ### HPX Nightly build
 ```
+CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
+
 cmake \
+ -DSITE:STRING="cirra-gcc-5.1.0-$CPU" \
  -DCMAKE_BUILD_TYPE=Release \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DPYTHON_EXECUTABLE=/usr/bin/python \
