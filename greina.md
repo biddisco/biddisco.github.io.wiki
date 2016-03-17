@@ -9,7 +9,7 @@ export CXX=/cm/shared/apps/gcc/5.1.0/bin/g++
 ### Boost
 ```
  ./bootstrap.sh --prefix=$HOME/apps/boost-1_59_0
-./b2 cxxflags="-std=c++11" --prefix=$HOME/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags="-std=c++14" --prefix=$HOME/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
 ### hvtkm
