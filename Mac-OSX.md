@@ -18,6 +18,19 @@ Then to build python support
 ./configure --prefix=/Users/biddisco/apps/hwloc-1.10.1
 make -j8 install
 ```
+
+### HDF5-1.10.0
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/hdf5-1.10.0 \
+ -DHDF5_BUILD_TOOLS:BOOL=ON \
+ -DHDF5_BUILD_EXAMPLES:BOOL=OFF \
+ -DHDF5_BUILD_CPP_LIB:BOOL=OFF \
+ -DHDF5_BUILD_HL_LIB:BOOL=ON \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+
+```
 ### hpx
 ```
 cmake \
