@@ -102,8 +102,9 @@ ccmake -DCMAKE_BUILD_TYPE=Release BUILD_TESTING:BOOL=OFF -DPARAVIEW_USE_MPI:BOOL
 grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g' | sed 's/FALSE/OFF/g' | sed 's/TRUE/OFF/g'
 
 cmake \
+ -G Ninja \
  -DPARAVIEW_QT_VERSION:STRING=5 \
-  -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.5.1_2 \
+ -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.5.1_2 \
  -DQt5_DIR=/usr/local/Cellar/qt5/5.5.1_2/lib/cmake/Qt5 \
  -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.5.1_2/bin/qhelpgenerator \
  -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.5.1_2/bin/xmlpatterns \
