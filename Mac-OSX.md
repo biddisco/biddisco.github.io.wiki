@@ -285,9 +285,9 @@ cmake -G'Eclipse CDT4 - Ninja' \
 cmake \
  -G'Eclipse CDT4 - Ninja' \
  -DCMAKE_BUILD_TYPE=Debug \
- -DHWLOC_ROOT=~/apps/hwloc-1.10.1/ \
- -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.10.1/include \
- -DHWLOC_LIBRARY=~/apps/hwloc-1.10.1/lib/libhwloc.dylib \
+ -DHWLOC_ROOT=~/apps/hwloc-1.11.2/ \
+ -DHWLOC_INCLUDE_DIR=~/apps/hwloc-1.11.2/include \
+ -DHWLOC_LIBRARY=~/apps/hwloc-1.11.2/lib/libhwloc.dylib \
  -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 \
  -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59 \
  -DBoost_LIBRARY_DIR=/Users/biddisco/apps/boost-1_59_0/lib \
@@ -297,7 +297,7 @@ cmake \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_MALLOC=jemalloc \
  -DHPXCL_WITH_CUDA:BOOL=ON \
- -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc-4.0.4 \
+ -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc-4.1.0 \
  -DNFFT_DIR=~/apps/nfft-3.3.0/ \
  -DSPGLIB_DIR=~/apps/spglib-1.9.0/ \
  -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5/ \
