@@ -103,9 +103,10 @@ grep "PARAVIEW_BUILD_PLUGIN[^-]*:" CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ 
 
 cmake \
  -DPARAVIEW_QT_VERSION:STRING=5 \
- -DQt5_DIR=/usr/local/Cellar/qt5/5.4.0/lib/cmake/Qt5 \
- -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/qhelpgenerator \
- -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.4.0/bin/xmlpatterns \
+  -DCMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.5.1_2 \
+ -DQt5_DIR=/usr/local/Cellar/qt5/5.5.1_2/lib/cmake/Qt5 \
+ -DQT_HELP_GENERATOR:FILEPATH=/usr/local/Cellar/qt5/5.5.1_2/bin/qhelpgenerator \
+ -DQT_XMLPATTERNS_EXECUTABLE:FILEPATH=/usr/local/Cellar/qt5/5.5.1_2/bin/xmlpatterns \
  -DPARAVIEW_USE_MPI:BOOL=ON \
  -DBUILD_TESTING:BOOL=OFF \
  -DPARAVIEW_BUILD_PLUGIN_AcceleratedAlgorithms:BOOL=OFF \
