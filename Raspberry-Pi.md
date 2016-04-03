@@ -1,3 +1,15 @@
+### Raspbian/Debian Disk Image
+```
+wget http://director.downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2016-03-18/2016-03-18-raspbian-jessie-lite.zip
+unzip 2016-03-18-raspbian-jessie-lite.zip
+```
+### Burn image to SD card
+```
+diskutil list
+diskutil unmountDisk /dev/disk2
+sudo dd bs=1m if=2016-03-18-raspbian-jessie-lite.img of=/dev/rdisk2
+```
+
 # Raspberry Pi (32bit builds)
 Using Ubuntu virtual box, setup for cross compilation
 ```
