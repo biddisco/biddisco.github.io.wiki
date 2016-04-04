@@ -71,7 +71,7 @@ cmake --debug-try-compile \
  -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf/libpthread.so.0 \
  -DBoost_COMPILER=-gcc \
  -DHWLOC_ROOT=/Users/biddisco/pi/apps/hwloc-1.11.2 \
- -DHWLOC_LIBRARY=/Users/biddisco/pi/apps/hwloc-1.11.2/lib/libhwloc.a \
+ -DHWLOC_LIBRARY=/Users/biddisco/pi/apps/hwloc-1.11.2/lib/libhwloc.so \
  -DHWLOC_INCLUDE_DIR=/Users/biddisco/pi/apps/hwloc-1.11.2/include \
  -DHPX_WITH_MALLOC=system \
  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=ON \
