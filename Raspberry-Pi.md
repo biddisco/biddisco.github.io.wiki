@@ -81,6 +81,8 @@ cmake --debug-try-compile \
 ```
 rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.13:/home/pi/apps/
 rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.13:/home/pi/build/cpptest
+rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/hpx/ pi@192.168.1.13:/home/pi/build/hpx
+
 ```
 
 ## Raspbian/Debian Disk Image
