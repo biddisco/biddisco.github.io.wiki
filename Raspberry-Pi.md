@@ -50,6 +50,11 @@ rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.1
 ./boostrap.sh
 ./b2 -d+2 toolset=gcc-pi target-os=linux architecture=arm address-model=32 abi=aapcs binary-format=elf --debug-configuration --without-python -s NO_BZIP2=1 --layout=versioned threading=multi link=shared variant=release --prefix=$HOME/pi/apps/boost-1_59_0 -j8 install
 ```
+### hwloc
+```
+./configure --host=arm-linux-gnueabi --prefix=/Users/biddisco/pi/apps/hwloc-1.11.2
+make install
+```
 
 # older stuff below here (ubuntu used for cross compile)
 
