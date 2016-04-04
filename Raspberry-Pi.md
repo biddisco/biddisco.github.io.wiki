@@ -34,6 +34,7 @@ using gcc
     : pi
     : /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++
     : <compileflags>"-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
+      <linkflags>"-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
     ;
 ```
 ```
@@ -82,7 +83,7 @@ cmake --debug-try-compile \
 ```
 rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.13:/home/pi/apps/
 rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.13:/home/pi/build/cpptest
-rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/hpx/ pi@192.168.1.13:/home/pi/build/hpx
+rsync -avzhe ssh --exclude CMakeFiles --exclude src --exclude tests --exclude examples --exclude plugins /Users/biddisco/pi/build/hpx/ pi@192.168.1.13:/home/pi/build/hpx
 
 ```
 
