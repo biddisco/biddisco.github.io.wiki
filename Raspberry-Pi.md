@@ -49,13 +49,14 @@ make install
 
 ### cpptest : CMake
 ```
-cmake \ 
+cmake \
  -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake \
  -DCMAKE_CXX_FLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__" \
- -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/usr/lib/arm-linux-gnueabihf" \
+ -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" \
  -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ \
  -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib \
- -DBoost_COMPILER=-gcc ~/src/cpptest
+ -DBoost_COMPILER=-gcc \
+ ~/src/cpptest
 ```
 
 ### HPX
@@ -63,7 +64,7 @@ cmake \
 cmake --debug-try-compile \
  -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake \
  -DCMAKE_CXX_FLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__" \
- -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/usr/lib/arm-linux-gnueabihf" \
+ -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" \
  -DCMAKE_BUILD_TYPE=Debug \
  -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ \
  -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib \
