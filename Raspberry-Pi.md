@@ -9,6 +9,49 @@ diskutil list
 diskutil unmountDisk /dev/disk2
 sudo dd bs=1m if=2016-03-18-raspbian-jessie-lite.img of=/dev/rdisk2
 ```
+## Cross Compiling on OSX
+```
+export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
+export   CFLAGS="-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
+export  LDFLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian//arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
+```
+### CMake Toolchain File
+```
+# this one is important
+SET(CMAKE_SYSTEM_NAME Linux)
+#this one not so much
+SET(CMAKE_SYSTEM_VERSION 1)
+
+# specify the cross compiler
+SET(CMAKE_C_COMPILER /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-gcc)
+
+SET(CMAKE_CXX_COMPILER /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++)
+
+# where is the target environment
+SET(CMAKE_FIND_ROOT_PATH /usr/local/linaro/arm-linux-gnueabihf-raspbian)
+
+# search for programs in the build host directories
+SET(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+# for libraries and headers in the target directories
+SET(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+```
+### cpptest : CMake
+```
+cmake -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake -DCMAKE_CXX_FLAGS=-std=c++14 -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian//arm-linux-gnueabihf/libc/usr/lib/arm-linux-gnueabihf" -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib -DBoost_COMPILER=-gcc ~/src/cpptest/
+```
+### Sync with Pi
+```
+rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.13:/home/pi/apps/
+rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.13:/home/pi/build/cpptest
+```
+### Boost
+```
+./boostrap.sh
+./b2 -d+2 toolset=gcc-pi target-os=linux architecture=arm address-model=32 abi=aapcs binary-format=elf --debug-configuration --without-python -s NO_BZIP2=1 --layout=versioned threading=multi link=shared variant=release --prefix=$HOME/pi/apps/boost-1_59_0 -j8 install
+```
+
+# older stuff below here (ubuntu used for cross compile)
 
 # Raspberry Pi (32bit builds)
 Using Ubuntu virtual box, setup for cross compilation
