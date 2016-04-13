@@ -1,30 +1,33 @@
 ### Cross Compiling on OSX
 ```
-alias gcc=/usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-gcc
-alias g++=/usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++
-export       CC=/usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-gcc
-export      CXX=/usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++
+export CROSS_COMPILER_ROOT=/usr/local/linaro/arm-linux-gnueabihf-raspbian
+alias gcc=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
+alias g++=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
+export       CC=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
+export      CXX=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
 export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
 export   CFLAGS="-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
-export  LDFLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
+export  LDFLAGS="-Wl,-rpath-link,$CROSS_COMPILER_ROOT/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
 ```
 
 ### CMake Toolchain File
 ```
-# this one is important
-SET(CMAKE_SYSTEM_NAME Linux)
-# this one not so much
-SET(CMAKE_SYSTEM_VERSION 1)
-# specify the cross compiler
-SET(CMAKE_C_COMPILER /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-gcc)
-SET(CMAKE_CXX_COMPILER /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++)
-# where is the target environment
-SET(CMAKE_FIND_ROOT_PATH /usr/local/linaro/arm-linux-gnueabihf-raspbian)
-# search for programs in the build host directories
-SET(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
-# for libraries and headers in the target directories
-SET(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CROSS_COMPILER_ROOT $ENV{CROSS_COMPILER_ROOT})
+#
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_VERSION 1)
+
+set(CMAKE_C_COMPILER ${CROSS_COMPILER_ROOT}/bin/arm-linux-gnueabihf-gcc)
+set(CMAKE_CXX_COMPILER ${CROSS_COMPILER_ROOT}/bin/arm-linux-gnueabihf-g++)
+
+set(CMAKE_FIND_ROOT_PATH ${CROSS_COMPILER_ROOT})
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+set(CMAKE_CXX_FLAGS "-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard" CACHE STRING "C++ flags" FORCE)
+set(CMAKE_C_FLAGS "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard" CACHE STRING "C flags" FORCE)
+set(CMAKE_EXE_LINKER_FLAGS "-Wl,-rpath-link,${CROSS_COMPILER_ROOT}/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" CACHE STRING "Linker flags" FORCE)
 ```
 
 ### Boost
