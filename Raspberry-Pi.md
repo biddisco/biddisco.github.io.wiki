@@ -5,29 +5,37 @@ alias gcc=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
 alias g++=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
 export       CC=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
 export      CXX=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
-export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
-export   CFLAGS="-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
+export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+export   CFLAGS="-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
 export  LDFLAGS="-Wl,-rpath-link,$CROSS_COMPILER_ROOT/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
 ```
 
 ### CMake Toolchain File
 ```
+# Use a variable to make maintenance easier
 set(CROSS_COMPILER_ROOT $ENV{CROSS_COMPILER_ROOT})
-#
+
+# Default system settings
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_VERSION 1)
 
+# Make sure the correct compiler is used
 set(CMAKE_C_COMPILER ${CROSS_COMPILER_ROOT}/bin/arm-linux-gnueabihf-gcc)
 set(CMAKE_CXX_COMPILER ${CROSS_COMPILER_ROOT}/bin/arm-linux-gnueabihf-g++)
 
+# Set search parmas for cmake find...
 set(CMAKE_FIND_ROOT_PATH ${CROSS_COMPILER_ROOT})
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
+# force compiler flags at startup so we don't forget them
 set(CMAKE_CXX_FLAGS "-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard" CACHE STRING "C++ flags" FORCE)
 set(CMAKE_C_FLAGS "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard" CACHE STRING "C flags" FORCE)
 set(CMAKE_EXE_LINKER_FLAGS "-Wl,-rpath-link,${CROSS_COMPILER_ROOT}/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" CACHE STRING "Linker flags" FORCE)
+
+# help cmake use the right thread library
+set(DCMAKE_THREAD_LIBS_INIT ${CROSS_COMPILER_ROOT}/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf/libpthread.so.0)
 ```
 
 ### Boost
@@ -36,7 +44,7 @@ contents of ~/user-config.jam
 using gcc
     : pi
     : /usr/local/linaro/arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-g++
-    : <compileflags>"-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__"
+    : <compileflags>"-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
       <linkflags>"-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
     ;
 ```
@@ -55,8 +63,6 @@ make install
 ```
 cmake \
  -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake \
- -DCMAKE_CXX_FLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__" \
- -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" \
  -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ \
  -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib \
  -DBoost_COMPILER=-gcc \
@@ -67,8 +73,6 @@ cmake \
 ```
 cmake --debug-try-compile \
  -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake \
- -DCMAKE_CXX_FLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard -D__arm__" \
- -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf" \
  -DCMAKE_BUILD_TYPE=Debug \
  -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ \
  -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib \
