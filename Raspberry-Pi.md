@@ -1,4 +1,5 @@
 ### Cross Compiling on OSX
+Make sure the compiler is specified in this terminal session
 ```
 export CROSS_COMPILER_ROOT=/usr/local/linaro/arm-linux-gnueabihf-raspbian
 alias gcc=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
@@ -11,6 +12,7 @@ export  LDFLAGS="-Wl,-rpath-link,$CROSS_COMPILER_ROOT/arm-linux-gnueabihf/libc/l
 ```
 
 ### CMake Toolchain File
+Assumes that the CROSS_COMPILER_ROOT env var is set in accordance with the above terminal settings
 ```
 # Use a variable to make maintenance easier
 set(CROSS_COMPILER_ROOT $ENV{CROSS_COMPILER_ROOT})
@@ -39,7 +41,7 @@ set(DCMAKE_THREAD_LIBS_INIT ${CROSS_COMPILER_ROOT}/arm-linux-gnueabihf/libc/lib/
 ```
 
 ### Boost
-contents of ~/user-config.jam
+Make sure ~/user-config.jam contains an entry of this kind to set compiler defaults for the toolchain
 ```
 using gcc
     : pi
@@ -55,7 +57,21 @@ using gcc
 
 ### hwloc
 ```
+wget https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.2.tar.bz2
+tar -xjf hwloc-1.11.2.tar.bz2
+```
+```
 ./configure --host=arm-linux-gnueabihf --prefix=/Users/biddisco/pi/apps/hwloc-1.11.2
+make install
+```
+
+### jemalloc
+```
+wget https://github.com/jemalloc/jemalloc/releases/download/4.1.0/jemalloc-4.1.0.tar.bz2
+tar -xjf jemalloc-4.1.0.tar.bz2
+```
+```
+./configure --host=arm-linux-gnueabihf --prefix=/Users/biddisco/pi/apps/jemalloc-4.1.0
 make install
 ```
 
@@ -70,20 +86,30 @@ cmake \
 ```
 
 ### HPX
+Specify lib and include for hwloc and jemalloc because we turned of searching for find... in our cmake toolchain file
 ```
 cmake --debug-try-compile \
- -DCMAKE_TOOLCHAIN_FILE=/Users/biddisco/pi/Toolchain-RaspberryPi.cmake \
- -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_TOOLCHAIN_FILE=$HOME/pi/Toolchain-RaspberryPi.cmake \
+ -DCMAKE_BUILD_TYPE=Release \
  -DBoost_INCLUDE_DIR=$HOME/pi/apps/boost-1_59_0/include/boost-1_59/ \
  -DBoost_LIBRARY_DIR=$HOME/pi/apps/boost-1_59_0/lib \
- -DBOOST_UNDERLYING_THREAD_LIBRARY=/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf/libpthread.so.0 \
+ -DBOOST_UNDERLYING_THREAD_LIBRARY=$CROSS_COMPILER_ROOT/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf/libpthread.so.0 \
  -DBoost_COMPILER=-gcc \
- -DHWLOC_ROOT=/Users/biddisco/pi/apps/hwloc-1.11.2 \
- -DHWLOC_LIBRARY=/Users/biddisco/pi/apps/hwloc-1.11.2/lib/libhwloc.so \
- -DHWLOC_INCLUDE_DIR=/Users/biddisco/pi/apps/hwloc-1.11.2/include \
- -DHPX_WITH_MALLOC=system \
+ -DHWLOC_ROOT=$HOME/pi/apps/hwloc-1.11.2 \
+ -DHWLOC_LIBRARY=$HOME/pi/apps/hwloc-1.11.2/lib/libhwloc.so \
+ -DHWLOC_INCLUDE_DIR=$HOME/pi/apps/hwloc-1.11.2/include \
+ -DHPX_WITH_MALLOC=jemalloc \
+ -DJEMALLOC_ROOT=$HOME/pi/apps/jemalloc-4.1.0 \
+ -DJEMALLOC_LIBRARY=$HOME/pi/apps/jemalloc-4.1.0/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR=$HOME/pi/apps/jemalloc-4.1.0/include \
  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=ON \
+ -DDART_TESTING_TIMEOUT:STRING=120 \
  ~/src/hpx 
+```
+```
+make tests.unit.parallel
+make examples
+make all
 ```
 
 ### Sync with Pi
