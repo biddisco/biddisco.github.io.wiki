@@ -115,10 +115,14 @@ make all
 ```
 
 ### Sync with Pi
+NB. On my network : Pi eth0 addr is 192.168.1.62 : Pi wlan addr is 192.168.1.13
 ```
-rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.13:/home/pi/apps/
-rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.13:/home/pi/build/cpptest
+# main apps, boost, hwloc, jemalloc
+rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.62:/home/pi/apps/
+# hpx build tree
 rsync -avzhe ssh --exclude CMakeFiles --exclude src --exclude examples --exclude plugins /Users/biddisco/pi/build/hpx pi@192.168.1.62:/home/pi/build
+# cpptest build tree
+rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.62:/home/pi/build/cpptest
 
 ```
 ## Making tests run on the Pi
