@@ -117,8 +117,22 @@ make all
 ```
 rsync -avzhe ssh /Users/biddisco/pi/apps/* pi@192.168.1.13:/home/pi/apps/
 rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.168.1.13:/home/pi/build/cpptest
-rsync -avzhe ssh --exclude CMakeFiles --exclude src --exclude tests --exclude examples --exclude plugins /Users/biddisco/pi/build/hpx/ pi@192.168.1.13:/home/pi/build/hpx
+rsync -avzhe ssh --exclude CMakeFiles --exclude src --exclude examples --exclude plugins /Users/biddisco/pi/build/hpx pi@192.168.1.62:/home/pi/build
 
+```
+## Makeing tests run on the Pi
+Adjust paths accordingly
+```
+host_python=/usr/local/bin/python
+dest_python=/usr/bin/python
+host_build=/Users/biddisco/pi/build
+dest_build=/home/pi/build
+host_cmake=/usr/local/Cellar/cmake/3.5.1
+dest_cmake=/usr/local
+find  . -type f -name \*.cmake -exec sed -i "s,$host_python,$dest_python,g" '{}' \;
+find  . -type f -name \*.cmake -exec sed -i "s,$host_build,$dest_build,g" '{}' \;
+find  . -type f -name \*.tcl   -exec sed -i "s,$host_build,$dest_build,g" '{}' \;
+find  . -type f -name \*.cmake -exec sed -i "s,$host_cmake,$dest_cmake,g" '{}' \;
 ```
 
 ## Raspbian/Debian Disk Image
