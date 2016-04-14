@@ -2,8 +2,8 @@
 Make sure the compiler is specified in this terminal session
 ```
 export CROSS_COMPILER_ROOT=/usr/local/linaro/arm-linux-gnueabihf-raspbian
-alias gcc=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
-alias g++=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
+alias       gcc=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
+alias       g++=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
 export       CC=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-gcc
 export      CXX=$CROSS_COMPILER_ROOT/bin/arm-linux-gnueabihf-g++
 export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
