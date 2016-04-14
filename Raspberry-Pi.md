@@ -104,6 +104,7 @@ cmake --debug-try-compile \
  -DJEMALLOC_LIBRARY=$HOME/pi/apps/jemalloc-4.1.0/lib/libjemalloc.so \
  -DJEMALLOC_INCLUDE_DIR=$HOME/pi/apps/jemalloc-4.1.0/include \
  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=ON \
+ -DSITE_NAME:STRING="Raspberry Pi 2" \
  -DDART_TESTING_TIMEOUT:STRING=120 \
  ~/src/hpx 
 ```
@@ -120,7 +121,10 @@ rsync -avzhe ssh --exclude CMakeFiles /Users/biddisco/pi/build/cpptest/ pi@192.1
 rsync -avzhe ssh --exclude CMakeFiles --exclude src --exclude examples --exclude plugins /Users/biddisco/pi/build/hpx pi@192.168.1.62:/home/pi/build
 
 ```
-## Makeing tests run on the Pi
+## Making tests run on the Pi
+```
+export LD_LIBRARY_PATH=/home/pi/build/hpx/lib:/home/pi/apps/boost-1_59_0/lib:/home/pi/apps/hwloc-1.11.2/lib:/home/pi/apps/jemalloc-4.1.0/lib
+```
 Adjust paths accordingly
 ```
 host_python=/usr/local/bin/python
