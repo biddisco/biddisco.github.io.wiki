@@ -50,6 +50,7 @@ using gcc
       <linkflags>"-Wl,-rpath-link,/usr/local/linaro/arm-linux-gnueabihf-raspbian/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
     ;
 ```
+Read https://svn.boost.org/trac/boost/ticket/11968 for details of alignment bug in lockfree queue
 ```
 ./boostrap.sh
 ./b2 -d+2 toolset=gcc-pi target-os=linux architecture=arm address-model=32 abi=aapcs binary-format=elf --debug-configuration --without-python -s NO_BZIP2=1 --layout=versioned threading=multi link=shared variant=release --prefix=$HOME/pi/apps/boost-1_59_0 -j8 install
@@ -86,7 +87,7 @@ cmake \
 ```
 
 ### HPX
-Specify lib and include for hwloc and jemalloc because we turned of searching for find... in our cmake toolchain file
+Specify lib and include for hwloc and jemalloc because we turned off searching for find... in our cmake toolchain file
 ```
 cmake --debug-try-compile \
  -DCMAKE_TOOLCHAIN_FILE=$HOME/pi/Toolchain-RaspberryPi.cmake \
