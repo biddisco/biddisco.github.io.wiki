@@ -321,3 +321,7 @@ cmake \
  -Dgtest_DIR=/Users/biddisco/src/dcamaster/dca/libs/gmock-1.7.0/gtest \
  ~/src/dcamaster/
 ```
+## HPX-splat
+```
+cmake -DHPX_DIR=~/build/hvtkm/hpx/lib/cmake/HPX -DBoost_DEBUG=ON -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59  -DParaView_DIR=~/build/pv5 -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.6.0/  ~/src/hpxsplat/
+```
