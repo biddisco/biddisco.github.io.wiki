@@ -10,7 +10,10 @@ export CXXFLAGS="-std=c++14 -mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
 export   CFLAGS="-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
 export  LDFLAGS="-Wl,-rpath-link,$CROSS_COMPILER_ROOT/arm-linux-gnueabihf/libc/lib/arm-linux-gnueabihf"
 ```
-
+### To check ARM flags set by the compiler
+```
+g++ -dM -E - < /dev/null | grep ARM
+```
 ### CMake Toolchain File
 Assumes that the CROSS_COMPILER_ROOT env var is set in accordance with the above terminal settings
 ```
