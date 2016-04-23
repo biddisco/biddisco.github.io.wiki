@@ -39,3 +39,19 @@
         kp = !gitk --all --not stellar/gh-pages
         gr = grep --break --heading --line-number
 ```
+# other options
+```
+[rerere]
+        enabled = true
+[push]
+        default = current
+[credential]
+        helper = cache --timeout=3600
+[grep]
+        extendRegexp = true
+[color]
+        ui = auto
+[core]
+        autocrlf = input
+        filemode = false
+```
