@@ -1,3 +1,4 @@
+```
 [alias]
         st = status
         wc = whatchanged
@@ -37,3 +38,4 @@
         ka = !gitk --all
         kp = !gitk --all --not stellar/gh-pages
         gr = grep --break --heading --line-number
+```
