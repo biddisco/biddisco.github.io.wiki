@@ -36,7 +36,7 @@
         k = !gitk
         kl = !gitk --argscmd='git for-each-ref --format=\"%(refname)\" refs/heads refs/tags'
         ka = !gitk --all
-        kp = !gitk --all --not stellar/gh-pages
+        kp = !$(git branch -a | grep -v gh-pages) | gitk
         gr = grep --break --heading --line-number
 ```
 # other options
