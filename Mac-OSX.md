@@ -6,8 +6,8 @@ grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
 ```
 ### Boost
 ```
-./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_61_0 --with-python=python3.4
-./b2 cxxflags="-std=c++14" --prefix=/Users/biddisco/apps/boost-1_61_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_59_0 --with-python=python3.4
+./b2 cxxflags="-std=c++14 -fsanitize=address" linkflags="-fsanitize=address" --prefix=/Users/biddisco/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 Then to build python support
 ```
