@@ -1,3 +1,4 @@
+```
 [alias]
         st = status
         wc = whatchanged
@@ -30,4 +31,4 @@
         kl = !gitk --argscmd='git for-each-ref --format=\"%(refname)\" refs/heads refs/tags'
         ka = !gitk --all
         kp = !gitk --all --not stellar/gh-pages
-
+```
