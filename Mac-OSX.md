@@ -325,3 +325,20 @@ cmake \
 ```
 cmake -DHPX_DIR=~/build/hvtkm/hpx/lib/cmake/HPX -DBoost_DEBUG=ON -DBOOST_ROOT=/Users/biddisco/apps/boost-1_59_0 -DBoost_INCLUDE_DIR=/Users/biddisco/apps/boost-1_59_0/include/boost-1_59  -DParaView_DIR=~/build/pv5 -DCMAKE_PREFIX_PATH:STRING=/usr/local/Cellar/qt5/5.6.0/  ~/src/hpxsplat/
 ```
+
+## GL problems with CMake
+```
+CMake Error at /usr/local/Cellar/qt5/5.6.0/lib/cmake/Qt5Gui/Qt5GuiConfigExtras.cmake:9 (message):
+  Failed to find "gl.h" in
+  "/System/Library/Frameworks/OpenGL.framework/Headers;/System/Library/Frameworks/AGL.framework/Headers".
+```
+Add
+```
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/System/Library/Frameworks/OpenGL.framework/Headers/
+```
+as
+```
+set(_GL_INCDIRS "/System/Library/Frameworks/OpenGL.framework/Headers" "/System/Library/Frameworks/AGL.framework/Headers"
+"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/System/Library/Frameworks/OpenGL.framework/Headers")
+```
+to ```/usr/local/Cellar/qt5/5.6.0/lib/cmake/Qt5Gui/Qt5GuiConfigExtras.cmake```
