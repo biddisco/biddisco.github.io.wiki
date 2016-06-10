@@ -25,6 +25,17 @@ cmake \
  -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.11.3 \
  /scratch/daint/biddisco/src/hpx
 ```
+### LGD
+```
+cmake \
+    -DHPX_WITH_MALLOC=jemalloc \
+    -DCMAKE_BUILD_TYPE=Reease \
+    -DCMAKE_PREFIX_PATH=/scratch/daint/biddisco/build/hpx \
+    -DWITH_TYPEMAPS=false \
+    -DWITH_BOOST_SERIALIZATION=false \
+    -DWITH_QT=false \
+    /scratch/daint/biddisco/src/libgeodecomp
+```
 
 ### ParaView
 Generate list of plugin setting from cmake cache file
