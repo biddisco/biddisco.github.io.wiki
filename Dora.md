@@ -65,6 +65,7 @@ make -j10 geodecomp
 cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_PREFIX_PATH="/scratch/daint/biddisco/dora/build/hpx;/scratch/daint/biddisco/dora/build/lgd" \
+  -DHPX_WITH_MALLOC=jemalloc \
   /scratch/daint/biddisco/src/nbody_demo
 ```
 use these settings when running
