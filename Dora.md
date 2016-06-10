@@ -60,6 +60,12 @@ cmake \
 ```
 make -j10 geodecomp
 ```
-use
-```--hpx:run-hpx-main -Inbody.hostUpdateGroups!=2```
+## NBody Demo
+```
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/scratch/daint/biddisco/dora/build/hpx;/scratch/daint/biddisco/dora/build/lgd /scratch/daint/biddisco/src/nbody_demo
+```
+use these settings when running
+```
+--hpx:run-hpx-main -Inbody.hostUpdateGroups!=2
+```
 
