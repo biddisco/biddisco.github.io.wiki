@@ -31,6 +31,9 @@ cmake \
     -DHPX_WITH_MALLOC=jemalloc \
     -DCMAKE_BUILD_TYPE=Reease \
     -DCMAKE_PREFIX_PATH=/scratch/daint/biddisco/build/hpx \
+    -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
+    -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
+    -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
     -DWITH_TYPEMAPS=false \
     -DWITH_BOOST_SERIALIZATION=false \
     -DWITH_QT=false \
