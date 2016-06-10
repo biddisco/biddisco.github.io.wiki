@@ -29,14 +29,37 @@ cd boost_1_59_0
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=${HOME}/apps/dora/jemalloc-4.0.4/include \
  -DJEMALLOC_LIBRARY:FILEPATH=${HOME}/apps/dora/jemalloc-4.0.4/lib/libjemalloc.so \
  -DBOOST_ROOT=${HOME}/apps/dora/boost-1_59_0 \
  -DBoost_INCLUDE_DIR=${HOME}/apps/dora/boost-1_59_0/include/boost-1_59 \
  -DBoost_LIBRARY_DIR=${HOME}/apps/dora/boost-1_59_0/lib \
+ -DHPX_WITH_TESTS:BOOL=OFF \
+ -DHPX_WITH_EXAMPLES:BOOL=OFF \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHWLOC_ROOT=${HOME}/apps/dora/hwloc-1.11.1 \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
- /project/csvis/biddisco/src/hpx
+  /scratch/daint/biddisco/src/hpx
 ```
+## LibGeoDecomp
+```
+cmake \
+  -DHPX_WITH_MALLOC=jemalloc \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PREFIX_PATH=/scratch/daint/biddisco/dora/build/hpx \
+  -DBOOST_ROOT=${HOME}/apps/dora/boost-1_59_0 \
+  -DBoost_INCLUDE_DIR=${HOME}/apps/dora/boost-1_59_0/include/boost-1_59 \
+  -DBoost_LIBRARY_DIR=${HOME}/apps/dora/boost-1_59_0/lib \
+  -DWITH_TYPEMAPS=false \
+  -DWITH_BOOST_SERIALIZATION=false \
+  -DWITH_QT=false \
+  /scratch/daint/biddisco/src/libgeodecomp
+```
+```
+make -j10 geodecomp
+```
+use
+```--hpx:run-hpx-main -Inbody.hostUpdateGroups!=2```
+
