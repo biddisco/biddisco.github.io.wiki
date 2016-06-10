@@ -1,7 +1,7 @@
 # Daint
 ### hwloc
 ```
-./configure --prefix=/users/biddisco/apps/daint/hwloc-1.10.1
+./configure --prefix=/users/biddisco/apps/daint/hwloc-1.11.3
 ```
 ### jemalloc
 ```
@@ -12,7 +12,6 @@
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
- -DHPX_WITH_MALLOC=system \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/home/biddisco/apps/daint/jemalloc-4.0.1/include \
  -DJEMALLOC_LIBRARY:FILEPATH=/home/biddisco/apps/daint/jemalloc-4.0.1/lib/libjemalloc.so \
@@ -24,7 +23,7 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=OFF \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
- -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.10.1 \
+ -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.11.3 \
  /scratch/daint/biddisco/src/hpx
 ```
 
