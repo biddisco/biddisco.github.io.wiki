@@ -62,7 +62,10 @@ make -j10 geodecomp
 ```
 ## NBody Demo
 ```
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/scratch/daint/biddisco/dora/build/hpx;/scratch/daint/biddisco/dora/build/lgd" /scratch/daint/biddisco/src/nbody_demo
+cmake
+  -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_PREFIX_PATH="/scratch/daint/biddisco/dora/build/hpx;/scratch/daint/biddisco/dora/build/lgd"
+  /scratch/daint/biddisco/src/nbody_demo
 ```
 use these settings when running
 ```
