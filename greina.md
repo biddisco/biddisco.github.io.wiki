@@ -22,7 +22,7 @@ cmake \
   -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
   -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
   -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
-  -DBoost_COMPILER=-gcc51 \
+  -DBoost_COMPILER=-gcc53 \
   -DBoost_LIB_PREFIX:CACHE:STRING=lib \
   -DBoost_DEBUG=OFF  \
   ~/src/cpptest/
