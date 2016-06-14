@@ -11,6 +11,22 @@ export CXX=/cm/shared/apps/gcc/5.1.0/bin/g++
  ./bootstrap.sh --prefix=$HOME/apps/boost-1_59_0
 ./b2 cxxflags="-std=c++14" --prefix=$HOME/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
+
+### cpptest
+```
+cmake \
+  -DCMAKE_CXX_FLAGS=-std=c++14 \
+  -DMPI_FOUND=ON \
+  -DMPI_LIBRARY=~/apps/mpich-3.2/lib/libmpi.so \
+  -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
+  -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
+  -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
+  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
+  -DBoost_COMPILER=-gcc51 \
+  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
+  -DBoost_DEBUG=OFF  \
+  ~/src/cpptest/
+```
 ### HPX Nightly build
 ```
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
