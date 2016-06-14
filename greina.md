@@ -58,6 +58,7 @@ cmake \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_MALLOC=jemalloc \
  -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.0.3 \
+  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
   -DCMAKE_CXX_FLAGS=-std=c++14 \
   -DMPI_FOUND=ON \
   -DMPI_LIBRARY=~/apps/mpich-3.2/lib/libmpi.so \
