@@ -24,6 +24,17 @@ cd boost_1_59_0
 ./bootstrap.sh --prefix=${HOME}/apps/dora/boost-1_59_0
 ./b2 cxxflags="-std=c++11" --prefix=${HOME}/apps/dora/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
+### cpptest
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DBOOST_ROOT=${HOME}/apps/dora/boost-1_59_0 \
+ -DBoost_INCLUDE_DIR=${HOME}/apps/dora/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=${HOME}/apps/dora/boost-1_59_0/lib \
+ /project/csvis/biddisco/src/cpptest
+```
 ### HPX
 ```
 cmake \
