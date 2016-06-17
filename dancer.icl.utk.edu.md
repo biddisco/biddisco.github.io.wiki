@@ -66,9 +66,10 @@ cmake \
 
 make install (optional)
 
-make -j8 tests.unit
+make -j4 tests.unit
 ctest -R tests.unit
 ```
+Note that building hpx tests can use a lot of memory (because of the heavy use of templates), so using `make -j4` might be better than `make -j8` (or higher) as it reduces memory swapping etc.
 
 ### Updating HPX
 Do not update master branch if there is a lot of red on this page
@@ -79,7 +80,7 @@ cd ${HOME}/cscs/hpx
 git pull origin master
 
 cd ${HOME}/cscs/hpxbuild
-make -j8
+make -j4
 
 make install (optional)
 ```
