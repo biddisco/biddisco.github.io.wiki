@@ -62,6 +62,7 @@ cmake \
   -DHPX_WITH_HWLOC:BOOL=ON \
   -DHWLOC_ROOT=${HOME}/cscs/install/hwloc-1.11.1 \
   -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+  -DDART_TESTING_TIMEOUT=45 \
    ${HOME}/cscs/hpx
 
 make install (optional)
