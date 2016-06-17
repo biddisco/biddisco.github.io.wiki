@@ -22,7 +22,7 @@ cd hwloc-1.11.3
 make -j8 install
 ```
 
-### JEmalloc
+### jemalloc
 ```
 cd ${HOME}/cscs
 wget https://github.com/jemalloc/jemalloc/releases/download/4.2.1/jemalloc-4.2.1.tar.bz2
