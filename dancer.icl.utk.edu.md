@@ -1,3 +1,9 @@
+### Settings/Options
+When random segmentation faults occur, it may be caused by stack overflow on HPX threads, try setting this with increasing values to see if the random fault goes away
+```
+-Ihpx.stacks.small_size=0x10000
+```
+
 ### Setup 
 Assumes `${HOME}==/home/haidar`
 
