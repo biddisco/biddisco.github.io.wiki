@@ -77,8 +77,8 @@ Check GCC 5.2 or closest matching compiler to the one you are using.
 ```
 cd ${HOME}/cscs/hpx
 git pull origin master
-cd ${HOME}/cscs/hpxbuild
 
+cd ${HOME}/cscs/hpxbuild
 make -j8
 
 make install (optional)
