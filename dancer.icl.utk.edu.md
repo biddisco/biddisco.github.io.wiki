@@ -64,6 +64,22 @@ cmake \
   -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
    ${HOME}/cscs/hpx
 
+make install (optional)
+
 make -j8 tests.unit
 ctest -R tests.unit
+```
+
+### Updating HPX
+Do not update master branch if there is a lot of red on this page
+http://hermione.cct.lsu.edu/console
+Check GCC 5.2 or closest matching compiler to the one you are using.
+```
+cd ${HOME}/cscs/hpx
+git pull origin master
+cd ${HOME}/cscs/hpxbuild
+
+make -j8
+
+make install (optional)
 ```
