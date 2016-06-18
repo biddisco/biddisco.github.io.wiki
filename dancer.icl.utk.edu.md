@@ -71,7 +71,7 @@ cmake \
   -DDART_TESTING_TIMEOUT=45 \
    ${HOME}/cscs/hpx
 
-make install (optional)
+make -j4 install (optional)
 
 make -j4 tests.unit
 ctest -R tests.unit
@@ -89,5 +89,5 @@ git pull origin master
 cd ${HOME}/cscs/hpxbuild
 make -j4
 
-make install (optional)
+make -j4 install (optional)
 ```
