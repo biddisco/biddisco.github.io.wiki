@@ -1,18 +1,19 @@
 # Santis
 ### hwloc
 ```
-wget http://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.1.tar.gz
+wget --no-check-certificate http://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.1.tar.gz
 tar -xzf hwloc-1.11.1.tar.gz
 cd hwloc-1.11.1/
-/configure --prefix=$HOME/apps/santis/hwloc-1.11.1
+./configure --prefix=$HOME/apps/santis/hwloc-1.11.1
 make install -j8
 ```
 
 ### jemalloc
 ```
-tar -xjf jemalloc-4.0.4.tar.bz2
-cd jemalloc-4.0.4/
-./configure --prefix=$HOME/apps/santis/jemalloc-4.0.1
+wget https://github.com/jemalloc/jemalloc/releases/download/4.2.1/jemalloc-4.2.1.tar.bz2
+tar -xjf jemalloc-4.2.1.tar.bz2
+cd jemalloc-4.2.1/
+./configure --prefix=$HOME/apps/santis/jemalloc-4.2.1
 make install -j8
 ```
 
@@ -39,11 +40,10 @@ cmake \
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=${HOME}/apps/santis/jemalloc-4.0.4/include \
- -DJEMALLOC_LIBRARY:FILEPATH=${HOME}/apps/santis/jemalloc-4.0.4/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR:PATH=${HOME}/apps/santis/jemalloc-4.2.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=${HOME}/apps/santis/jemalloc-4.2.1/lib/libjemalloc.so \
  -DBOOST_ROOT=${HOME}/apps/santis/boost-1_59_0 \
  -DBoost_INCLUDE_DIR=${HOME}/apps/santis/boost-1_59_0/include/boost-1_59 \
  -DBoost_LIBRARY_DIR=${HOME}/apps/santis/boost-1_59_0/lib \
@@ -52,7 +52,12 @@ cmake \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHWLOC_ROOT=${HOME}/apps/santis/hwloc-1.11.1 \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
-  /scratch/daint/biddisco/src/hpx
+ -DHPX_WITH_CUDA=ON \
+ -DHPX_WITH_EXAMPLES=ON \
+ -DHPX_WITH_TESTS=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
+ -DHPX_WITH_TESTS_HEADERS=OFF \
+  /project/csvis/biddisco/src/hpx
 ```
 ## LibGeoDecomp
 ```
