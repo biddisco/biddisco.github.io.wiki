@@ -1,0 +1,86 @@
+# Santis
+### hwloc
+```
+wget http://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.1.tar.gz
+tar -xzf hwloc-1.11.1.tar.gz
+cd hwloc-1.11.1/
+/configure --prefix=$HOME/apps/santis/hwloc-1.11.1
+make install -j8
+```
+
+### jemalloc
+```
+tar -xjf jemalloc-4.0.4.tar.bz2
+cd jemalloc-4.0.4/
+./configure --prefix=$HOME/apps/santis/jemalloc-4.0.1
+make install -j8
+```
+
+### Boost
+```
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz
+tar -xzf boost_1_59_0.tar.gz
+cd boost_1_59_0
+./bootstrap.sh --prefix=${HOME}/apps/santis/boost-1_59_0
+./b2 cxxflags="-std=c++11" --prefix=${HOME}/apps/santis/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
+### cpptest
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DBOOST_ROOT=${HOME}/apps/santis/boost-1_59_0 \
+ -DBoost_INCLUDE_DIR=${HOME}/apps/santis/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=${HOME}/apps/santis/boost-1_59_0/lib \
+ /project/csvis/biddisco/src/cpptest
+```
+### HPX
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_INCLUDE_DIR:PATH=${HOME}/apps/santis/jemalloc-4.0.4/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=${HOME}/apps/santis/jemalloc-4.0.4/lib/libjemalloc.so \
+ -DBOOST_ROOT=${HOME}/apps/santis/boost-1_59_0 \
+ -DBoost_INCLUDE_DIR=${HOME}/apps/santis/boost-1_59_0/include/boost-1_59 \
+ -DBoost_LIBRARY_DIR=${HOME}/apps/santis/boost-1_59_0/lib \
+ -DHPX_WITH_TESTS:BOOL=OFF \
+ -DHPX_WITH_EXAMPLES:BOOL=OFF \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHWLOC_ROOT=${HOME}/apps/santis/hwloc-1.11.1 \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+  /scratch/daint/biddisco/src/hpx
+```
+## LibGeoDecomp
+```
+cmake \
+  -DHPX_WITH_MALLOC=jemalloc \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PREFIX_PATH=/scratch/daint/biddisco/santis/build/hpx \
+  -DBOOST_ROOT=${HOME}/apps/santis/boost-1_59_0 \
+  -DBoost_INCLUDE_DIR=${HOME}/apps/santis/boost-1_59_0/include/boost-1_59 \
+  -DBoost_LIBRARY_DIR=${HOME}/apps/santis/boost-1_59_0/lib \
+  -DWITH_TYPEMAPS=false \
+  -DWITH_BOOST_SERIALIZATION=false \
+  -DWITH_QT=false \
+  /scratch/daint/biddisco/src/libgeodecomp
+```
+```
+make -j10 geodecomp
+```
+## NBody Demo
+```
+cmake \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PREFIX_PATH="/scratch/daint/biddisco/santis/build/hpx;/scratch/daint/biddisco/santis/build/lgd" \
+  -DHPX_WITH_MALLOC=jemalloc \
+  /scratch/daint/biddisco/src/nbody_demo
+```
+use these settings when running
+```
+--hpx:run-hpx-main -Inbody.hostUpdateGroups!=2
+```
+
