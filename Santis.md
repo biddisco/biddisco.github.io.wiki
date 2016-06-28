@@ -64,7 +64,11 @@ cmake \
  -DHPX_WITH_TESTS=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_TESTS_HEADERS=OFF \
+ -DCUDA_NVCC_FLAGS=-std=c++11 \
   /project/csvis/biddisco/src/hpx
+
+make -j8 examples.compute tests.unit.computeapi hello_compute_exe
+
 ```
 ## LibGeoDecomp
 ```
