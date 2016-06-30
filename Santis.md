@@ -1,6 +1,7 @@
 ### using cray compiler wrappers
 ```
 module load cudatoolkit/7.5.18-1.0502.10743.2.1
+export CUDA_TOOLKIT_ROOT_DIR=/opt/nvidia/cudatoolkit7.5/7.5.18-1.0502.10743.2.1
 export CXX=/opt/cray/craype/2.5.3/bin/CC
 export CC=/opt/cray/craype/2.5.3/bin/cc
 ```
