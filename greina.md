@@ -1,9 +1,9 @@
 # Greina
 
-### compiler module doesn't set these, so CMake chokes
+### setup
 ```
-export CC=/cm/shared/apps/gcc/5.3.0/bin/gcc
-export CXX=/cm/shared/apps/gcc/5.3.0/bin/g++
+module load MVAPICH2/2.2b-GCC-5.3.0
+module load cuda80
 ```
 
 ### Boost
@@ -27,28 +27,34 @@ cmake \
   -DBoost_DEBUG=OFF  \
   ~/src/cpptest/
 ```
-### HPX Nightly build
+### HPX with cuda
 ```
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
 
 cmake \
- -DSITE:STRING="cirra-gcc-5.1.0-$CPU" \
- -DCMAKE_BUILD_TYPE=Release \
+ -DSITE:STRING="cirra-gcc-5.3.0-$CPU" \
+ -DCMAKE_BUILD_TYPE=Debug \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DPYTHON_EXECUTABLE=/usr/bin/python \
  -DHPX_WITH_MALLOC=jemalloc \
  -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.0.3 \
  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
- -DBoost_COMPILER=-gcc51 \
+ -DBoost_COMPILER=-gcc53 \
  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
  -DBoost_DEBUG=OFF \
  -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.11.1 \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
- -DCMAKE_CXX_FLAGS="-std=c++14" \
+ -DCMAKE_CXX_FLAGS="-std=c++11" \
  -DTBB_ROOT=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss \
  -DTBB_LIBRARY_DEBUG:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb_debug.so \
  -DTBB_LIBRARY_RELEASE:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb.so \
  -DDART_TESTING_TIMEOUT:STRING=45 \
+ -DHPX_WITH_CUDA=ON \
+ -DHPX_WITH_EXAMPLES=ON \
+ -DHPX_WITH_TESTS=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
+ -DHPX_WITH_TESTS_HEADERS=OFF \
+ -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
  ~/src/hpx
 ```
 ### hvtkm
