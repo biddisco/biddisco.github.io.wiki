@@ -40,18 +40,15 @@ cmake \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DPYTHON_EXECUTABLE=/usr/bin/python \
  -DHPX_WITH_MALLOC=jemalloc \
- -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.0.3 \
+ -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.2.1 \
  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
  -DBoost_COMPILER=-gcc53 \
  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
  -DBoost_DEBUG=OFF \
- -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.11.1 \
+ -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.11.3 \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
  -DCMAKE_CXX_FLAGS="-std=c++11" \
- -DTBB_ROOT=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss \
- -DTBB_LIBRARY_DEBUG:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb_debug.so \
- -DTBB_LIBRARY_RELEASE:FILEPATH=/cm/shared/apps/intel-tbb-oss/intel64/43_20150424oss/lib/gcc4.4/libtbb.so \
- -DDART_TESTING_TIMEOUT:STRING=45 \
+ -DDART_TESTING_TIMEOUT:STRING=60 \
  -DHPX_WITH_CUDA=ON \
  -DHPX_WITH_EXAMPLES=ON \
  -DHPX_WITH_TESTS=ON \
