@@ -60,8 +60,10 @@ cmake \
  -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
  ~/src/hpx
 ```
-### test compute
-```make -j8 -k examples.compute tests.unit.computeapi hello_compute_exe stream_exe iostreams_component
+
+### test hpx compute
+```
+make -j8 -k examples.compute tests.unit.computeapi hello_compute_exe stream_exe iostreams_component
 ```
 
 ### cpptest
