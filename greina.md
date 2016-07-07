@@ -12,21 +12,24 @@ module load cuda80
 ./b2 cxxflags="-std=c++14" --prefix=$HOME/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
-### cpptest
+### HWLoc
 ```
-cmake \
-  -DCMAKE_CXX_FLAGS=-std=c++14 \
-  -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
-  -DMPI_C_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
-  -DMPI_CXX_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
-  -DBoost_COMPILER=-gcc53 \
-  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
-  -DBoost_DEBUG=OFF  \
-  ~/src/cpptest/
+wget https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.3.tar.gz
+tar -xzf hwloc-1.11.3.tar.gz
+cd hwloc-1.11.3
+./configure --prefix=${HOME}/apps/hwloc-1.11.3
+make -j8 install
 ```
+
+### jemalloc
+```
+wget https://github.com/jemalloc/jemalloc/releases/download/4.2.1/jemalloc-4.2.1.tar.bz2
+tar -xjf jemalloc-4.2.1.tar.bz2
+cd jemalloc-4.2.1
+./configure --prefix=${HOME}/apps/jemalloc-4.2.1
+make -j8 install
+```
+
 ### HPX with cuda
 ```
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
@@ -57,6 +60,23 @@ cmake \
  -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
  ~/src/hpx
 ```
+
+### cpptest
+```
+cmake \
+  -DCMAKE_CXX_FLAGS=-std=c++14 \
+  -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
+  -DMPI_C_INCLUDE_PATH=~/apps/mpich-3.2/include \
+  -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
+  -DMPI_CXX_INCLUDE_PATH=~/apps/mpich-3.2/include \
+  -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
+  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
+  -DBoost_COMPILER=-gcc53 \
+  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
+  -DBoost_DEBUG=OFF  \
+  ~/src/cpptest/
+```
+
 ### hvtkm
 ```
 cmake \
