@@ -82,25 +82,32 @@ cmake \
 ### hvtkm
 ```
 cmake \
+ -DSITE:STRING="cirra-gcc-5.3.0-$CPU" \
  -DCMAKE_BUILD_TYPE=Release \
- -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_MALLOC=jemalloc \
- -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.0.3 \
-  -DHPX_WITH_TESTS:BOOL=ON \
-  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
-  -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=OFF \
-  -DCMAKE_CXX_FLAGS=-std=c++14 \
-  -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
-  -DMPI_C_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
-  -DMPI_CXX_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
-  -DBoost_COMPILER=-gcc53 \
-  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
-  -DBoost_DEBUG=OFF  \
- -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.10.1 \
- -DDART_TESTING_TIMEOUT:STRING=45 \
- ~/src/hvtkm/
+ -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.2.1 \
+ -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
+ -DBoost_COMPILER=-gcc53 \
+ -DBoost_LIB_PREFIX:CACHE:STRING=lib \
+ -DBoost_DEBUG=OFF \
+ -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.11.3 \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
+ -DCMAKE_CXX_FLAGS="-std=c++11" \
+ -DDART_TESTING_TIMEOUT:STRING=60 \
+ -DHPX_WITH_CUDA=ON \
+ -DHPX_WITH_EXAMPLES=ON \
+ -DHPX_WITH_TESTS=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
+ -DHPX_WITH_TESTS_HEADERS=OFF \
+ -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
+ -DSUBPROJECT_VTKm:BOOL=OFF \
+ -DSUBPROJECT_vtkmtest:BOOL=OFF \
+ -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
+ -DSUBPROJECT_HPX_Sort:BOOL=OFF \
+ -DSUBPROJECT_hpxsplat:BOOL=OFF \
+ -DSUBPROJECT_HPX_linalg:BOOL=ON \
+ ~/src/hvtkm
 ```
 ### hlinalg
 ```
