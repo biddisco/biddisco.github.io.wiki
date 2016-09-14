@@ -82,7 +82,6 @@ cmake \
 ### hvtkm
 ```
 cmake \
- -DSITE:STRING="cirra-gcc-5.3.0-$CPU" \
  -DCMAKE_BUILD_TYPE=Release \
  -DHPX_WITH_MALLOC=jemalloc \
  -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.2.1 \
@@ -95,12 +94,11 @@ cmake \
  -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
  -DCMAKE_CXX_FLAGS="-std=c++14" \
  -DDART_TESTING_TIMEOUT:STRING=60 \
- -DHPX_WITH_CUDA=ON \
- -DHPX_WITH_EXAMPLES=ON \
- -DHPX_WITH_TESTS=ON \
+ -DHPX_WITH_CUDA=OFF \
+ -DHPX_WITH_EXAMPLES=OFF \
+ -DHPX_WITH_TESTS=OFF \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_TESTS_HEADERS=OFF \
- -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
  -DSUBPROJECT_VTKm:BOOL=OFF \
  -DSUBPROJECT_vtkmtest:BOOL=OFF \
  -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
@@ -112,7 +110,7 @@ cmake \
  -DHPX_PARCELPORT_VERBS_INTERFACE:STRING=ib0 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  -DHDF5_DIR=~/apps/hdf5/share/cmake/hdf5 \
- -DSUBPROJECT_spin_glass_solver:BOOL=ON \
+ -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
  ~/src/hvtkm
 ```
 ### hlinalg
