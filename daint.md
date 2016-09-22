@@ -1,11 +1,16 @@
 # Daint
 ### hwloc
 ```
-./configure --prefix=/users/biddisco/apps/daint/hwloc-1.11.3
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
+tar -xzf hwloc-1.11.4.tar.gz
+cd hwloc-1.11.4
+./configure --prefix=/apps/daint/hwloc/1.11.4
 ```
 ### jemalloc
 ```
-./configure --prefix=/users/biddisco/apps/daint/jemalloc-4.0.1
+see https://github.com/jemalloc/jemalloc/releases
+tar -xzf jemalloc-4.2.1.tar.gz
+./configure --prefix=/apps/daint/jemalloc/4.2.1
 ```
 ### HPX
 ```
@@ -13,17 +18,22 @@ cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=/home/biddisco/apps/daint/jemalloc-4.0.1/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/home/biddisco/apps/daint/jemalloc-4.0.1/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
  -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
  -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
  -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
- -DHPX_WITH_TESTS:BOOL=OFF \
- -DHPX_WITH_EXAMPLES:BOOL=OFF \
+ -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_TESTS_BENCHMARKS:BOOL=OFF \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
+ -DHPX_WITH_TESTS_HEADERS:BOOL=OFF \
+ -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
+ -DHPX_WITH_TESTS_UNIT:BOOL=ON \
+ -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
- -DHWLOC_ROOT=/users/biddisco/apps/daint/hwloc-1.11.3 \
- /scratch/daint/biddisco/src/hpx
+ -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4 \
+ /apps/daint/hpx/src/hpx
 ```
 ### LGD
 ```
