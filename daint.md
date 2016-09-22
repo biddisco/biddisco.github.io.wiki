@@ -16,6 +16,7 @@ tar -xzf jemalloc-4.2.1.tar.gz
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99 \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
