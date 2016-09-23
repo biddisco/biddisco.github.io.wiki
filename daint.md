@@ -4,25 +4,30 @@
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
 tar -xzf hwloc-1.11.4.tar.gz
 cd hwloc-1.11.4
-./configure --prefix=/apps/daint/hwloc/1.11.4
+export LDFLAGS='-dynamic'
+./configure --prefix=/apps/daint/hwloc/1.11.4/gnu_510
+make -j8 install
 ```
 ### jemalloc
 ```
 see https://github.com/jemalloc/jemalloc/releases
 tar -xzf jemalloc-4.2.1.tar.gz
-./configure --prefix=/apps/daint/jemalloc/4.2.1
+./autogen.sh --prefix=/apps/daint/jemalloc/4.2.1/gnu_510
+make -j8 -k install
 ```
-### HPX Release
+### HPX Release - GCC 5.1.0, +APEX +papi
 ```
-module load boost
+module load boost/1.61.0
+module load papi
 cmake \
  -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_CXX_FLAGS=-std=c++11 \
- -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99 \
+# -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_510/rel \
+ -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4/gnu_510 \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/gnu_510/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/gnu_510/lib/libjemalloc.so \
  -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
@@ -36,7 +41,6 @@ cmake \
  -DHPX_WITH_PAPI:BOOL=ON \
  -DHPX_WITH_APEX:BOOL=ON \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4 \
  /apps/daint/hpx/src/hpx
 
 make -j8 tests.unit tests.regressions examples install
@@ -48,7 +52,7 @@ cmake \
  -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
- -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/devel \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_510/devel \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
  -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
