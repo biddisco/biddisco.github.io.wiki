@@ -12,20 +12,20 @@ see https://github.com/jemalloc/jemalloc/releases
 tar -xzf jemalloc-4.2.1.tar.gz
 ./configure --prefix=/apps/daint/jemalloc/4.2.1
 ```
-### HPX
+### HPX Release
 ```
+module load boost
 cmake \
+ -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99 \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99 \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
  -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
- -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
- -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
- -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
+ -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
- -DHPX_WITH_TESTS_BENCHMARKS:BOOL=OFF \
+ -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
  -DHPX_WITH_TESTS_HEADERS:BOOL=OFF \
  -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
@@ -33,8 +33,45 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHPX_WITH_PAPI:BOOL=ON \
+ -DHPX_WITH_APEX:BOOL=ON \
+ -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4 \
  /apps/daint/hpx/src/hpx
+
+make -j8 tests.unit tests.regressions examples install
+```
+### HPX Debug
+```
+module load boost
+cmake \
+ -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/devel \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
+ -DBOOST_ROOT=$BOOST_ROOT \
+ -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
+ -DHPX_WITH_TESTS_HEADERS:BOOL=OFF \
+ -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
+ -DHPX_WITH_TESTS_UNIT:BOOL=ON \
+ -DHPX_WITH_EXAMPLES:BOOL=ON \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
+ -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4 \
+ /apps/daint/hpx/src/hpx
+
+make -j8 tests.unit tests.regressions examples install
+```
+```
+ -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
+ -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
+ -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
 ```
 ### LGD
 ```
