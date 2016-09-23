@@ -28,7 +28,7 @@ cd boost_1_61_0
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
 tar -xzf otf2-2.0.tar.gz
 cd otf2-2.0/
-./configure --prefix=/apps/daint/otf2/2.0/gnu_510
+./configure --prefix=/apps/daint/otf2/2.0/gnu_510 --enable-shared
 make -j8 install
 ```
 ### HPX Release - GCC 5.1.0, +APEX +papi
