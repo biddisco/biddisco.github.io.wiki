@@ -23,6 +23,14 @@ cd boost_1_61_0
 ./bootstrap.sh --prefix=/apps/daint/boost/1.61.0/gnu_510
 ./b2 cxxflags="-std=c++11" --prefix=/apps/daint/boost/1.61.0/gnu_510 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
+### OTF2 (for APEX)
+```
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
+tar -xzf otf2-2.0.tar.gz
+cd otf2-2.0/
+./configure --prefix=/apps/daint/otf2/2.0/gnu_510
+make -j8 install
+```
 ### HPX Release - GCC 5.1.0, +APEX +papi
 ```
 module load boost/1.61.0
@@ -49,6 +57,8 @@ cmake \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
  -DHPX_WITH_PAPI:BOOL=ON \
  -DHPX_WITH_APEX:BOOL=ON \
+ -DAPEX_WITH_OTF2:BOOL=ON \
+ -DOTF2_ROOT=/apps/daint/otf2/2.0/gnu_510 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  /apps/daint/hpx/src/hpx
 
