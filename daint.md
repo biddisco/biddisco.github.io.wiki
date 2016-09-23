@@ -1,10 +1,14 @@
 # Daint
+```
+export LDFLAGS='-shared'
+export CFLAGS=-fPIC
+export CXXFLAGS=-fPIC
+```
 ### hwloc
 ```
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
 tar -xzf hwloc-1.11.4.tar.gz
 cd hwloc-1.11.4
-export LDFLAGS='-dynamic'
 ./configure --prefix=/apps/daint/hwloc/1.11.4/gnu_510
 make -j8 install
 ```
