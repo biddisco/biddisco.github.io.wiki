@@ -15,6 +15,14 @@ tar -xzf jemalloc-4.2.1.tar.gz
 ./autogen.sh --prefix=/apps/daint/jemalloc/4.2.1/gnu_510
 make -j8 -k install
 ```
+### Boost
+```
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.gz
+tar -xzf boost_1_61_0.tar.gz
+cd boost_1_61_0
+./bootstrap.sh --prefix=/apps/daint/boost/1.61.0/gnu_510
+./b2 cxxflags="-std=c++11" --prefix=/apps/daint/boost/1.61.0/gnu_510 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
 ### HPX Release - GCC 5.1.0, +APEX +papi
 ```
 module load boost/1.61.0
@@ -22,8 +30,9 @@ module load papi
 cmake \
  -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Release \
-# -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_510/rel \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-shared \
  -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4/gnu_510 \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/gnu_510/include \
