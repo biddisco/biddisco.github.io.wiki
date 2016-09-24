@@ -40,7 +40,6 @@ make -j8 install
 module load boost/1.61.0
 module load papi
 cmake \
- -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_530/rel \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
@@ -58,7 +57,6 @@ cmake \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
- -DHPX_WITH_PARCELPORT_TCP:BOOL=OFF \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
  -DHPX_WITH_PAPI:BOOL=ON \
