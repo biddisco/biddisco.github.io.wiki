@@ -1,6 +1,6 @@
 # Daint
 ```
-export LDFLAGS='-shared'
+export LDFLAGS='-dynamic'
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
 ```
