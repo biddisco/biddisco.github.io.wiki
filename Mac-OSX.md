@@ -6,8 +6,11 @@ grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
 ```
 ### Boost (XCode 8)
 ```
-./bootstrap.sh --prefix=/Users/biddisco/apps/boost/1.61.0
-./b2 cxxflags="-std=c++14" --prefix=/Users/biddisco/apps/boost/1.61.0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+ wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz
+tar -xzf boost_1_59_0.tar.gz
+cd boost_1_59_0
+./bootstrap.sh --prefix=/Users/biddisco/apps/boost/1.59.0
+./b2 cxxflags="-std=c++14" --prefix=/Users/biddisco/apps/boost/1.59.0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 ### hwloc (XCode 8)
 ```
@@ -38,14 +41,14 @@ cmake \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
- -DBOOST_ROOT=/Users/biddisco/apps/boost/1.61.0 \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost/1.59.0 \
  -DBoost_COMPILER=-xgcc42 \
  -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc/1.11.4 \
  -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc/1.11.4/include \
  -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc/1.11.4/lib/libhwloc.dylib \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/jemalloc/4.2.1/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/jemalloc/4.2.1/lib/libjemalloc.so \
+ -DJEMALLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/jemalloc/4.2.1/lib/libjemalloc.dylib \
  \
  -DSUBPROJECT_HPX:BOOL=ON \
  -DSUBPROJECT_VTKm:BOOL=OFF \
@@ -55,9 +58,9 @@ cmake \
  -DVTKm_ENABLE_CUDA:BOOL=ON \
  -DVTKm_ENABLE_HPX:BOOL=ON \
  ~/src/hvtkm
+```
 
-
-
+# Older stuff below here, use with caution
 
 ### Boost XCode previous
 ```
