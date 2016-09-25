@@ -1,10 +1,33 @@
 # Mac OSX
-##
+### Utility commands
 Fetch the subproject settings and make them into a cmake string
 ```
 grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
 ```
-### Boost
+### Boost XCode 8
+```
+./bootstrap.sh --prefix=/Users/biddisco/apps/boost/1.61.0
+./b2 cxxflags="-std=c++11" --prefix=~/apps/boost/1.61.0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
+### hwloc
+```
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
+
+# untar
+tar -xzf hwloc-1.11.4.tar.gz
+
+# configure and install
+cd hwloc-1.11.4
+./configure --prefix=/Users/biddisco/apps/hwloc/1.11.4
+make -j8 install
+```
+### jemalloc
+```
+tar -xjf ~/Downloads/jemalloc-4.2.1.tar.bz2
+cd jemalloc-4.2.1/
+./configure --prefix=/Users/biddisco/apps/jemalloc/4.2.1
+```
+### Boost XCode previous
 ```
 ./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_59_0 --with-python=python3.4
 ./b2 cxxflags="-std=c++14 -fsanitize=address" linkflags="-fsanitize=address" --prefix=/Users/biddisco/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
