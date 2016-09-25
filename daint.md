@@ -2,6 +2,9 @@
 
 ## prerequisites
 ```
+module unload PrgEnv-cray
+module load PrgEnv-gnu
+#
 module unload gcc
 module load gcc/5.3.0
 #
