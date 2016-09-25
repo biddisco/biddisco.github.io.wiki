@@ -8,6 +8,8 @@ module load PrgEnv-gnu
 module unload gcc
 module load gcc/5.3.0
 #
+module load boost/1.61.0
+#
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
