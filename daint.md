@@ -1,8 +1,15 @@
 # Daint
+
+## prerequisites
 ```
-export LDFLAGS='-dynamic'
+module unload gcc
+module load gcc/5.3.0
+#
+export LDFLAGS="-dynamic"
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
+export CC="/opt/cray/craype/default/bin/cc"
+export CXX="/opt/cray/craype/default/bin/CC"
 ```
 ### hwloc
 ```
