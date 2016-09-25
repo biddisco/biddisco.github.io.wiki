@@ -58,6 +58,8 @@ cmake \
  -DVTKm_ENABLE_CUDA:BOOL=ON \
  -DVTKm_ENABLE_HPX:BOOL=ON \
  ~/src/hvtkm
+
+make -j8 examples tests
 ```
 
 # Older stuff below here, use with caution
