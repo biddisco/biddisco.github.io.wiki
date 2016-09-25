@@ -4,12 +4,12 @@ Fetch the subproject settings and make them into a cmake string
 ```
 grep SUBPROJECT CMakeCache.txt | sed 's/^/ -D/g' | sed 's/$/ \\/g'
 ```
-### Boost XCode 8
+### Boost (XCode 8)
 ```
 ./bootstrap.sh --prefix=/Users/biddisco/apps/boost/1.61.0
-./b2 cxxflags="-std=c++11" --prefix=~/apps/boost/1.61.0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags="-std=c++14" --prefix=/Users/biddisco/apps/boost/1.61.0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
-### hwloc
+### hwloc (XCode 8)
 ```
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
 
@@ -21,12 +21,44 @@ cd hwloc-1.11.4
 ./configure --prefix=/Users/biddisco/apps/hwloc/1.11.4
 make -j8 install
 ```
-### jemalloc
+### jemalloc (XCode 8)
 ```
 tar -xjf ~/Downloads/jemalloc-4.2.1.tar.bz2
 cd jemalloc-4.2.1/
 ./configure --prefix=/Users/biddisco/apps/jemalloc/4.2.1
 ```
+## HPX (XCode 8)
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_CXX_FLAGS=-std=c++14 \
+ -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/hvtkm \
+ -DHPX_WITH_PARCELPORT_MPI=ON \
+ -DHPX_WITH_PARCELPORT_TCP=ON \
+ -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
+ -DHPX_WITH_EXAMPLES:BOOL=ON \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost/1.61.0 \
+ -DBoost_COMPILER=-xgcc42 \
+ -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc/1.11.4 \
+ -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc/1.11.4/include \
+ -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc/1.11.4/lib/libhwloc.dylib \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/jemalloc/4.2.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/jemalloc/4.2.1/lib/libjemalloc.so \
+ \
+ -DSUBPROJECT_HPX:BOOL=ON \
+ -DSUBPROJECT_VTKm:BOOL=OFF \
+ -DSUBPROJECT_HPX_linalg:BOOL=ON \
+ -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
+ -DCUDA_NVCC_FLAGS:STRING="-gencode=arch=compute_20,code=compute_20;-std=c++11;-D_HAS_CPP0X" \
+ -DVTKm_ENABLE_CUDA:BOOL=ON \
+ -DVTKm_ENABLE_HPX:BOOL=ON \
+ ~/src/hvtkm
+
+
+
+
 ### Boost XCode previous
 ```
 ./bootstrap.sh --prefix=/Users/biddisco/apps/boost-1_59_0 --with-python=python3.4
