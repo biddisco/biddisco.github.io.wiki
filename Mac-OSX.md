@@ -33,14 +33,16 @@ cd jemalloc-4.2.1/
 ## HPX (XCode 8)
 ```
 cmake \
- -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_CXX_FLAGS=-std=c++14 \
- -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/hvtkm \
+ -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/tutorial \
+ -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_PARCELPORT_MPI=ON \
  -DHPX_WITH_PARCELPORT_TCP=ON \
- -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_THREAD_IDLE_RATES=ON \
+ -DHPX_WITH_TESTS=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
- -DHPX_WITH_EXAMPLES:BOOL=ON \
+ -DHPX_WITH_EXAMPLES=ON \
  -DBOOST_ROOT=/Users/biddisco/apps/boost/1.59.0 \
  -DBoost_COMPILER=-xgcc42 \
  -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc/1.11.4 \
@@ -49,15 +51,18 @@ cmake \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/jemalloc/4.2.1/include \
  -DJEMALLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/jemalloc/4.2.1/lib/libjemalloc.dylib \
- \
- -DSUBPROJECT_HPX:BOOL=ON \
+ -DHPX_DOWNLOAD_AS_SUBPROJECT=ON \
+ -DSUBPROJECT_HPX=ON \
+ ~/src/tutorials/examples
+```
+HVTKM
+```
  -DSUBPROJECT_VTKm:BOOL=OFF \
  -DSUBPROJECT_HPX_linalg:BOOL=ON \
  -DCUDA_PROPAGATE_HOST_FLAGS:BOOL=OFF \
  -DCUDA_NVCC_FLAGS:STRING="-gencode=arch=compute_20,code=compute_20;-std=c++11;-D_HAS_CPP0X" \
  -DVTKm_ENABLE_CUDA:BOOL=ON \
  -DVTKm_ENABLE_HPX:BOOL=ON \
- ~/src/hvtkm
 
 make -j8 examples tests
 ```
