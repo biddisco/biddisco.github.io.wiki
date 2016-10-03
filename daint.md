@@ -127,6 +127,15 @@ cmake \
     /scratch/daint/biddisco/src/libgeodecomp
 ```
 
+### hdf5-1.8.17
+```
+cmake -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DALLOW_UNSUPPORTED=ON cmake \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+ -DHDF5_DIR=/scratch/daint/biddisco/apps/hdf5-1.8.17/share/cmake \
+../../src/hdf5-1.8.17
+
 ### ParaView
 Generate list of plugin setting from cmake cache file
 ```
