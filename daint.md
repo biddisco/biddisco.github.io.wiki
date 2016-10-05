@@ -112,6 +112,15 @@ make -j8 tests.unit tests.regressions examples install
  -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
  -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
 ```
+### CPPtest
+```
+cmake \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DBOOST_ROOT=$BOOST_ROOT \
+  ../../src/cpptest/
+```
+
 ### LGD
 ```
 cmake \
@@ -135,7 +144,7 @@ cmake -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DHDF5_BUILD_CPP_LIB:BOOL=ON \
  -DHDF5_DIR=/scratch/daint/biddisco/apps/hdf5-1.8.17/share/cmake \
 ../../src/hdf5-1.8.17
-
+```
 ### ParaView
 Generate list of plugin setting from cmake cache file
 ```
