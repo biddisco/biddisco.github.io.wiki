@@ -120,7 +120,14 @@ cmake \
  -DBOOST_ROOT=$BOOST_ROOT \
   ../../src/cpptest/
 ```
-
+### Hlinalg
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DHDF5_DIR=/scratch/daint/biddisco/apps/hdf5-1.8.17/share/cmake \
+ ../../src/hlinalg/
+```
 ### LGD
 ```
 cmake \
