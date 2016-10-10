@@ -68,3 +68,18 @@ cmake \
  -DHPX_WITH_THREAD_IDLE_RATES=ON \
  /apps/daint/hpx/src/hpx
 ```
+### HDF5
+```
+wget https://support.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.17.tar.gz
+tar -xzf hdf5-1.8.17.tar.gz
+cd hdf5-1.8.17
+mkdir build
+cd build
+cmake -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DALLOW_UNSUPPORTED=ON \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+ -DCMAKE_INSTALL_PREFIX=/apps/dora/UES/hdf5/1.8.17/gnu_530 \
+ ..
+make -j8 install
+```
