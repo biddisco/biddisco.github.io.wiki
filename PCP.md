@@ -49,7 +49,7 @@ make -j8 install
 cmake \
  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
  -DCMAKE_INSTALL_PREFIX=/gpfs/homeb/pcp0/pcp0010/apps/hpx/0.9.99/gnu_610/profiling \
- -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_CXX_FLAGS=-std=c++14 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DHWLOC_ROOT=/gpfs/homeb/pcp0/pcp0010/apps/hwloc/1.11.4/gnu_610 \
  -DHPX_WITH_HWLOC=ON \
