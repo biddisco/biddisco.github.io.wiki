@@ -32,9 +32,9 @@ cmake \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DBOOST_ROOT=/gpfs/homeb/pcp0/pcp0010/apps/boost/1.61.0/gnu_610 \
- -DBoost_INCLUDE_DIR=/gpfs/homeb/pcp0/pcp0010/apps/boost/1.61.0/gnu_610/include/boost-1_59 \
+ -DBoost_INCLUDE_DIR=/gpfs/homeb/pcp0/pcp0010/apps/boost/1.61.0/gnu_610/include/boost-1_61 \
  -DBoost_LIBRARY_DIR=/gpfs/homeb/pcp0/pcp0010/apps/boost/1.61.0/gnu_610/lib \
- /project/csvis/biddisco/src/cpptest
+ /gpfs/homeb/pcp0/pcp0010/src/cpptest
 ```
 ### OTF2
 ```
@@ -55,7 +55,7 @@ cmake \
  -DHPX_WITH_HWLOC=ON \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DJEMALLOC_ROOT=/gpfs/homeb/pcp0/pcp0010/apps/jemalloc/4.2.1/gnu_610 \
- -DBOOST_ROOT=$BOOST_ROOT \
+ -DBOOST_ROOT=/gpfs/homeb/pcp0/pcp0010/apps/boost/1.61.0/gnu_610 \
  -DHPX_WITH_TESTS=ON -DHPX_WITH_TESTS_BENCHMARKS=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF -DHPX_WITH_TESTS_HEADERS=OFF \
  -DHPX_WITH_TESTS_REGRESSIONS=ON -DHPX_WITH_TESTS_UNIT=ON \
@@ -66,7 +66,7 @@ cmake \
  -DAPEX_WITH_OTF2=ON  \
  -DOTF2_ROOT=/gpfs/homeb/pcp0/pcp0010/apps/otf2/2.0/gnu_610 \
  -DHPX_WITH_THREAD_IDLE_RATES=ON \
- /apps/daint/hpx/src/hpx
+ /gpfs/homeb/pcp0/pcp0010/src/hvtkm
 ```
 ### HDF5
 ```
