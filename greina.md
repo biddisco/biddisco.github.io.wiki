@@ -109,7 +109,7 @@ cmake \
  -DHPX_PARCELPORT_VERBS_DEVICE:STRING=mlx5_0 \
  -DHPX_PARCELPORT_VERBS_INTERFACE:STRING=ib0 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- -DHDF5_DIR=~/apps/hdf5/share/cmake/hdf5 \
+ -DHDF5_DIR=/users/biddisco/apps/hdf5-1.8.17/share/cmake \
  -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
  ~/src/hvtkm
 ```
