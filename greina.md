@@ -164,3 +164,10 @@ cd tau-2.25
 # build
 make -j install
 ```
+### Silo
+```
+wget https://wci.llnl.gov/content/assets/docs/simulation/computer-codes/silo/silo-4.10.2/silo-4.10.2.tar.gz
+tar -zxf silo-4.10.2.tar.gz
+cd silo-4.10.2
+./configure LDFLAGS=-l/cm/shared/apps/easybuild/software/MVAPICH2/2.2b-GCC-5.3.0/lib/libmpi.so CFLAGS=-I/cm/shared/apps/easybuild/software/MVAPICH2/2.2b-GCC-5.3.0/include --prefix=${HOME}/apps/silo-4.10.2 --with-hdf5=${HOME}/apps/hdf5-1.8.12/include,${HOME}/apps/hdf5-1.8.12/lib
+```
