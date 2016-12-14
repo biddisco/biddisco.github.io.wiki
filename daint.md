@@ -21,14 +21,14 @@ export CXX=/opt/cray/craype/default/bin/CC
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.4.tar.gz
 tar -xzf hwloc-1.11.4.tar.gz
 cd hwloc-1.11.4
-./configure --prefix=/apps/daint/hwloc/1.11.4/gnu_530
+./configure --prefix=/apps/daint/UES/hwloc/1.11.4/gnu_530
 make -j8 install
 ```
 ### jemalloc
 ```
 see https://github.com/jemalloc/jemalloc/releases
 tar -xzf jemalloc-4.2.1.tar.gz
-./autogen.sh --prefix=/apps/daint/jemalloc/4.2.1/gnu_530
+./autogen.sh --prefix=/apps/daint/UES/jemalloc/4.2.1/gnu_530
 make -j8 -k install
 ```
 ### Boost
@@ -36,15 +36,15 @@ make -j8 -k install
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.gz
 tar -xzf boost_1_61_0.tar.gz
 cd boost_1_61_0
-./bootstrap.sh --prefix=/apps/daint/boost/1.61.0/gnu_530
-./b2 cxxflags="-std=c++11" --prefix=/apps/daint/boost/1.61.0/gnu_530 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./bootstrap.sh --prefix=/apps/daint/UES/boost/1.61.0/gnu_530
+./b2 cxxflags="-std=c++11" --prefix=/apps/daint/UES/boost/1.61.0/gnu_530 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 ### OTF2 (for APEX)
 ```
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
 tar -xzf otf2-2.0.tar.gz
 cd otf2-2.0/
-./configure --prefix=/apps/daint/otf2/2.0/gnu_530 --enable-shared
+./configure --prefix=/apps/daint/UES/otf2/2.0/gnu_530 --enable-shared
 make -j8 install
 ```
 ### HPX Release - GCC 5.1.0, +APEX +papi
@@ -53,13 +53,13 @@ module load boost/1.61.0
 module load papi
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_530/rel \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/UES/hpx/0.9.99/gnu_530/rel \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
- -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4/gnu_530 \
+ -DHWLOC_ROOT=/apps/daint/UES/hwloc/1.11.4/gnu_530 \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/gnu_530/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/gnu_530/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/UES/jemalloc/4.2.1/gnu_530/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/UES/jemalloc/4.2.1/gnu_530/lib/libjemalloc.so \
  -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
@@ -74,9 +74,9 @@ cmake \
  -DHPX_WITH_PAPI:BOOL=ON \
  -DHPX_WITH_APEX:BOOL=ON \
  -DAPEX_WITH_OTF2:BOOL=ON \
- -DOTF2_ROOT=/apps/daint/otf2/2.0/gnu_530 \
+ -DOTF2_ROOT=/apps/daint/UES/otf2/2.0/gnu_530 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- /apps/daint/hpx/src/hpx
+ /apps/daint/UES/hpx/src/hpx
 
 make -j8 tests.unit tests.regressions examples install
 ```
@@ -84,13 +84,13 @@ make -j8 tests.unit tests.regressions examples install
 ```
 module load boost
 cmake \
- -DCMAKE_TOOLCHAIN_FILE=/apps/daint/hpx/0.9.99/Cray.cmake \
+ -DCMAKE_TOOLCHAIN_FILE=/apps/daint/UES/hpx/0.9.99/Cray.cmake \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
- -DCMAKE_INSTALL_PREFIX=/apps/daint/hpx/0.9.99/gnu_530/devel \
+ -DCMAKE_INSTALL_PREFIX=/apps/daint/UES/hpx/0.9.99/gnu_530/devel \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/jemalloc/4.2.1/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/jemalloc/4.2.1/lib/libjemalloc.so \
+ -DJEMALLOC_INCLUDE_DIR:PATH=/apps/daint/UES/jemalloc/4.2.1/include \
+ -DJEMALLOC_LIBRARY:FILEPATH=/apps/daint/UES/jemalloc/4.2.1/lib/libjemalloc.so \
  -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
@@ -102,15 +102,15 @@ cmake \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- -DHWLOC_ROOT=/apps/daint/hwloc/1.11.4 \
- /apps/daint/hpx/src/hpx
+ -DHWLOC_ROOT=/apps/daint/UES/hwloc/1.11.4 \
+ /apps/daint/UES/hpx/src/hpx
 
 make -j8 tests.unit tests.regressions examples install
 ```
 ```
- -DBOOST_ROOT=/apps/daint/boost/1.56.0/gnu_482 \
- -DBoost_INCLUDE_DIR=/apps/daint/boost/1.56.0/gnu_482/include \
- -DBoost_LIBRARY_DIR=/apps/daint/boost/1.56.0/gnu_482/lib \
+ -DBOOST_ROOT=/apps/daint/UES/boost/1.56.0/gnu_482 \
+ -DBoost_INCLUDE_DIR=/apps/daint/UES/boost/1.56.0/gnu_482/include \
+ -DBoost_LIBRARY_DIR=/apps/daint/UES/boost/1.56.0/gnu_482/lib \
 ```
 ### CPPtest
 ```
