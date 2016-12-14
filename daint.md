@@ -37,7 +37,7 @@ make -j8 -k install
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.gz
 tar -xzf boost_1_62_0.tar.gz
 cd boost_1_62_0
-./bootstrap.sh --prefix=/apps/daint/UES/boost/1.62.0/gnu_620
+./bootstrap.sh --prefix=/apps/daint/UES/boost/1.62.0/gnu_620 --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
 ./b2 cxxflags="-std=c++11" --prefix=/apps/daint/UES/boost/1.62.0/gnu_620 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 ### OTF2 (for APEX)
