@@ -66,6 +66,19 @@ HVTKM
 
 make -j8 examples tests
 ```
+### SuperNest(mc)
+```
+cmake \
+ -DMKL_ROOT=/opt/intel//composer_xe_2013_sp1.1.103/mkl \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost/1.59.0 \
+ -DBoost_COMPILER=-xgcc42 \
+ -DHPX_WITH_EXAMPLES=OFF \
+ -DHPX_WITH_TESTS=OFF \
+ -DHDF5_DIR=/Users/biddisco/apps/hdf5_1_8_cmake/share/cmake/hdf5 \
+ -DFFTW_INCLUDE_DIR=/usr/local/Cellar/fftw/3.3.5/include/ \
+ -DFFTW_LIBRARY=/usr/local/Cellar/fftw/3.3.5/lib/libfftw3.a \
+ ~/src/supernest/
+```
 
 # Older stuff below here, use with caution
 
