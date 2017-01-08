@@ -1,3 +1,8 @@
+### Flags for Pi 3
+```
+-DCMAKE_CXX_FLAGS="-std=c++11 -mcpu=cortex-a53 -mfpu=neon-fp-armv8 -mfloat-abi=hard"
+```
+
 ### Cross Compiling on OSX
 Make sure the compiler is specified in this terminal session
 ```
