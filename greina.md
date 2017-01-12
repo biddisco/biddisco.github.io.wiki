@@ -116,6 +116,7 @@ cmake \
  -DHDF5_DIR=/users/biddisco/apps/hdf5-1.8.17/share/cmake \
  -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
  -DSUBPROJECT_octotiger:BOOL=ON \
+ -DHPX_WITH_DATAPAR_VC=On \
  -DOCTOTIGER_WITH_SILO:BOOL=OFF \
  ~/src/hvtkm
 ```
