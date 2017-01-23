@@ -15,37 +15,53 @@ export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
+
+# Versions
+HWLOC_VER=1.11.5
+JEMALLOC_VER=4.4.0
+BOOST_VER=1.63.0
+BOOST_MAJOR=1_63
+BOOST_SUFFIX=1_63_0
+export BOOST_ROOT=$HOME/apps/daint/boost/$BOOST_VER/gnu_620
+PREFIX=$HOME/apps/boost/$BOOST_VER
+
+
 ```
-### hwloc
+
+### #hwloc
 ```
-wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.5.tar.gz
-tar -xzf hwloc-1.11.5.tar.gz
-cd hwloc-1.11.5
-./configure --prefix=/apps/daint/UES/hwloc/1.11.5/gnu_620
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
+tar -xzf hwloc-$HWLOC_VER.tar.gz
+cd hwloc-$HWLOC_VER
+./configure --prefix=/apps/daint/UES/hwloc/$HWLOC_VER/gnu_620
 make -j8 install
 ```
-### jemalloc
+
+### #jemalloc
 ```
-wget https://github.com/jemalloc/jemalloc/releases/download/4.4.0/jemalloc-4.4.0.tar.bz2
-tar -xjf jemalloc-4.4.0.tar.bz2
-cd jemalloc-4.4.0
-./autogen.sh --prefix=/apps/daint/UES/jemalloc/4.4.0/gnu_620
+wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
+tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
+cd jemalloc-$JEMALLOC_VER
+./autogen.sh --prefix=/apps/daint/UES/jemalloc/$JEMALLOC_VER/gnu_620
 make -j8 -k install
 ```
-### Boost
+
+### #Boost
 ```
-wget http://vorboss.dl.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.gz
-tar -xzf boost_1_62_0.tar.gz
-cd boost_1_62_0
-./bootstrap.sh --prefix=/apps/daint/UES/boost/1.62.0/gnu_620 --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
-./b2 cxxflags="-std=c++11" --prefix=/apps/daint/UES/boost/1.62.0/gnu_620 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
+
 ### Boost 1.63 with Python3
 ```
 echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/python3.4 ;">user-config.jam
 ./bootstrap.sh --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
 ./b2 cxxflags="-std=c++11" --prefix=$PREFIX --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
+
 ### OTF2 (for APEX)
 ```
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
@@ -54,6 +70,39 @@ cd otf2-2.0/
 ./configure --prefix=/apps/daint/UES/otf2/2.0/gnu_620 --enable-shared
 make -j8 install
 ```
+
+### HPX UCX dev - GCC 6.2.0
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_INSTALL_PREFIX=$HOME/apps/daint/hpx/0.9.99/gnu_620/rel \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DHWLOC_ROOT=/apps/daint/UES/hwloc/$HWLOC_VER/gnu_620 \
+ -DHPX_WITH_MALLOC=System \
+ -DBOOST_ROOT=$BOOST_ROOT \
+ -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
+ -DHPX_WITH_TESTS_HEADERS:BOOL=OFF \
+ -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
+ -DHPX_WITH_TESTS_UNIT:BOOL=ON \
+ -DHPX_WITH_EXAMPLES:BOOL=ON \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
+ -DHPX_WITH_PAPI:BOOL=ON \
+ -DHPX_WITH_APEX:BOOL=ON \
+ -DAPEX_WITH_OTF2:BOOL=ON \
+ -DOTF2_ROOT=/apps/daint/UES/otf2/2.0/gnu_620 \
+ -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
+ /apps/daint/UES/hpx/src/hpx
+
+make -j8 osu_latency_exe network_storage_exe hello_world_exe
+make -j8 tests.unit tests.regressions examples install
+```
+
+
 ### HPX Release - GCC 6.2.0, +APEX +papi
 ```
 module load boost/1.62.0
