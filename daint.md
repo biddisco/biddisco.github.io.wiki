@@ -46,7 +46,6 @@ echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/
 ./bootstrap.sh --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
 ./b2 cxxflags="-std=c++11" --prefix=$PREFIX --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
-```
 ### OTF2 (for APEX)
 ```
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
