@@ -198,7 +198,8 @@ unzip 2016-03-18-raspbian-jessie-lite.zip
 ```
 diskutil list
 diskutil unmountDisk /dev/disk2
-sudo dd bs=1m if=2016-03-18-raspbian-jessie-lite.img of=/dev/rdisk2
+sudo dd bs=1m if=2017-01-11-raspbian-jessie-lite.img of=/dev/rdisk2
+diskutil eject /dev/disk2
 ```
 ### mount then fix sdcard in virtualbox
 ```
