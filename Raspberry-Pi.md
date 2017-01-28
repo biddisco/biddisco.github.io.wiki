@@ -1,3 +1,40 @@
+# Setting up
+### Short password
+```
+vi /etc/pam.d/common-password
+```
+add `minline=0` remove `obscure`
+
+### Add Raspberry packages 
+```
+/etc/apt/sources.list
+```
+add `deb http://archive.raspberrypi.org/debian/ jessie main`
+
+Maybe use
+```
+apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 7FA3303E
+apt-get update
+# can only use this on raspian :(
+apt-get install raspi-config
+```
+### Mount batty nfs
+get nfs packages
+```
+apt-get update ; apt-get upgrade ; apt-get install autofs nfs-kernel-server nfs-common
+```
+add to `/etc/fstab`
+```
+192.168.1.31:/Download /mnt/batty nfs nolock 0 0
+```
+
+### Enable SSH
+```
+sudo vi /etc/ssh/sshd_config
+```
+Search for `PermitRootLogin` and change it to `yes`
+
+# Compiling 
 ### Flags for Pi 3
 ```
 -DCMAKE_CXX_FLAGS="-std=c++11 -mcpu=cortex-a53 -mfpu=neon-fp-armv8 -mfloat-abi=hard"
@@ -162,4 +199,10 @@ unzip 2016-03-18-raspbian-jessie-lite.zip
 diskutil list
 diskutil unmountDisk /dev/disk2
 sudo dd bs=1m if=2016-03-18-raspbian-jessie-lite.img of=/dev/rdisk2
+```
+### mount then fix sdcard in virtualbox
+```
+diskutil unmountDisk /dev/disk2
+sudo VBoxManage internalcommands createrawvmdk -filename ./sdcard.vmdk -rawdisk /dev/disk2
+
 ```
