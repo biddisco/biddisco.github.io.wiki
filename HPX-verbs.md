@@ -7,7 +7,10 @@ HPX_ARGS='--hpx:agas=greina14:7910 --hpx:localities=2 -Ihpx.parcel.tcp.enable=1 
 ```
 mpiexec -hostlist greina14,greina15 -n 1 bin/check_hpxm $HPX_ARGS --hpx:console --file=result.hdf5 : -n 1 bin/check_hpxm $HPX_ARGS --hpx:worker --file=result.hdf5
 ```
-
+### Logging
+```
+--hpx:debug-hpx-log -Ihpx.logging.format="%idx% %hpxthread% |\n"
+```
 ### greina14
 ```
 bin/check_hpxm $HPX_ARGS --hpx:console --file=result.hdf5 
