@@ -31,11 +31,16 @@ cd jemalloc-4.2.1/
 ./configure --prefix=/Users/biddisco/apps/jemalloc/4.2.1
 ```
 ## HPX (XCode 8)
+### OctoTiger
 ```
 cmake \
- -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_CXX_FLAGS=-std=c++14 \
- -DCMAKE_INSTALL_PREFIX=/Users/biddisco/apps/tutorial \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DBoost_COMPILER=-xgcc42 \
+ -DBOOST_ROOT=/Users/biddisco/apps/boost/1.59.0/ \
+ -DHWLOC_ROOT=/Users/biddisco/apps/hwloc/1.11.5/ \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_ROOT=/Users/biddisco/apps/jemalloc/4.4.0/ \
  -DHPX_WITH_NATIVE_TLS=ON \
  -DHPX_WITH_PARCELPORT_MPI=ON \
  -DHPX_WITH_PARCELPORT_TCP=ON \
@@ -43,19 +48,13 @@ cmake \
  -DHPX_WITH_TESTS=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_EXAMPLES=ON \
- -DBOOST_ROOT=/Users/biddisco/apps/boost/1.59.0 \
- -DBoost_COMPILER=-xgcc42 \
- -DHWLOC_ROOT:PATH=/Users/biddisco/apps/hwloc/1.11.4 \
- -DHWLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/hwloc/1.11.4/include \
- -DHWLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/hwloc/1.11.4/lib/libhwloc.dylib \
- -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_INCLUDE_DIR:PATH=/Users/biddisco/apps/jemalloc/4.2.1/include \
- -DJEMALLOC_LIBRARY:FILEPATH=/Users/biddisco/apps/jemalloc/4.2.1/lib/libjemalloc.dylib \
- -DHPX_DOWNLOAD_AS_SUBPROJECT=ON \
- -DSUBPROJECT_HPX=ON \
- ~/src/tutorials/examples
+ -DSUBPROJECT_HPX_linalg=OFF \
+ -DSUBPROJECT_hpxsplat=OFF \
+ -DSUBPROJECT_spin_glass_solver=OFF \
+ -DSUBPROJECT_vtkmtest=OFF \
+ ~/workspace/greina-hvtkm/
 ```
-HVTKM
+### HVTKM
 ```
  -DSUBPROJECT_VTKm:BOOL=OFF \
  -DSUBPROJECT_HPX_linalg:BOOL=ON \
