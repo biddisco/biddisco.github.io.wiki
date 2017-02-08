@@ -24,10 +24,11 @@ BOOST_MAJOR=1_63
 BOOST_SUFFIX=1_63_0
 export BOOST_ROOT=$HOME/apps/daint/boost/$BOOST_VER/gnu_620
 PREFIX=$HOME/apps/boost/$BOOST_VER
-
-
 ```
-
+### libfabric
+```
+./configure --prefix=$HOME/apps/daint/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
+```
 ### #hwloc
 ```
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
