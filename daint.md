@@ -18,7 +18,7 @@ export CXX=/opt/cray/pe/craype/default/bin/CC
 
 # Versions
 HWLOC_VER=1.11.5
-JEMALLOC_VER=4.4.0
+JEMALLOC_VER=4.5.0
 BOOST_VER=1.63.0
 BOOST_MAJOR=1_63
 BOOST_SUFFIX=1_63_0
@@ -72,7 +72,7 @@ cd otf2-2.0/
 make -j8 install
 ```
 
-### HPX UCX dev - GCC 6.2.0
+### HPX libfabric - GCC 6.2.0
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Debug \
@@ -80,7 +80,8 @@ cmake \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DHWLOC_ROOT=/apps/daint/UES/hwloc/$HWLOC_VER/gnu_620 \
- -DHPX_WITH_MALLOC=System \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_ROOT=$HOME/apps/daint/jemalloc/$JEMALLOC_VER \
  -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
@@ -90,14 +91,16 @@ cmake \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_LIBFABRIC:BOOL=ON \
+ -DLIBFABRIC_ROOT=$HOME/apps/libfabric \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
- -DHPX_WITH_PAPI:BOOL=ON \
- -DHPX_WITH_APEX:BOOL=ON \
- -DAPEX_WITH_OTF2:BOOL=ON \
+ -DHPX_WITH_PAPI:BOOL=OFF \
+ -DHPX_WITH_APEX:BOOL=OFF \
+ -DAPEX_WITH_OTF2:BOOL=OFF \
  -DOTF2_ROOT=/apps/daint/UES/otf2/2.0/gnu_620 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- /apps/daint/UES/hpx/src/hpx
+ /project/csvis/biddisco/src/hpx
 
 make -j8 osu_latency_exe network_storage_exe hello_world_exe
 make -j8 tests.unit tests.regressions examples install
