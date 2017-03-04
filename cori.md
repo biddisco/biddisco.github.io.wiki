@@ -63,7 +63,7 @@ cd boost_$BOOST_SUFFIX
 ./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
-### OTF2 (for APEX)
+### #OTF2 (for APEX)
 ```
 cdb
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2_VER.tar.gz
