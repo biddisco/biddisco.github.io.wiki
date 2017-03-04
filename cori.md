@@ -53,8 +53,7 @@ cd otf2-$OTF2_VER/
 make -j8 install
 ```
 
-```
-### HPX libfabric - GCC 6.2.0
+### HPX libfabric
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Debug \
@@ -85,5 +84,3 @@ cmake \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  /project/csvis/biddisco/src/hpx
 ```
-
-cmake -DCMAKE_BUILD_TYPE=Debug -DHPX_WITH_PARCELPORT_LIBFABRIC=ON  -DHPX_WITH_MALLOC=JEMALLOC -D
