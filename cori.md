@@ -10,11 +10,11 @@ export CXX=/opt/cray/pe/craype/default/bin/CC
 # Versions
 HWLOC_VER=1.11.5
 JEMALLOC_VER=4.5.0
+OTF2_VER=2.0
 BOOST_VER=1.63.0
 BOOST_MAJOR=1_63
 BOOST_SUFFIX=1_63_0
-export BOOST_ROOT=$HOME/apps/boost/$BOOST_VER
-PREFIX=$HOME/apps/boost/$BOOST_VER
+BOOST_ROOT=$HOME/apps/boost/$BOOST_VER
 ```
 
 ### #hwloc
@@ -22,7 +22,7 @@ PREFIX=$HOME/apps/boost/$BOOST_VER
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
-./configure --prefix=/apps/hwloc/$HWLOC_VER
+./configure --prefix=$HOME/apps/hwloc/$HWLOC_VER
 make -j8 install
 ```
 
@@ -31,7 +31,7 @@ make -j8 install
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
-./autogen.sh --prefix=/apps/jemalloc/$JEMALLOC_VER
+./autogen.sh --prefix=$HOME/apps/jemalloc/$JEMALLOC_VER
 make -j8 -k install
 ```
 
@@ -44,5 +44,46 @@ cd boost_$BOOST_SUFFIX
 ./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
+### OTF2 (for APEX)
 ```
-cmake -DCMAKE_BUILD_TYPE=Debug -DHPX_WITH_PARCELPORT_LIBFABRIC=ON -DHPX_PARCELPORT_LIBFABRIC_LOGGING=ON -DHPX_WITH_MALLOC=JEMALLOC -D
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2_VER.tar.gz
+tar -xzf otf2-$OTF2_VER.tar.gz
+cd otf2-$OTF2_VER/
+./configure --prefix=$HOME/apps/otf2/$OTF2_VER --enable-shared
+make -j8 install
+```
+
+```
+### HPX libfabric - GCC 6.2.0
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_INSTALL_PREFIX=$HOME/apps/hpx/master \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DHWLOC_ROOT=$HOME/apps/hwloc/$HWLOC_VER/gnu_620 \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DJEMALLOC_ROOT=$HOME/apps/jemalloc/$JEMALLOC_VER \
+ -DBOOST_ROOT=$BOOST_ROOT \
+ -DHPX_WITH_TESTS:BOOL=ON \
+ -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
+ -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
+ -DHPX_WITH_TESTS_HEADERS:BOOL=OFF \
+ -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
+ -DHPX_WITH_TESTS_UNIT:BOOL=ON \
+ -DHPX_WITH_EXAMPLES:BOOL=ON \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_LIBFABRIC:BOOL=ON \
+ -DHPX_PARCELPORT_LIBFABRIC_WITH_LOGGING=ON \
+ -DHPX_PARCELPORT_LIBFABRIC_WITH_DEV_MODE=ON \
+ -DLIBFABRIC_ROOT=$HOME/apps/libfabric \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
+ -DHPX_WITH_PAPI:BOOL=OFF \
+ -DHPX_WITH_APEX:BOOL=OFF \
+ -DAPEX_WITH_OTF2:BOOL=OFF \
+ -DOTF2_ROOT=$HOME/apps/otf2/2.0 \
+ -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
+ /project/csvis/biddisco/src/hpx
+```
+
+cmake -DCMAKE_BUILD_TYPE=Debug -DHPX_WITH_PARCELPORT_LIBFABRIC=ON  -DHPX_WITH_MALLOC=JEMALLOC -D
