@@ -17,6 +17,22 @@ BOOST_SUFFIX=1_63_0
 BOOST_ROOT=$HOME/apps/boost/$BOOST_VER
 ```
 
+### #libfabric
+```
+cdc
+cd libfabric
+./configure --prefix=$HOME/apps/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
+make -j install
+```
+
+### #fabtests
+```
+cdc
+cd fabtests
+./configure --prefix=$HOME/apps/fabtests --with-libfabric=$HOME/apps/libfabric
+make -j install
+```
+
 ### #hwloc
 ```
 cdb
