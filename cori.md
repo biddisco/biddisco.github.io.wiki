@@ -19,6 +19,7 @@ BOOST_ROOT=$HOME/apps/boost/$BOOST_VER
 
 ### #hwloc
 ```
+cdb
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
@@ -28,6 +29,7 @@ make -j8 install
 
 ### #jemalloc
 ```
+cdb
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
@@ -37,6 +39,7 @@ make -j8 -k install
 
 ### #Boost
 ```
+cdb
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
@@ -46,6 +49,7 @@ cd boost_$BOOST_SUFFIX
 
 ### OTF2 (for APEX)
 ```
+cdb
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2_VER.tar.gz
 tar -xzf otf2-$OTF2_VER.tar.gz
 cd otf2-$OTF2_VER/
@@ -55,6 +59,8 @@ make -j8 install
 
 ### HPX libfabric
 ```
+cdb
+cd hpx
 cmake \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_INSTALL_PREFIX=$HOME/apps/hpx/master \
