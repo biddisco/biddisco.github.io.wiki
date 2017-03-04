@@ -82,5 +82,5 @@ cmake \
  -DAPEX_WITH_OTF2:BOOL=OFF \
  -DOTF2_ROOT=$HOME/apps/otf2/2.0 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- /project/csvis/biddisco/src/hpx
+ /global/homes/b/biddisco/src/hvtkm/hpx
 ```
