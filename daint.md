@@ -69,9 +69,6 @@ make -j8 install
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/0.9.99/gnu_620/rel \
- -DCMAKE_CXX_FLAGS=-std=c++11 \
- -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/master \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
@@ -96,7 +93,23 @@ cmake \
  -DHPX_WITH_APEX:BOOL=OFF \
  -DAPEX_WITH_OTF2:BOOL=OFF \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
- /project/csvis/biddisco/src/hpx
+ -DHPX_WITH_MAX_CPU_COUNT=256 \
+ -DHPX_WITH_MORE_THAN_64_THREADS=ON \
+ /scratch/snx3000/biddisco/src/hvtkm
+
+-DSUBPROJECT_Blaze:BOOL=OFF \
+-DSUBPROJECT_HPX:BOOL=ON \
+-DSUBPROJECT_HPX_linalg:BOOL=ON \
+-DSUBPROJECT_HPX_sort:BOOL=OFF \
+-DSUBPROJECT_VTKm:BOOL=OFF \
+-DSUBPROJECT_Vc:BOOL=OFF \
+-DSUBPROJECT_cell_algorithms:BOOL=ON \
+-DSUBPROJECT_cpptest:BOOL=ON \
+-DSUBPROJECT_hpxsplat:BOOL=OFF \
+-DSUBPROJECT_octotiger:BOOL=OFF \
+-DSUBPROJECT_spin_glass_solver:BOOL=OFF \
+-DSUBPROJECT_vtkmtest:BOOL=OFF \
+-DLAPACK_LIBS:PATH="-L/lib/intel64 -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" \
 
 make -j8 osu_latency_exe network_storage_exe hello_world_exe
 make -j8 tests.unit tests.regressions examples install
