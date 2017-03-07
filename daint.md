@@ -110,6 +110,7 @@ cmake \
 -DSUBPROJECT_spin_glass_solver:BOOL=OFF \
 -DSUBPROJECT_vtkmtest:BOOL=OFF \
 -DLAPACK_LIBS:PATH="-L/lib/intel64 -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" \
+-DHDF5_DIR=$INSTALL_ROOT/hdf5/1.8.17/share/cmake \
 
 make -j8 osu_latency_exe network_storage_exe hello_world_exe
 make -j8 tests.unit tests.regressions examples install
@@ -222,12 +223,19 @@ cmake \
 
 ### hdf5-1.8.17
 ```
-cmake -DCMAKE_CXX_FLAGS=-std=c++11 \
+cdb
+wget https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.8.17/src/hdf5-1.8.17.tar.gz
+tar -xzf hdf5-1.8.17.tar.gz
+cd hdf5-1.8.17
+mkdir build
+cd build
+cmake \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_PREFIX/hdf5/1.8.17 \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DALLOW_UNSUPPORTED=ON cmake \
  -DHDF5_ENABLE_PARALLEL:BOOL=ON \
  -DHDF5_BUILD_CPP_LIB:BOOL=ON \
- -DHDF5_DIR=/scratch/daint/biddisco/apps/hdf5-1.8.17/share/cmake \
-../../src/hdf5-1.8.17
+ .. 
 ```
 ### ParaView
 Generate list of plugin setting from cmake cache file
