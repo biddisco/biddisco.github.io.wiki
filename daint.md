@@ -53,7 +53,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 --without-mpi -j8 install
 ```
 
 ### Boost 1.63 with Python3
