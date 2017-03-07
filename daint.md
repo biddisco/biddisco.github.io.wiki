@@ -25,7 +25,7 @@ BOOST_VER=1.63.0
 BOOST_SUFFIX=1_63_0
 
 ```
-### libfabric
+### #libfabric
 ```
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
 ```
@@ -54,13 +54,6 @@ tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
 ./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
-```
-
-### Boost 1.63 with Python3 (not tested)
-```
-echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/python3.4 ;">user-config.jam
-./bootstrap.sh --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
-./b2 cxxflags="-std=c++11" --prefix=$PREFIX --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
 ### OTF2 (for APEX)
@@ -109,6 +102,12 @@ make -j8 osu_latency_exe network_storage_exe hello_world_exe
 make -j8 tests.unit tests.regressions examples install
 ```
 
+### Boost 1.63 with Python3 (not tested)
+```
+echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/python3.4 ;">user-config.jam
+./bootstrap.sh --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
+./b2 cxxflags="-std=c++11" --prefix=$PREFIX --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
 
 ### HPX Release - GCC 6.2.0, +APEX +papi
 ```
