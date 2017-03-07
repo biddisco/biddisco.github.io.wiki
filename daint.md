@@ -17,24 +17,24 @@ export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
 
 # Versions
+INSTALL_ROOT=$HOME/apps/daint
 HWLOC_VER=1.11.5
 JEMALLOC_VER=4.5.0
+OTF2_VER=2.0
 BOOST_VER=1.63.0
-BOOST_MAJOR=1_63
 BOOST_SUFFIX=1_63_0
-export BOOST_ROOT=$HOME/apps/daint/boost/$BOOST_VER/gnu_620
-PREFIX=$HOME/apps/boost/$BOOST_VER
+
 ```
 ### libfabric
 ```
-./configure --prefix=$HOME/apps/daint/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
+./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
 ```
 ### #hwloc
 ```
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
-./configure --prefix=/apps/daint/UES/hwloc/$HWLOC_VER/gnu_620
+./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER
 make -j8 install
 ```
 
@@ -43,7 +43,7 @@ make -j8 install
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
-./autogen.sh --prefix=/apps/daint/UES/jemalloc/$JEMALLOC_VER/gnu_620
+./autogen.sh --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
 ```
 
@@ -53,10 +53,10 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 --without-mpi -j8 install
+./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
 ```
 
-### Boost 1.63 with Python3
+### Boost 1.63 with Python3 (not tested)
 ```
 echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/python3.4 ;">user-config.jam
 ./bootstrap.sh --with-python=/usr/bin/python3 --with-python-version=3.4 --with-python-root=/usr/lib/python3.4
@@ -68,21 +68,26 @@ echo "using python : 3.4 : /usr/bin/python3 : /usr/include/python3.4 : /usr/lib/
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
 tar -xzf otf2-2.0.tar.gz
 cd otf2-2.0/
-./configure --prefix=/apps/daint/UES/otf2/2.0/gnu_620 --enable-shared
+./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
 ```
 
 ### HPX libfabric - GCC 6.2.0
 ```
 cmake \
- -DCMAKE_BUILD_TYPE=Debug \
- -DCMAKE_INSTALL_PREFIX=$HOME/apps/daint/hpx/0.9.99/gnu_620/rel \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/0.9.99/gnu_620/rel \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
- -DHWLOC_ROOT=/apps/daint/UES/hwloc/$HWLOC_VER/gnu_620 \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/master \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
+ -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DHWLOC_ROOT=$INSTALL_ROOT/hwloc/$HWLOC_VER \
+ -DJEMALLOC_ROOT=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER \
+ -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
+ -DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
+ -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
  -DHPX_WITH_MALLOC=JEMALLOC \
- -DJEMALLOC_ROOT=$HOME/apps/daint/jemalloc/$JEMALLOC_VER \
- -DBOOST_ROOT=$BOOST_ROOT \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
@@ -92,13 +97,11 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_LIBFABRIC:BOOL=ON \
- -DLIBFABRIC_ROOT=$HOME/apps/libfabric \
- -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
  -DHPX_WITH_PARCELPORT_MPI_MULTITHREADED:BOOL=ON \
  -DHPX_WITH_PAPI:BOOL=OFF \
  -DHPX_WITH_APEX:BOOL=OFF \
  -DAPEX_WITH_OTF2:BOOL=OFF \
- -DOTF2_ROOT=/apps/daint/UES/otf2/2.0/gnu_620 \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  /project/csvis/biddisco/src/hpx
 
