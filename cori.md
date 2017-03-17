@@ -56,7 +56,7 @@ make -j8 -k install
 ### #Boost
 ```
 cdb
-wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
