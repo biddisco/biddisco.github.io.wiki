@@ -101,6 +101,7 @@ cmake \
  -DSUBPROJECT_octotiger=ON \
  -DOCTOTIGER_WITH_SILO=OFF \
  ~/src/hvtkm/
+```
 
 ### HPX libfabric
 ```
