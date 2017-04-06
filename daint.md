@@ -16,6 +16,11 @@ export CXXFLAGS=-fPIC
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
 
+# Apex output
+export APEX_OTF2=1
+export APEX_PROFILE=1
+export APEX_SCREEN_OUTPUT=1
+
 # Versions
 INSTALL_ROOT=$HOME/apps/daint
 HWLOC_VER=1.11.5
