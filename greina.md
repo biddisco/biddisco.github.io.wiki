@@ -30,6 +30,16 @@ cd jemalloc-4.2.1
 make -j8 install
 ```
 
+### Linear Algebra
+```
+cmake \
+ -DMKL_ROOT=$MKLROOT \
+ -DHPX_DIR=$HOME/build/hvtkm/HPX/lib/cmake/HPX/ \
+ -DBOOST_ROOT=/users/biddisco/apps/boost/1.63.0 \
+ -DBoost_ADDITIONAL_VERSIONS=1.63 \
+ $HOME/src/hvtkm/linear_algebra
+```
+
 ### HPX with cuda
 ```
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
