@@ -148,7 +148,7 @@ cmake --debug-try-compile \
  -DJEMALLOC_ROOT=$HOME/pi/apps/jemalloc-4.1.0 \
  -DJEMALLOC_LIBRARY=$HOME/pi/apps/jemalloc-4.1.0/lib/libjemalloc.so \
  -DJEMALLOC_INCLUDE_DIR=$HOME/pi/apps/jemalloc-4.1.0/include \
- -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=ON \
+ -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=OFF \
  -DSITE:STRING="Raspberry-Pi-2-release" \
  -DDART_TESTING_TIMEOUT:STRING=120 \
  ~/src/hpx 
