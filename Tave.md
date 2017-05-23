@@ -21,6 +21,15 @@ BOOST_SUFFIX=1_63_0
 ```
 cdc
 cd libfabric
+
+# if problems with autoconf, rerun the full toolchain
+
+libtoolize --force
+aclocal
+autoheader
+automake --force-missing --add-missing
+autoconf
+
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
 make -j install
 ```
