@@ -1,38 +1,71 @@
 ```
 [alias]
-         st = status
-         wc = whatchanged
-         dn = diff --name-only
-         df = diff
-         dt = difftool
-         dp = diff --no-ext-diff
-         ds = diff --stat -w
-         fa = fetch --all
-         br = branch
-         ba = "!git branch -a | sed 's/remotes\\///g'"
-         bs = branch -v -v
-         rs = remote show
-         ci = commit
-         cp = cherry-pick
-         co = checkout
-         ce = commit --allow-empty-message -m ''
-         lo = !echo $(git branch | sed s/*//g) | gitk
-         mb = merge-base
-         unadd = reset HEAD --
-         la = "!git config -l | grep alias | cut -c 7- | sort"
-         l5 = log -5
-         l1 = log --pretty=oneline
-         ll = log --pretty=format:'%h %<(35)%an %s'
-         lx = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %<(65,trunc)%s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --abbrev-commit
-         lp = log -p
-         who = "!sh -c 'git log -i -1 --pretty=\"format:%an <%ae>\n\" --author=\"$1\"' -"
-         what = show -s --pretty='tformat:%h (%s, %ad)' --date=short
-         addnw = "!sh -c 'git diff -U1 --patch -w --no-color \"$@\" | git apply --cached --ignore-space-change --ignore-whitespace' -"
-         pnw = "!sh -c 'git diff -U1 --patch -w --no-color \"$@\" "
- 
-         k = !gitk
-         kl = !gitk --argscmd='git for-each-ref --format=\"%(refname)\" refs/heads refs/tags'
-         ka = !gitk --all
-         rebc = rebase --continue
-         reba = rebase --abort
+# show current status
+        st = status
+# show log, but also show file names changedd
+        wc = whatchanged
+# show only the names of files that are different between two commits
+        dn = diff --name-only
+# show the diff in patch format
+        df = diff
+# show the diffs in GUI difftool (assumes difftool configured)
+        dt = difftool
+# show diff in patch format (same as df actually)
+        dp = diff --no-ext-diff
+# show diff stats, lines changed etc
+        ds = diff --stat -w
+# fetch from all remote repos
+        fa = fetch --all
+# list local branches 
+        br = branch
+# list all branches including remote ones
+        ba = "!git branch -a | sed 's/remotes\\///g'"
+# show status of all local branches (morst recent commit etc)
+        bs = branch -v -v
+# show last commit date/time for all local branches and sort by most recently modified
+        bd = "!git for-each-ref --sort='-committerdate:iso8601' --format=' %(committerdate:iso8601)%09%(refname)' refs/heads"
+# list the remotes that this repo is setup for
+        rs = remote show
+# shortcut for commit
+        ci = commit  
+# shortcut for cherry-pick
+        cp = cherry-pick
+# shortcut for checkout
+        co = checkout
+# commit with an empty message (do not use this normally)
+        ce = commit --allow-empty-message -m ''
+# shortcut for merge base between two commits
+        mb = merge-base
+# list all these aliases out in alphabetical order
+        la = "!git config -l | grep alias | cut -c 7- | sort"
+# show the last 5 commits
+        l5 = log -5
+# show a one line git log 
+        l1 = log --pretty=oneline
+# show a one line log with some author info 
+        ll = log --pretty=format:'%h %<(35)%an %s'
+# show a text form tree of the log in one line form
+        lx = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %<(65,trunc)%s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --abbrev-commit
+# show the log, and also the patch for each commit
+        lp = log -p
+# show last commit author
+        who = "!sh -c 'git log -i -1 --pretty=\"format:%an <%ae>\n\" --author=\"$1\"' -"
+# show last commit log
+        what = show -s --pretty='tformat:%h (%s, %ad)' --date=short
+# add to commit, but do not add whitespace changes (awesome)
+        addnw = "!sh -c 'git diff -U1 --patch -w --no-color \"$@\" | git apply --cached --ignore-space-change --ignore-whitespace' -"
+# show patch ignoring whitespace
+        pnw = "!sh -c 'git diff -U1 --patch -w --no-color \"$@\"' "            
+# show the gitk graphical tool
+        k = !gitk
+# show the local branches and tags in gitk graphical tool
+        kl = !gitk --argscmd='git for-each-ref --format=\"%(refname)\" refs/heads refs/tags'
+# show only local branches in the gitk graphical tool
+        ko = !echo $(git branch | sed s/*//g) | gitk
+# show all branches, remote and local in gitk graphical tool
+        ka = !gitk --all
+# shortcut for continue rebase 
+        rebc = rebase --continue
+# shortcut for abort rebase 
+        reba = rebase --abort
 ```
