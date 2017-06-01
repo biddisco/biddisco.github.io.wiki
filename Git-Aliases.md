@@ -1,8 +1,8 @@
 ```
 [alias]
-# show current status
+# shortcut to show current status
         st = status
-# show log, but also show file names changedd
+# show log, but also show file names changed
         wc = whatchanged
 # show only the names of files that are different between two commits
         dn = diff --name-only
@@ -20,11 +20,11 @@
         br = branch
 # list all branches including remote ones
         ba = "!git branch -a | sed 's/remotes\\///g'"
-# show status of all local branches (morst recent commit etc)
+# show status of all local branches (most recent commit etc)
         bs = branch -v -v
 # show last commit date/time for all local branches and sort by most recently modified
         bd = "!git for-each-ref --sort='-committerdate:iso8601' --format=' %(committerdate:iso8601)%09%(refname)' refs/heads"
-# list the remotes that this repo is setup for
+# list the remotes, or show full info for an individual remote
         rs = remote show
 # shortcut for commit
         ci = commit  
