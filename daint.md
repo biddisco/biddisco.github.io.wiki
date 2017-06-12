@@ -8,8 +8,6 @@ module load PrgEnv-gnu
 module unload gcc
 module load gcc/6.2.0
 #
-module load boost/1.62.0
-#
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
@@ -28,8 +26,7 @@ JEMALLOC_VER=4.5.0
 OTF2_VER=2.0
 BOOST_VER=1.63.0
 BOOST_SUFFIX=1_63_0
-BOOST_ROOT=
-
+BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER/gni_620
 ```
 ### #libfabric
 ```
