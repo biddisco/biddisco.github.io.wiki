@@ -57,7 +57,7 @@ wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_S
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++11" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags="-std=c++14" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
 ### #OTF2 (for APEX)
