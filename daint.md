@@ -27,6 +27,7 @@ OTF2_VER=2.0
 BOOST_VER=1.63.0
 BOOST_SUFFIX=1_63_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER/gni_620
+PAPI_VER=5.5.1
 ```
 ### #libfabric
 ```
@@ -67,6 +68,13 @@ tar -xzf otf2-2.0.tar.gz
 cd otf2-2.0/
 ./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
+```
+### PAPI 
+```
+wget http://icl.utk.edu/projects/papi/downloads/papi-${PAPI_VER}.tar.gz
+tar -xzf papi-${PAPI_VER}.tar.gz
+cd papi-${PAPI_VER}
+./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 ```
 
 ### HPX libfabric - GCC 6.2.0
