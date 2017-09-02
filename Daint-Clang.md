@@ -90,7 +90,7 @@ cd papi-${PAPI_VER}
 
 ### HPX - clang
 ```
-cmake $HOME/hpx \
+cmake \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/clang \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_CXX_COMPILER=$CXX \
