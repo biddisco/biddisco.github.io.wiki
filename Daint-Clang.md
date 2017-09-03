@@ -5,17 +5,18 @@
 module unload PrgEnv-cray
 module unload PrgEnv-gnu
 
-# clang is compiled and installed in /users/biddisco/apps/daint/llvm
+# assuming clang is compiled and installed in /users/biddisco/apps/daint/llvm
+export CLANG_ROOT=/users/biddisco/apps/daint/llvm
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I/users/biddisco/apps/daint/llvm/include/c++/v1"
-export LDFLAGS="-L/users/biddisco/apps/daint/llvm/lib -rpath /users/biddisco/apps/daint/llvm/lib -std=c++17 -stdlib=libc++"
+export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib -std=c++17 -stdlib=libc++"
 #
-export CC=/users/biddisco/apps/daint/llvm/bin/clang
-export CXX=/users/biddisco/apps/daint/llvm/bin/clang++
-export CPP=/users/biddisco/apps/daint/llvm/bin/clang-cpp
+export CC=$CLANG_ROOT/bin/clang
+export CXX=$CLANG_ROOT/bin/clang++
+export CPP=$CLANG_ROOT/bin/clang-cpp
 #
-export PATH=/users/biddisco/apps/daint/llvm/bin:$PATH
-export LD_LIBRARY_PATH=/users/biddisco/apps/daint/llvm/lib:$LD_LIBRARY_PATH
+export PATH=$CLANG_ROOT/bin:$PATH
+export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
 
 # for cuda, not yet tested
 export FLAGS="--cuda-path=$CUDATOOLKIT_HOME \
@@ -28,6 +29,7 @@ export FLAGS="--cuda-path=$CUDATOOLKIT_HOME \
 
 # our build directory root for all clang compiled projects in one place 
 alias cdb='cd $SCRATCH/build/clang'
+export BUILD_ROOT=$SCRATCH/build/clang
 
 # Apex output for HPX
 export APEX_OTF2=1
@@ -44,6 +46,19 @@ BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
+
+### #Compile clang (and other tools needed in one pass)
+```
+# Skip this step if clang is already built
+# Note that you will need module load PrgEnv-gnu when building clang
+cdb
+git clone https://github.com/llvm-project/llvm-project-20170507/llvm-project
+cd llvm-project
+git config branch.master.rebase true
+mkdir llvm-build && cd llvm-build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" -DLLVM_TARGETS_TO_BUILD="X86;NVPTX" $BUILD_ROOT/llvm-project/llvm
+```
+
 ### #Boost
 ```
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
@@ -52,8 +67,10 @@ cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
 ./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
 ```
-### #cpptest of compiler using cmake
+
+### #cpptest (basic compiler/cmake/boost test project to check all ok)
 ```
+# if this produces working binaries, then 99% of problems are solved
 cdb
 git clone https://github.com/biddisco/cpptest.git
 cd cpptest
@@ -68,10 +85,7 @@ cmake \
  ..
 make -j
 ```
-### #libfabric
-```
-./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
-```
+
 ### #hwloc
 ```
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
