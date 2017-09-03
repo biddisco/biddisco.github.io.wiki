@@ -8,17 +8,18 @@ module unload PrgEnv-gnu
 
 # assuming clang is compiled and installed in /users/biddisco/apps/daint/llvm
 export CLANG_ROOT=/users/biddisco/apps/daint/llvm
-export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
-export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib -std=c++17 -stdlib=libc++"
-#
 export CC=$CLANG_ROOT/bin/clang
 export CXX=$CLANG_ROOT/bin/clang++
 export CPP=$CLANG_ROOT/bin/clang-cpp
 #
 export PATH=$CLANG_ROOT/bin:$PATH
 export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
-
+#
+export CFLAGS=-fPIC
+export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
+export CXXLDFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
+#
 # for cuda, (not yet tested 03/09/2017)
 export CUDAFLAGS="--cuda-path=$CUDATOOLKIT_HOME \
  -L$CUDATOOLKIT_HOME/lib64 \
@@ -67,7 +68,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
+./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$CXXLDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
 ```
 
 ### #cpptest (basic compiler/cmake/boost test project to check all ok)
