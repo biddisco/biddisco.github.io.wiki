@@ -167,3 +167,18 @@ cmake \
  -DHPX_WITH_IO_POOL:BOOL=OFF \
  /project/csvis/biddisco/src/hpx
 ```
+
+### #linear-algebra
+```
+cmake \
+ -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_CXX_COMPILER=$CXX \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DCMAKE_SHARED_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DBoost_ADDITIONAL_VERSIONS=1.65 \
+ -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
+ -DBoost_COMPILER=-clang60 \
+ -DHPX_DIR=$BUILD_ROOT/hpx/lib/cmake/HPX \
+ /scratch/snx1600/biddisco/src/hvtkm/linear_algebra
+```
