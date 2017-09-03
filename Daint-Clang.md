@@ -4,7 +4,8 @@
 ```
 module unload PrgEnv-cray
 module unload PrgEnv-gnu
-#
+
+# clang is compiled and installed in /users/biddisco/apps/daint/llvm
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I/users/biddisco/apps/daint/llvm/include/c++/v1"
 export LDFLAGS="-L/users/biddisco/apps/daint/llvm/lib -rpath /users/biddisco/apps/daint/llvm/lib -std=c++17 -stdlib=libc++"
@@ -12,10 +13,11 @@ export LDFLAGS="-L/users/biddisco/apps/daint/llvm/lib -rpath /users/biddisco/app
 export CC=/users/biddisco/apps/daint/llvm/bin/clang
 export CXX=/users/biddisco/apps/daint/llvm/bin/clang++
 export CPP=/users/biddisco/apps/daint/llvm/bin/clang-cpp
-
+#
 export PATH=/users/biddisco/apps/daint/llvm/bin:$PATH
 export LD_LIBRARY_PATH=/users/biddisco/apps/daint/llvm/lib:$LD_LIBRARY_PATH
 
+# for cuda, not yet tested
 export FLAGS="--cuda-path=$CUDATOOLKIT_HOME \
     -L$CUDATOOLKIT_HOME/lib64 \
     -L$CUDATOOLKIT_HOME/extras/CUPTI/lib64 \
@@ -24,7 +26,10 @@ export FLAGS="--cuda-path=$CUDATOOLKIT_HOME \
     -L/opt/cray/nvidia/default/lib64 \
 -lcuda"
 
-# Apex output
+# our build directory root for all clang compiled projects in one place 
+alias cdb='cd $SCRATCH/build/clang'
+
+# Apex output for HPX
 export APEX_OTF2=1
 export APEX_PROFILE=1
 export APEX_SCREEN_OUTPUT=1
@@ -46,6 +51,22 @@ tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
 ./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
+```
+### #cpptest of compiler using cmake
+```
+cdb
+git clone https://github.com/biddisco/cpptest.git
+cd cpptest
+mkdir build
+cd build
+cmake \ 
+ -DCMAKE_CXX_COMPILER=$CXX \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
+ -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
+ -DBoost_COMPILER=-clang60 \
+ ..
+make -j
 ```
 ### #libfabric
 ```
@@ -92,8 +113,8 @@ cmake \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx \
  -DCMAKE_BUILD_TYPE=Debug \
  -DCMAKE_CXX_COMPILER=$CXX \
- -DCMAKE_CXX_FLAGS="$FLAGS" \
- -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
  -DHPX_WITH_CUDA=On \
  -DHPX_WITH_CUDA_CLANG=On \
  -DHPX_WITH_HWLOC:BOOL=ON \
@@ -118,7 +139,6 @@ cmake \
  -DHPX_WITH_MAX_CPU_COUNT=256 \
  -DHPX_WITH_MORE_THAN_64_THREADS=ON \
  /project/csvis/biddisco/src/hpx
-
 ```
 ## old
 ```
