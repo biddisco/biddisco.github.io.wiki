@@ -83,6 +83,8 @@ cmake \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
  -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
+ -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
+ -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  -DBoost_COMPILER=-clang60 \
  ..
 make -j
@@ -180,5 +182,7 @@ cmake \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
  -DBoost_COMPILER=-clang60 \
  -DHPX_DIR=$BUILD_ROOT/hpx/lib/cmake/HPX \
+ -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
+ -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  /scratch/snx1600/biddisco/src/hvtkm/linear_algebra
 ```
