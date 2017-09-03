@@ -1,6 +1,7 @@
-# Daint
+# Daint Clang
+Please note that this page is intentionally written in such a way that chunks can be copied verbatim (including comments and section titles) and pasted directly into a bash shell. The idea is to make it as easy as possible to select the block you need use it directly. Usually following each of the blocks/section sequentially and skipping the ones you don't want/need.
 
-## prerequisites
+## #prerequisites
 ```
 module unload PrgEnv-cray
 module unload PrgEnv-gnu
@@ -18,25 +19,25 @@ export CPP=$CLANG_ROOT/bin/clang-cpp
 export PATH=$CLANG_ROOT/bin:$PATH
 export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
 
-# for cuda, not yet tested
-export FLAGS="--cuda-path=$CUDATOOLKIT_HOME \
-    -L$CUDATOOLKIT_HOME/lib64 \
-    -L$CUDATOOLKIT_HOME/extras/CUPTI/lib64 \
-    -Wl,--as-needed -Wl,-lcupti -Wl,-lcudart -Wl,--no-as-needed \
-    -L/opt/cray/nvidia/default/lib64 \
-    -L/opt/cray/nvidia/default/lib64 \
--lcuda"
+# for cuda, (not yet tested 03/09/2017)
+export CUDAFLAGS="--cuda-path=$CUDATOOLKIT_HOME \
+ -L$CUDATOOLKIT_HOME/lib64 \
+ -L$CUDATOOLKIT_HOME/extras/CUPTI/lib64 \
+ -Wl,--as-needed -Wl,-lcupti -Wl,-lcudart -Wl,--no-as-needed \
+ -L/opt/cray/nvidia/default/lib64 \
+ -L/opt/cray/nvidia/default/lib64 \
+ -lcuda"
 
 # our build directory root for all clang compiled projects in one place 
-alias cdb='cd $SCRATCH/build/clang'
 export BUILD_ROOT=$SCRATCH/build/clang
+# shortcut to go there
+alias cdb='cd $BUILD_ROOT'
 
-# Apex output for HPX
-export APEX_OTF2=1
-export APEX_PROFILE=1
-export APEX_SCREEN_OUTPUT=1
+# Optional shortcuts for Apex output in HPX
+alias APEX_OFF='export APEX_SCREEN_OUTPUT=0;export APEX_PROFILE=0;export APEX_OTF2=0'
+alias APEX_ON='export APEX_SCREEN_OUTPUT=1;export APEX_PROFILE=1;export APEX_OTF2=1'
 
-# Versions
+# Versions we will install
 INSTALL_ROOT=$HOME/apps/daint/clang
 HWLOC_VER=1.11.7
 JEMALLOC_VER=5.0.1
@@ -61,6 +62,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABL
 
 ### #Boost
 ```
+cdb
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
@@ -74,8 +76,7 @@ cd boost_$BOOST_SUFFIX
 cdb
 git clone https://github.com/biddisco/cpptest.git
 cd cpptest
-mkdir build
-cd build
+mkdir build && cd build
 cmake \
  -DCMAKE_CXX_COMPILER=$CXX \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
@@ -88,6 +89,7 @@ make -j
 
 ### #hwloc
 ```
+cdb
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
@@ -97,6 +99,7 @@ make -j8 install
 
 ### #jemalloc
 ```
+cdb
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
@@ -105,24 +108,28 @@ cd jemalloc-$JEMALLOC_VER
 make -j8 -k install
 ```
 
-### OTF2 (for APEX)
+### #OTF2 (for APEX)
 ```
+cdb
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
 tar -xzf otf2-2.0.tar.gz
 cd otf2-2.0/
 ./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
 ```
-### PAPI 
+### #PAPI 
 ```
+cdb
 wget http://icl.utk.edu/projects/papi/downloads/papi-${PAPI_VER}.tar.gz
 tar -xzf papi-${PAPI_VER}.tar.gz
 cd papi-${PAPI_VER}
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 ```
 
-### HPX - clang
+### #HPX (assumes you have an existing hpx source dir, set correct path)
 ```
+cdb
+mkdir hpx && cd hpx 
 cmake \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx \
  -DCMAKE_BUILD_TYPE=Debug \
@@ -153,24 +160,4 @@ cmake \
  -DHPX_WITH_MAX_CPU_COUNT=256 \
  -DHPX_WITH_MORE_THAN_64_THREADS=ON \
  /project/csvis/biddisco/src/hpx
-```
-## old
-```
--DSUBPROJECT_Blaze:BOOL=OFF \
--DSUBPROJECT_HPX:BOOL=ON \
--DSUBPROJECT_HPX_linalg:BOOL=ON \
--DSUBPROJECT_HPX_sort:BOOL=OFF \
--DSUBPROJECT_VTKm:BOOL=OFF \
--DSUBPROJECT_Vc:BOOL=OFF \
--DSUBPROJECT_cell_algorithms:BOOL=OFF \
--DSUBPROJECT_cpptest:BOOL=ON \
--DSUBPROJECT_hpxsplat:BOOL=OFF \
--DSUBPROJECT_octotiger:BOOL=OFF \
--DSUBPROJECT_spin_glass_solver:BOOL=OFF \
--DSUBPROJECT_vtkmtest:BOOL=OFF \
--DLAPACK_LIBS:PATH="-L/lib/intel64 -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" \
--DHDF5_DIR=$INSTALL_ROOT/hdf5/1.8.17/share/cmake \
-
-make -j8 osu_latency_exe network_storage_exe hello_world_exe
-make -j8 tests.unit tests.regressions examples install
 ```
