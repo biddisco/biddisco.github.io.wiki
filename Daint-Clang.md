@@ -18,7 +18,7 @@ export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
 export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
-export CXXLDFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
+export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 #
 # for cuda, (not yet tested 03/09/2017)
 export CUDAFLAGS="--cuda-path=$CUDATOOLKIT_HOME \
@@ -68,7 +68,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$CXXLDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
+./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDCXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
 ```
 
 ### #cpptest (basic compiler/cmake/boost test project to check all ok)
