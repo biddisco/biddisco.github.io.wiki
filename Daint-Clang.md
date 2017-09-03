@@ -3,13 +3,12 @@
 ## prerequisites
 ```
 module unload PrgEnv-cray
-module load PrgEnv-gnu
+module unload PrgEnv-gnu
 #
-module unload gcc
-#
-export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
-export CXXFLAGS=-fPIC
+export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I/users/biddisco/apps/daint/llvm/include/c++/v1"
+export LDFLAGS="-L/users/biddisco/apps/daint/llvm/lib -rpath /users/biddisco/apps/daint/llvm/lib -std=c++17 -stdlib=libc++"
+#
 export CC=/users/biddisco/apps/daint/llvm/bin/clang
 export CXX=/users/biddisco/apps/daint/llvm/bin/clang++
 export CPP=/users/biddisco/apps/daint/llvm/bin/clang-cpp
@@ -40,6 +39,14 @@ BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
+### #Boost
+```
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
+```
 ### #libfabric
 ```
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
@@ -61,15 +68,6 @@ cd jemalloc-$JEMALLOC_VER
 ./autogen.sh
 ./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
-```
-
-### #Boost
-```
-wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
-tar -xzf boost_$BOOST_SUFFIX.tar.gz
-cd boost_$BOOST_SUFFIX
-./bootstrap.sh 
-./b2 -j8 toolset=clang cxxflags="-std=c++17 -stdlib=libc++" linkflags="-std=c++17 -stdlib=libc++" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
 ```
 
 ### OTF2 (for APEX)
