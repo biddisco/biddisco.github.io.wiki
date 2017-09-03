@@ -59,7 +59,7 @@ git clone https://github.com/biddisco/cpptest.git
 cd cpptest
 mkdir build
 cd build
-cmake \ 
+cmake \
  -DCMAKE_CXX_COMPILER=$CXX \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
  -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
