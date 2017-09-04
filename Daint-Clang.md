@@ -166,12 +166,13 @@ cmake \
  -DHPX_WITH_TIMER_POOL:BOOL=OFF \
  -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
  -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
+ -DMPI_CXX_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  /project/csvis/biddisco/src/hpx
 ```
 
 ### #HPX (assumes you have an existing hpx source dir, set correct path)
 ```
-# note HPX_WITH_NETWORKING disabled here
+# note HPX_WITH_NETWORKING disabled here for JB projects
 cdb
 mkdir hpx && cd hpx 
 cmake \
