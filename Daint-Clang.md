@@ -168,7 +168,7 @@ cmake \
  -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
  -DHPX_WITH_DATAPAR_VC=ON \
  -DHPX_WITH_DATAPAR_VC_NO_LIBRARY=ON \
- -DVc_DIR=/users/biddisco/apps/daint/clang/vc-relwithdebinfo \
+ -DVc_DIR=$INSTALL_ROOT/vc-relwithdebinfo/lib/cmake/Vc \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
@@ -185,6 +185,7 @@ cmake \
  -DHPX_WITH_MORE_THAN_64_THREADS=ON \
  -DHPX_WITH_TIMER_POOL:BOOL=OFF \
  -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
+ -DMPI_CXX_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
  -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  -DMPI_CXX_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  /project/csvis/biddisco/src/hpx
