@@ -5,6 +5,7 @@ Please note that this page is intentionally written in such a way that chunks ca
 ```
 module unload PrgEnv-cray
 module unload PrgEnv-gnu
+module load cudatoolkit
 
 # assuming clang is compiled and installed in /users/biddisco/apps/daint/llvm
 export CLANG_ROOT=/users/biddisco/apps/daint/llvm
@@ -222,7 +223,7 @@ cmake \
  -DBoost_ADDITIONAL_VERSIONS=1.65 \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
  -DBoost_COMPILER=-clang60 \
- -DHPX_DIR=/users/biddisco/apps/daint/clang/hpx-relwithdebinfo/lib/cmake/HPX \
+ -DHPX_DIR=$BUILD_ROOT/hpx/lib/cmake/HPX \
  -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
  -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  /scratch/snx1600/biddisco/src/hvtkm/linear_algebra
