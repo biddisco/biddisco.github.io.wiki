@@ -214,7 +214,7 @@ cmake \
 ### #linear-algebra
 ```
 cmake \
- -DCMAKE_BUILD_TYPE=Debug \
+ -DCMAKE_BUILD_TYPE=RelWithDebInfo \
  -DCMAKE_CXX_COMPILER=$CXX \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
  -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS -L/opt/nvidia/cudatoolkit8.0/8.0.54_2.2.8_ga620558-2.1/lib64" \
@@ -222,7 +222,7 @@ cmake \
  -DBoost_ADDITIONAL_VERSIONS=1.65 \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
  -DBoost_COMPILER=-clang60 \
- -DHPX_DIR=$BUILD_ROOT/hpx/lib/cmake/HPX \
+ -DHPX_DIR=/users/biddisco/apps/daint/clang/hpx-relwithdebinfo/lib/cmake/HPX \
  -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
  -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
  /scratch/snx1600/biddisco/src/hvtkm/linear_algebra
