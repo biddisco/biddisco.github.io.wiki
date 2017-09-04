@@ -17,7 +17,7 @@ export PATH=$CLANG_ROOT/bin:$PATH
 export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
 #
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
 export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
 export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 #
@@ -130,6 +130,22 @@ cd papi-${PAPI_VER}
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 ```
 
+### #Vc-relwithdebinfo
+```
+cdb
+mkdir vc
+cd vc
+cmake \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/vc-relwithdebinfo \
+ -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+ -DCMAKE_CXX_COMPILER=$CXX \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DBUILD_EXAMPLES=OFF \
+ -DBUILD_TESTING=OFF \
+ -DENABLE_MIC=OFF \
+ /project/csvis/biddisco/src/Vc
+```
+
 ### #HPX-RelWithDebInfo
 ```
 cdb
@@ -150,6 +166,9 @@ cmake \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
  -DBoost_COMPILER=-clang60 \
  -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
+ -DHPX_WITH_DATAPAR_VC=ON \
+ -DHPX_WITH_DATAPAR_VC_NO_LIBRARY=ON \
+ -DVc_DIR=/users/biddisco/apps/daint/clang/vc-relwithdebinfo \
  -DHPX_WITH_TESTS:BOOL=ON \
  -DHPX_WITH_TESTS_BENCHMARKS:BOOL=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD:BOOL=OFF \
