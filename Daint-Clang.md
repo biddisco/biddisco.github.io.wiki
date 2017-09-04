@@ -171,6 +171,10 @@ cmake \
  /project/csvis/biddisco/src/hpx
 ```
 
+***
+# **Below this point is not relevant for the hackathon, JB projects**
+***
+
 ### #HPX (assumes you have an existing hpx source dir, set correct path)
 ```
 # note HPX_WITH_NETWORKING disabled here for JB projects
