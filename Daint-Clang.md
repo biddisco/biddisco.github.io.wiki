@@ -130,6 +130,7 @@ cd papi-${PAPI_VER}
 ```
 
 ### #HPX-RelWithDebInfo
+```
 cdb
 mkdir hpx-relwithdebinfo && cd hpx-relwithdebinfo
 cmake \
