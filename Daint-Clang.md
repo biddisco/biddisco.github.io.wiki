@@ -172,7 +172,8 @@ cmake \
 ```
 
 ***
-# **Below this point is not relevant for the hackathon, JB projects**
+# **Below this point is not relevant for the hackathon**
+  **JB projects only**
 ***
 
 ### #HPX (assumes you have an existing hpx source dir, set correct path)
