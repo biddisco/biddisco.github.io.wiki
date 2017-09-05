@@ -6,7 +6,7 @@ module unload PrgEnv-cray
 module load PrgEnv-gnu
 #
 module unload gcc
-module load gcc/6.2.0
+module load gcc/5.3.0
 #
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
@@ -22,11 +22,11 @@ export APEX_SCREEN_OUTPUT=1
 # Versions
 INSTALL_ROOT=$HOME/apps/daint
 HWLOC_VER=1.11.7
-JEMALLOC_VER=4.5.0
+JEMALLOC_VER=5.0.1
 OTF2_VER=2.0
-BOOST_VER=1.63.0
-BOOST_SUFFIX=1_63_0
-BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER/gni_620
+BOOST_VER=1.65.0
+BOOST_SUFFIX=1_65_0
+BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER/gni_530
 PAPI_VER=5.5.1
 ```
 ### #libfabric
