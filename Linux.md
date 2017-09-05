@@ -1,4 +1,15 @@
 ```
+# assuming clang is compiled and installed in /users/biddisco/apps/daint/llvm
+export CLANG_ROOT=$HOME/apps/llvm
+export CC=$CLANG_ROOT/bin/clang
+export CXX=$CLANG_ROOT/bin/clang++
+export CPP=$CLANG_ROOT/bin/clang-cpp
+#
+export PATH=$CLANG_ROOT/bin:$PATH
+export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
+```
+
+```
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
 ```
