@@ -31,6 +31,17 @@ BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
+
+### #Boost
+```
+cdb
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi -j8 install
+```
+
 ### #libfabric
 ```
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
@@ -54,16 +65,6 @@ cd jemalloc-$JEMALLOC_VER
 ./autogen.sh
 ./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
-```
-
-### #Boost
-```
-cdb
-wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
-tar -xzf boost_$BOOST_SUFFIX.tar.gz
-cd boost_$BOOST_SUFFIX
-./bootstrap.sh 
-./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi -j8 install
 ```
 
 ### OTF2 (for APEX)
