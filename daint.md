@@ -85,7 +85,7 @@ cd papi-${PAPI_VER}
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 ```
 
-### HPX libfabric - GCC 6.2.0
+### HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
