@@ -8,11 +8,13 @@ module load PrgEnv-gnu
 module unload gcc
 module load gcc/6.2.0
 #
-export LDFLAGS=-dynamic
-export CFLAGS=-fPIC
-export CXXFLAGS=-fPIC
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
+#
+export CFLAGS=-fPIC
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
 # Apex output
 export APEX_OTF2=1
@@ -61,7 +63,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++14" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
+./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi -j8 install
 ```
 
 ### OTF2 (for APEX)
