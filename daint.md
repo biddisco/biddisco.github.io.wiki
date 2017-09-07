@@ -6,7 +6,7 @@ module unload PrgEnv-cray
 module load PrgEnv-gnu
 #
 module unload gcc
-module load gcc/5.3.0
+module load gcc/6.2.0
 #
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
@@ -26,7 +26,7 @@ JEMALLOC_VER=5.0.1
 OTF2_VER=2.0
 BOOST_VER=1.65.0
 BOOST_SUFFIX=1_65_0
-BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER/gni_530
+BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
 ### #libfabric
@@ -61,7 +61,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++11" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
+./b2 cxxflags="-std=c++14" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi -j8 install
 ```
 
 ### OTF2 (for APEX)
