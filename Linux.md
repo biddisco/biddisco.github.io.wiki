@@ -1,5 +1,6 @@
+### #Settings for Clang build
 ```
-# assuming clang is compiled and installed in /users/biddisco/apps/daint/llvm
+# assuming clang is compiled and installed in /users/biddisco/apps/llvm
 export CLANG_ROOT=$HOME/apps/llvm
 export CC=$CLANG_ROOT/bin/clang
 export CXX=$CLANG_ROOT/bin/clang++
@@ -7,13 +8,30 @@ export CPP=$CLANG_ROOT/bin/clang-cpp
 #
 export PATH=$CLANG_ROOT/bin:$PATH
 export LD_LIBRARY_PATH=$CLANG_ROOT/lib:$LD_LIBRARY_PATH
-```
 
-```
 export CFLAGS=-fPIC
-export CXXFLAGS=-fPIC
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
+export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
+
+export Boost_COMPILER=-clang60
 ```
 
+### #Settings for GCC build
+```
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++
+export CPP=/usr/bin/g++
+
+export CFLAGS=-fPIC
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14 -stdlib=libc++"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
+
+export Boost_COMPILER=-gcc71
+```
+
+### #Settings for all builds
 ```
 # Versions
 
@@ -29,6 +47,21 @@ PAPI_VER=5.5.1
 # Optional shortcuts for Apex output in HPX
 alias APEX_OFF='export APEX_SCREEN_OUTPUT=0;export APEX_PROFILE=0;export APEX_OTF2=0'
 alias APEX_ON='export APEX_SCREEN_OUTPUT=1;export APEX_PROFILE=1;export APEX_OTF2=1'
+```
+
+### #Boost
+```
+cdb
+wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --without-mpi --without-python --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
+
+### #cpptest
+```
+cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST_ROOT -DBoost_COMPILER=$Boost_COMPILER ~/src/cpptest/
 ```
 
 ### #libfabric
@@ -65,16 +98,6 @@ tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
 ./autogen.sh --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
-```
-
-### #Boost
-```
-cdb
-wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
-tar -xzf boost_$BOOST_SUFFIX.tar.gz
-cd boost_$BOOST_SUFFIX
-./bootstrap.sh 
-./b2 cxxflags="-std=c++14" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
 
 ### #OTF2 (for APEX)
