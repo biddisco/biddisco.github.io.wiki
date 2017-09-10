@@ -24,7 +24,7 @@ export CXX=/usr/bin/g++
 export CPP=/usr/bin/g++
 
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14 -stdlib=libc++"
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
 export LDFLAGS=""
 export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
