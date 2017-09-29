@@ -205,9 +205,12 @@ cmake \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
  -DHPX_WITH_PAPI:BOOL=ON \
- -DHPX_WITH_APEX:BOOL=OFF \
- -DAPEX_WITH_OTF2:BOOL=OFF \
+ -DHPX_WITH_APEX:BOOL=ON \
+ -DAPEX_WITH_OTF2:BOOL=ON \
  -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  /home/biddisco/src/hpx
+```
+```
+make clean && rm -rf lib/* bin/* && cmake -DCMAKE_BUILD_TYPE=Debug . && make -j8 simple_resource_partitioner_exe
 ```
 
