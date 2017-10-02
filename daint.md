@@ -177,7 +177,7 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  /project/csvis/biddisco/src/hpx
 ```
-
+```
 -DSUBPROJECT_Blaze:BOOL=OFF \
 -DSUBPROJECT_HPX:BOOL=ON \
 -DSUBPROJECT_HPX_linalg:BOOL=ON \
@@ -192,7 +192,8 @@ cmake \
 -DSUBPROJECT_vtkmtest:BOOL=OFF \
 -DLAPACK_LIBS:PATH="-L/lib/intel64 -Wl,--no-as-needed -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" \
 -DHDF5_DIR=$INSTALL_ROOT/hdf5/1.8.17/share/cmake \
-
+```
+```
 make -j8 osu_latency_exe network_storage_exe hello_world_exe
 make -j8 tests.unit tests.regressions examples install
 ```
