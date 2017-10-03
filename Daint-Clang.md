@@ -55,11 +55,12 @@ PAPI_VER=5.5.1
 # Skip this step if clang is already built
 # Note that you will need module load PrgEnv-gnu when building clang
 cdb
-git clone https://github.com/llvm-project/llvm-project-20170507/llvm-project
+git clone --depth 1 https://github.com/llvm-project/llvm-project-20170507 llvm-project
 cd llvm-project
 git config branch.master.rebase true
 mkdir llvm-build && cd llvm-build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" -DLLVM_TARGETS_TO_BUILD="X86;NVPTX" $BUILD_ROOT/llvm-project/llvm
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" -DLLVM_TARGETS_TO_BUILD="X86;NVPTX" ../llvm
+make -j install
 ```
 
 ### #Boost
@@ -69,7 +70,7 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDCXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python -j8 install
+./b2 toolset=clang cxxflags="$CXXFLAGS -D_LIBCPP_ENABLE_CXX17_REMOVED_AUTO_PTR" linkflags="$LDCXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 
 ### #cpptest (basic compiler/cmake/boost test project to check all ok)
@@ -84,8 +85,8 @@ cmake \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
  -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
  -DBOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER \
- -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
- -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
+ -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/lib/libmpich.so \
+ -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/include \
  -DBoost_COMPILER=-clang60 \
  ..
 make -j
@@ -151,7 +152,7 @@ cmake \
 cdb
 mkdir hpx-relwithdebinfo && cd hpx-relwithdebinfo
 cmake \
- -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx-relwithdebinfo \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/rdhpx \
  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
  -DCMAKE_CXX_COMPILER=$CXX \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
@@ -177,17 +178,17 @@ cmake \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
- -DHPX_WITH_PAPI:BOOL=OFF \
- -DHPX_WITH_APEX:BOOL=OFF \
- -DAPEX_WITH_OTF2:BOOL=OFF \
- -DHPX_WITH_THREAD_IDLE_RATES:BOOL=OFF \
+ -DHPX_WITH_PAPI:BOOL=ON \
+ -DHPX_WITH_APEX:BOOL=ON \
+ -DAPEX_WITH_OTF2:BOOL=ON \
+ -DHPX_WITH_THREAD_IDLE_RATES:BOOL=ON \
  -DHPX_WITH_MAX_CPU_COUNT=256 \
  -DHPX_WITH_MORE_THAN_64_THREADS=ON \
  -DHPX_WITH_TIMER_POOL:BOOL=OFF \
- -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
- -DMPI_CXX_LIBRARIES=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/lib/libmpich.so \
- -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
- -DMPI_CXX_INCLUDE_PATH=/opt/cray/pe/mpt/7.5.2/gni/mpich-cray/8.4/include \
+ -DMPI_C_LIBRARIES=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/lib/libmpich.so \
+ -DMPI_CXX_LIBRARIES=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/lib/libmpich.so \
+ -DMPI_INCLUDE_PATH=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/include \
+ -DMPI_CXX_INCLUDE_PATH=/opt/cray/pe/mpt/default/gni/mpich-cray/8.6/include \
  /project/csvis/biddisco/src/hpx
 ```
 
