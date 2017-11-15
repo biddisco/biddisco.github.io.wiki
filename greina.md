@@ -4,30 +4,58 @@
 ```
 module load MVAPICH2/2.2b-GCC-5.3.0
 module load cuda80
+
+export CFLAGS=-fPIC
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
+
+# Apex output
+export APEX_OTF2=1
+export APEX_PROFILE=1
+export APEX_SCREEN_OUTPUT=1
+
+# Versions
+INSTALL_ROOT=$HOME/apps/
+HWLOC_VER=1.11.8
+JEMALLOC_VER=5.0.1
+OTF2_VER=2.0
+BOOST_VER=1.65.1
+BOOST_SUFFIX=1_65_1
+BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
+PAPI_VER=5.5.1
 ```
 
 ### Boost
 ```
- ./bootstrap.sh --prefix=$HOME/apps/boost-1_59_0
-./b2 cxxflags="-std=c++14" --prefix=$HOME/apps/boost-1_59_0 --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+cdb
+wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
+
 ```
 
 ### HWLoc
 ```
-wget https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.3.tar.gz
-tar -xzf hwloc-1.11.3.tar.gz
-cd hwloc-1.11.3
-./configure --prefix=${HOME}/apps/hwloc-1.11.3
+cdb
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
+tar -xzf hwloc-$HWLOC_VER.tar.gz
+cd hwloc-$HWLOC_VER
+./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER
 make -j8 install
 ```
 
 ### jemalloc
 ```
-wget https://github.com/jemalloc/jemalloc/releases/download/4.2.1/jemalloc-4.2.1.tar.bz2
-tar -xjf jemalloc-4.2.1.tar.bz2
-cd jemalloc-4.2.1
-./configure --prefix=${HOME}/apps/jemalloc-4.2.1
-make -j8 install
+cdb
+wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
+tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
+cd jemalloc-$JEMALLOC_VER
+./autogen.sh
+./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
+make -j8 -k install
 ```
 
 ### Linear Algebra
@@ -45,26 +73,32 @@ cmake \
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
 
 cmake \
- -DSITE:STRING="cirra-gcc-5.3.0-$CPU" \
- -DCMAKE_BUILD_TYPE=Debug \
- -DHPX_WITH_NATIVE_TLS=ON \
- -DPYTHON_EXECUTABLE=/usr/bin/python \
- -DHPX_WITH_MALLOC=jemalloc \
- -DJEMALLOC_ROOT=/users/biddisco/apps/jemalloc-4.2.1 \
- -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/rmaster \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DHWLOC_ROOT=$INSTALL_ROOT/hwloc/$HWLOC_VER \
+ -DJEMALLOC_ROOT=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER \
+ -DBOOST_ROOT=$BOOST_ROOT \
  -DBoost_COMPILER=-gcc53 \
  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
  -DBoost_DEBUG=OFF \
- -DHWLOC_ROOT=/users/biddisco/apps/hwloc-1.11.3 \
- -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
- -DCMAKE_CXX_FLAGS="-std=c++11" \
+ -DBoost_ADDITIONAL_VERSIONS=1.65.1 \
+ -DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
+ -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
+ -DHPX_WITH_CXX14=ON \
+ -DHPX_WITH_HWLOC:BOOL=ON \
+ -DHPX_WITH_MALLOC=JEMALLOC \
+ -DHPX_WITH_PAPI:BOOL=OFF \
+ -DHPX_WITH_APEX:BOOL=OFF \
+ -DAPEX_WITH_OTF2:BOOL=OFF \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
+ -DCMAKE_CXX_FLAGS="-std=c++14" \
  -DDART_TESTING_TIMEOUT:STRING=60 \
- -DHPX_WITH_CUDA=ON \
  -DHPX_WITH_EXAMPLES=ON \
  -DHPX_WITH_TESTS=ON \
  -DHPX_WITH_TESTS_EXTERNAL_BUILD=OFF \
  -DHPX_WITH_TESTS_HEADERS=OFF \
- -DCUDA_TOOLKIT_ROOT_DIR=/cm/shared/apps/cuda-8/ \
  ~/src/hpx
 ```
 
