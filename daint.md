@@ -290,4 +290,10 @@ cmake \
  -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DHDF5_DIR=/scratch/daint/biddisco/apps/hdf5-1.8.17/share/cmake \
  ../../src/hlinalg/
+
+cmake \
+ -DHPX_DIR=/scratch/snx3000/biddisco/build/hpx/lib/cmake/HPX/ \
+ -DBOOST_ROOT=$BOOST_ROOT \
+ -DBoost_ADDITIONAL_VERSIONS=1.65 \
+ /scratch/snx3000/biddisco/src/hvtkm/linear_algebra
 ```
