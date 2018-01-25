@@ -66,7 +66,9 @@ cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST
 ### #MAGMA
 ```
 cmake \
+ -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/magma \
+ -DCUDA_HOST_COMPILER=/usr/bin/gcc-6 \
  -DMKLROOT=$MKL_ROOT \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
  ~/src/magma-2.3.0
