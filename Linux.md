@@ -63,7 +63,14 @@ cd boost_$BOOST_SUFFIX
 ```
 cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST_ROOT -DBoost_COMPILER=$Boost_COMPILER ~/src/cpptest/
 ```
-
+### #MAGMA
+```
+cmake \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/magma \
+ -DMKLROOT=$MKL_ROOT \
+ -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
+ ~/src/magma-2.3.0
+```
 ### #libfabric
 ```
 cdc
