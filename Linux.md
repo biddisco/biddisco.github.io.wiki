@@ -73,6 +73,21 @@ cmake \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
  ~/src/magma-2.3.0
 ```
+###
+```
+cmake \
+ -DMAGMA_DIR:PATH=/home/biddisco/apps/magma \
+ -DFFTW_INCLUDE_DIR:PATH=/usr/include \
+ -DFFTW_LIBRARY:FILEPATH=/usr/lib/libfftw3.so \
+ -DDCA_WITH_CUDA:BOOL=ON \
+ -DDCA_THREADING_LIBRARY:STRING=HPX \
+ -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+ -DCUDA_HOST_COMPILER:FILEPATH=/usr/bin/gcc-6 \
+ -DDCA_WITH_THREADED_SOLVER:BOOL=ON \
+ -DDCA_WITH_MPI:BOOL=OFF \
+ -DHPX_DIR=$HOME/build/hpx-debug/lib/cmake/HPX \
+ ~/src/dca
+```
 ### #libfabric
 ```
 cdc
