@@ -87,6 +87,10 @@ cmake \
  -DDCA_WITH_MPI:BOOL=OFF \
  -DHPX_DIR=$HOME/build/hpx-debug/lib/cmake/HPX \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
+ -DDCA_WITH_TESTS_EXTENSIVE:BOOL=ON \
+ -DDCA_WITH_TESTS_FAST:BOOL=ON \
+ -DDCA_WITH_TESTS_PERFORMANCE:BOOL=ON \
+ -DDCA_WITH_TESTS_VALIDATION:BOOL=ON \
  ~/src/dca
 ```
 ### #libfabric
