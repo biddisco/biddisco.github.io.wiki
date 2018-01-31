@@ -297,3 +297,20 @@ cmake \
  -DBoost_ADDITIONAL_VERSIONS=1.65 \
  /scratch/snx3000/biddisco/src/hvtkm/linear_algebra
 ```
+### #HDF5
+```
+wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz
+tar -xzf hdf5-1.8.20.tar.gz
+cd hdf5-1.8.20
+mkdir build
+cd build
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DALLOW_UNSUPPORTED=ON \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+ -DCMAKE_INSTALL_PREFIX=$HOME//apps/hdf5/1.8.20 \
+ ..
+```
