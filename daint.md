@@ -314,3 +314,20 @@ cmake \
  -DCMAKE_INSTALL_PREFIX=$HOME//apps/hdf5/1.8.20 \
  ..
 ```
+## Portals
+### libev
+```
+git clone https://github.com/enki/libev.git
+cd libev/
+export INSTALL_ROOT=$HOME/apps/daint
+./configure --prefix=$INSTALL_ROOT/libev
+make install
+```
+### portals
+```
+git clone https://github.com/Portals4/portals4.git
+cd portals4/
+./autogen.sh
+./configure --prefix=$INSTALL_ROOT/portals --with-ev=$INSTALL_ROOT/libev
+make -j8 install
+```
