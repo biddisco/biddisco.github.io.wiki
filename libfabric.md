@@ -1,7 +1,11 @@
 ## Settings
-export INSTALL_ROOT=/home/biddisco/apps
+export INSTALL_ROOT=$HOME/apps
 
 ## Linux : libfabric compilation, sockets only
+```
+git clone git@github.com:ofi-cray/libfabric-cray.git
+```
+Note : As of 18-04-2018 using SHA fdce96249020eddbb97e3ad521b28576c315d1f3
 ```
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-usnic --disable-udp --disable-rxm --disable-rxd
 make -j4
