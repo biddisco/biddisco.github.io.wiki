@@ -10,7 +10,6 @@ make install
 
 ## Linux : HPX with libfabric 
 ```
-cmake \
 -DCMAKE_BUILD_TYPE=Debug \
 -DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
 -DHPX_WITH_NETWORKING=ON \
@@ -29,4 +28,12 @@ cmake \
 -DHPX_PARCELPORT_LIBFABRIC_WITH_DEV_MODE=ON \
 -DHPX_PARCELPORT_LIBFABRIC_WITH_LOGGING=ON \
 -DHPX_PARCELPORT_LIBFABRIC_WITH_PERFORMANCE_COUNTERS=OFF \
+```
+## Build example using parcelport
+```
+make -j4 osu_latency_exe
+```
+## Run example using parcelport
+```
+bin/osu_latency -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.libfabric.enable=1 
 ```
