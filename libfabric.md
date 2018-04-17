@@ -1,16 +1,18 @@
 ## Settings
 export INSTALL_ROOT=/home/biddisco/apps
 
-## Linux laptop, sockets only
+## Linux : libfabric compilation, sockets only
 ```
 ./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-usnic --disable-udp --disable-rxm --disable-rxd
 make -j4
 make install
 ```
 
-## HPX with libfabric
+## Linux : HPX with libfabric 
 ```
 cmake \
+-DCMAKE_BUILD_TYPE=Debug \
+-DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
 -DHPX_WITH_NETWORKING=ON \
 -DHPX_WITH_PARCELPORT_LIBFABRIC=ON \
 -DHPX_WITH_PARCELPORT_MPI=OFF \
