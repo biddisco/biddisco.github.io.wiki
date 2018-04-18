@@ -44,7 +44,7 @@ cd boost_$BOOST_SUFFIX
 
 ### #libfabric
 ```
-./configure --prefix=$INSTALL_ROOT/libfabric --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd
+./configure --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd --disable-shm --disable-mrail --disable-tcp --enable-gni --prefix=$HOME/apps/daint/libfabric --no-recursion
 ```
 ### #hwloc
 ```
