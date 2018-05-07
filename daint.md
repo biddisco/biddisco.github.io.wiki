@@ -351,3 +351,16 @@ cd portals4/
 ./configure --prefix=$INSTALL_ROOT/portals --with-ev=$INSTALL_ROOT/libev
 make -j8 install
 ```
+### fflib
+```
+wget http://spcl.inf.ethz.ch/Research/Parallel_Programming/FFlib/fflib-0.1.1.tar.gz
+tar -xf fflib-0.1.1.tar.gz 
+cd fflib/
+export P4_INCLUDE_DIR=$HOME/apps/daint/portals/include/
+export P4_LIB_DIR=$HOME/apps/daint/portals/lib/
+export P4_TEST_DIR=/project/csstaff/biddisco/src/portals4/test
+# use the cray compiler wrapper
+export CC=/opt/cray/pe/craype/default/bin/cc
+```
+in Makefile delete the `CC=...` line and change line with `TARGET` to `TARGET  = libff.so`
+then `make`
