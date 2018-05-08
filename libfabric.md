@@ -41,3 +41,5 @@ make -j4 osu_latency_exe
 ```
 bin/osu_latency -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.libfabric.enable=1 
 ```
+
+## Design notes
