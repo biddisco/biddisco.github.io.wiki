@@ -28,7 +28,7 @@ export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
 export LDFLAGS=""
 export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
-export Boost_COMPILER=-gcc71
+export Boost_COMPILER=-gcc81
 ```
 
 ### #Settings for all builds
@@ -39,8 +39,8 @@ INSTALL_ROOT=$HOME/apps
 HWLOC_VER=1.11.7
 JEMALLOC_VER=5.0.1
 OTF2_VER=2.0
-BOOST_VER=1.65.0
-BOOST_SUFFIX=1_65_0
+BOOST_VER=1.67.0
+BOOST_SUFFIX=1_67_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 
