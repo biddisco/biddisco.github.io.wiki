@@ -335,16 +335,7 @@ cmake \
  ..
 ```
 ## Portals
-### libev
-```
-git clone https://github.com/enki/libev.git
-cd libev/
-export INSTALL_ROOT=$HOME/apps/daint
-./configure --prefix=$INSTALL_ROOT/libev
-make install
-```
-### portals
-## NB. for project d69 installation
+### NB. for project d69 installation use these directories
 ```
 cd /scratch/snx3000/biddisco/d69/src/libev
 ./configure --prefix=/scratch/snx3000/biddisco/d69/apps/libev
@@ -364,6 +355,15 @@ FFCOLL: error 10 (/scratch/snx3000/biddisco/d69/src/fflib/src/ff.c:94) on
 PtlNIInit(PTL_IFACE_DEFAULT, PTL_NI_MATCHING | PTL_NI_LOGICAL, PTL_PID_ANY, NULL, NULL, &ni_logical)
 ```
 
+### libev
+```
+git clone https://github.com/enki/libev.git
+cd libev/
+export INSTALL_ROOT=$HOME/apps/daint
+./configure --prefix=$INSTALL_ROOT/libev
+make install
+```
+### portals
 ```
 git clone https://github.com/Portals4/portals4.git
 cd portals4/
