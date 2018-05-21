@@ -344,6 +344,21 @@ export INSTALL_ROOT=$HOME/apps/daint
 make install
 ```
 ### portals
+## NB. for project d69 installation
+```
+cd /scratch/snx3000/biddisco/d69/src/libev
+./configure --prefix=/scratch/snx3000/biddisco/d69/apps/libev
+
+cd /scratch/snx3000/biddisco/d69/src/portals4
+./configure --prefix=/scratch/snx3000/biddisco/d69/apps/portals --with-ev=/scratch/snx3000/biddisco/d69/apps/libev
+
+cd /scratch/snx3000/biddisco/d69/build/fflib/
+cmake \
+  -DPORTALS_ROOT=/scratch/snx3000/biddisco/d69/apps/portals/ \
+  -DCMAKE_INSTALL_PREFIX=/scratch/snx3000/biddisco/d69/apps/fflib \
+  /scratch/snx3000/biddisco/d69/src/fflib/
+```
+
 ```
 git clone https://github.com/Portals4/portals4.git
 cd portals4/
