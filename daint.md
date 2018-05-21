@@ -350,13 +350,18 @@ cd /scratch/snx3000/biddisco/d69/src/libev
 ./configure --prefix=/scratch/snx3000/biddisco/d69/apps/libev
 
 cd /scratch/snx3000/biddisco/d69/src/portals4
-./configure --prefix=/scratch/snx3000/biddisco/d69/apps/portals --with-ev=/scratch/snx3000/biddisco/d69/apps/libev
+./configure --prefix=/scratch/snx3000/biddisco/d69/apps/portals \
+            --with-ev=/scratch/snx3000/biddisco/d69/apps/libev
 
 cd /scratch/snx3000/biddisco/d69/build/fflib/
 cmake \
   -DPORTALS_ROOT=/scratch/snx3000/biddisco/d69/apps/portals/ \
   -DCMAKE_INSTALL_PREFIX=/scratch/snx3000/biddisco/d69/apps/fflib \
   /scratch/snx3000/biddisco/d69/src/fflib/
+
+srun -n 2 -C mc --time=05:00 /scratch/snx3000/biddisco/d69/build/fflib/bin/barrier 1000
+FFCOLL: error 10 (/scratch/snx3000/biddisco/d69/src/fflib/src/ff.c:94) on 
+PtlNIInit(PTL_IFACE_DEFAULT, PTL_NI_MATCHING | PTL_NI_LOGICAL, PTL_PID_ANY, NULL, NULL, &ni_logical)
 ```
 
 ```
