@@ -3,19 +3,32 @@
 ### setup for POWER architecture nodes
 #########################
 ```
+INSTALL_ROOT=$HOME/apps
+
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++11"
-export LDFLAGS=""
-export LDCXXFLAGS="$LDFLAGS -std=c++14"
+
+# GCC
 export CC=/usr/bin/gcc
 export CXX=/usr/bin/g++
+export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++11"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++11"
+
+# Clang compiled and installed in $HOME/apps/llvm
+export CLANG_ROOT=$HOME/apps/llvm
+export PATH=$HOME/apps/llvm/bin:$PATH
+export CC=$CLANG_ROOT/bin/clang
+export CXX=$CLANG_ROOT/bin/clang++
+export CPP=$CLANG_ROOT/bin/clang-cpp
+export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++14"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
 # Apex output
 export APEX_OTF2=1
 export APEX_PROFILE=1
 export APEX_SCREEN_OUTPUT=1
 
-INSTALL_ROOT=$HOME/apps
 HWLOC_VER=1.11.10
 JEMALLOC_VER=5.1.0
 OTF2_VER=2.0
@@ -25,14 +38,27 @@ BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
 
+### #Compile clang (and other tools needed in one pass)
+```
+# Skip this step if clang is already built
+# Note that you will need CC=gcc, CXX=g++ when building clang
+cdb
+git clone --depth 1 https://github.com/llvm-project/llvm-project-20170507 llvm-project
+cd llvm-project
+git config branch.master.rebase true
+mkdir llvm-build && cd llvm-build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" -DLLVM_TARGETS_TO_BUILD="PowerPC;NVPTX" ../llvm
+make -j install
+```
+
 ### Boost
 ```
 cdb
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
-./bootstrap.sh --with-toolset=gcc
-./b2 toolset=gcc architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
+./bootstrap.sh --with-toolset=clang
+./b2 toolset=clang architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 
 ### HWLoc
