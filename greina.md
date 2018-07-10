@@ -1,14 +1,14 @@
 # Greina
-
-### setup
+#########################
+### setup for POWER architecture nodes
+#########################
 ```
-module load MVAPICH2/2.2b-GCC-5.3.0
-module load cuda80
-
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
+export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++11"
 export LDFLAGS=""
 export LDCXXFLAGS="$LDFLAGS -std=c++14"
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++
 
 # Apex output
 export APEX_OTF2=1
@@ -16,11 +16,11 @@ export APEX_PROFILE=1
 export APEX_SCREEN_OUTPUT=1
 
 INSTALL_ROOT=$HOME/apps
-HWLOC_VER=1.11.7
-JEMALLOC_VER=5.0.1
+HWLOC_VER=1.11.10
+JEMALLOC_VER=5.1.0
 OTF2_VER=2.0
-BOOST_VER=1.67.0
-BOOST_SUFFIX=1_67_0
+BOOST_VER=1.65.1
+BOOST_SUFFIX=1_65_1
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
 PAPI_VER=5.5.1
 ```
@@ -31,9 +31,8 @@ cdb
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
-./bootstrap.sh 
-./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
-
+./bootstrap.sh --with-toolset=gcc
+./b2 toolset=gcc architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 
 ### HWLoc
@@ -55,6 +54,17 @@ cd jemalloc-$JEMALLOC_VER
 ./autogen.sh
 ./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
+```
+
+### cpptest
+```
+cmake \
+  -DCMAKE_CXX_FLAGS=-std=c++11 \
+  -DBOOST_ROOT=$HOME/apps/boost/$BOOST_VER \
+  -DBoost_COMPILER=-gcc48 \
+  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
+  -DBoost_DEBUG=OFF  \
+  ~/src/cpptest/
 ```
 
 ### Linear Algebra
@@ -79,20 +89,17 @@ cmake \
  -DHWLOC_ROOT=$INSTALL_ROOT/hwloc/$HWLOC_VER \
  -DJEMALLOC_ROOT=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER \
  -DBOOST_ROOT=$BOOST_ROOT \
- -DBoost_COMPILER=-gcc53 \
- -DBoost_LIB_PREFIX:CACHE:STRING=lib \
- -DBoost_DEBUG=OFF \
  -DBoost_ADDITIONAL_VERSIONS=1.65.1 \
  -DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
  -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
- -DHPX_WITH_CXX14=ON \
+ -DHPX_WITH_CXX11=ON \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DHPX_WITH_PAPI:BOOL=OFF \
  -DHPX_WITH_APEX:BOOL=OFF \
  -DAPEX_WITH_OTF2:BOOL=OFF \
- -DHPX_WITH_PARCELPORT_MPI:BOOL=ON \
- -DCMAKE_CXX_FLAGS="-std=c++14" \
+ -DHPX_WITH_PARCELPORT_MPI:BOOL=OFF \
+ -DCMAKE_CXX_FLAGS=-std=c++11 \
  -DDART_TESTING_TIMEOUT:STRING=60 \
  -DHPX_WITH_EXAMPLES=ON \
  -DHPX_WITH_TESTS=ON \
@@ -104,22 +111,6 @@ cmake \
 ### test hpx compute
 ```
 make -j8 -k examples.compute tests.unit.computeapi hello_compute_exe stream_exe iostreams_component
-```
-
-### cpptest
-```
-cmake \
-  -DCMAKE_CXX_FLAGS=-std=c++14 \
-  -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
-  -DMPI_C_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
-  -DMPI_CXX_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
-  -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
-  -DBoost_COMPILER=-gcc53 \
-  -DBoost_LIB_PREFIX:CACHE:STRING=lib \
-  -DBoost_DEBUG=OFF  \
-  ~/src/cpptest/
 ```
 
 ### hvtkm
@@ -166,14 +157,13 @@ cmake \
 ### hlinalg
 ```
 cmake \
-  -DCMAKE_CXX_FLAGS=-std=c++14 \
+  -DCMAKE_CXX_FLAGS=-std=c++11 \
   -DHDF5_DIR=~/apps/hdf5/share/cmake/hdf5 \
   -DMPI_LIBRARY=~/apps/mpich-3.2/lib/libmpi.so \
   -DMPI_C_LIBRARIES=~/apps/mpich-3.2/lib/libmpi.so \
   -DMPI_CXX_LIBRARIES=~/apps/mpich-3.2/lib/libmpichcxx.so \
   -DMPI_INCLUDE_PATH=~/apps/mpich-3.2/include \
   -DBOOST_ROOT=/users/biddisco/apps/boost-1_59_0 \
-  -DBoost_COMPILER=-gcc53 \
   -DBoost_LIB_PREFIX:CACHE:STRING=lib \
   -DBoost_DEBUG=OFF \
   ~/src/hlinalg/ 
