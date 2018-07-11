@@ -20,9 +20,10 @@ export PATH=$HOME/apps/llvm/bin:$PATH
 export CC=$CLANG_ROOT/bin/clang
 export CXX=$CLANG_ROOT/bin/clang++
 export CPP=$CLANG_ROOT/bin/clang-cpp
-export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++14"
-export LDFLAGS=""
-export LDCXXFLAGS="$LDFLAGS -std=c++14"
+
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
+export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 
 # Apex output
 export APEX_OTF2=1
