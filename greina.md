@@ -21,8 +21,8 @@ export CC=$CLANG_ROOT/bin/clang
 export CXX=$CLANG_ROOT/bin/clang++
 export CPP=$CLANG_ROOT/bin/clang-cpp
 
-export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
-export LDFLAGS="-L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
+export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS="-lpthread -L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
 export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 
 # Apex output
@@ -86,9 +86,12 @@ make -j8 -k install
 ### cpptest
 ```
 cmake \
-  -DCMAKE_CXX_FLAGS=-std=c++14 \
+  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
   -DBOOST_ROOT=$HOME/apps/boost/$BOOST_VER \
+  -DBoost_ADDITIONAL_VERSIONS=$BOOST_VER \
   -DBoost_COMPILER=-clang70 \
+  ~/src/cpptest/
+
   -DBoost_DEBUG=OFF  \
   ~/src/cpptest/
 ```
