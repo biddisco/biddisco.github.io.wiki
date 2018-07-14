@@ -48,7 +48,7 @@ git clone --depth 1 https://github.com/llvm-project/llvm-project-20170507 llvm-p
 cd llvm-project
 git config branch.master.rebase true
 mkdir llvm-build && cd llvm-build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi" -DLLVM_TARGETS_TO_BUILD="PowerPC;NVPTX" ../llvm
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$CLANG_ROOT -DLLVM_ENABLE_PROJECTS="clang;libcxx;libcxxabi;compiler-rt" -DLLVM_TARGETS_TO_BUILD="PowerPC;NVPTX" ../llvm
 make -j install
 ```
 
