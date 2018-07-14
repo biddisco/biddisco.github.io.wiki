@@ -25,6 +25,12 @@ export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CL
 export LDFLAGS="-lpthread -L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
 export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 
+# if using sanitzer
+export CXXFLAGS="-fPIC -fsanitize=address -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
+export LDFLAGS=" -fsanitize=address -lpthread -L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
+export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
+
+
 # Apex output
 export APEX_OTF2=1
 export APEX_PROFILE=1
@@ -110,7 +116,7 @@ cmake \
 CPU=$(grep CPU /proc/cpuinfo | tail -n 1 | sed -n -e 's/^.*CPU //p' | sed -e 's/ /-/g')
 
 cmake \
- -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_BUILD_TYPE=RelWithDebInfo \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/rmaster \
  -DHPX_WITH_CXX17=ON \
  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
