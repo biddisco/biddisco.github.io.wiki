@@ -65,7 +65,8 @@ wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOO
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh --with-toolset=clang
-./b2 toolset=clang architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
+# --layout=versioned
+./b2 toolset=clang architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=tagged threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 
 ### HWLoc
