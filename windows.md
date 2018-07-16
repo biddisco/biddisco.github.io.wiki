@@ -1,8 +1,11 @@
 # Windows
 ### Boost
 ```
+# cxxflags="-DBOOST_PROGRAM_OPTIONS_DYN_LINK=1"
+
 .\bootstrap.bat
-b2 --prefix=c:\Boost\1_67_0 link=shared variant=release,debug architecture=x86 address-model=64 threading=multi install
+b2 --prefix=c:\Boost\1_67_0 cxxflags="-DBOOST_PROGRAM_OPTIONS_DYN_LINK=1" link=shared variant=release,debug architecture=x86 address-model=64 threading=multi --without-mpi --without-python --without-graph --without-graph_parallel install
+
 ```
 
 ### pv-bbp
