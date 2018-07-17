@@ -5,14 +5,15 @@
 ```
 INSTALL_ROOT=$HOME/apps
 
-export CFLAGS=-fPIC
-
 # GCC
-export CC=/usr/bin/gcc
-export CXX=/usr/bin/g++
-export CXXFLAGS="-fPIC -mtune=native -ffast-math -std=c++11"
+export PATH=$HOME/apps/gcc/bin:$PATH
+export LD_LIBRARY_PATH=$HOME/apps/gcc/lib64/:$LD_LIBRARY_PATH
+export CC=$HOME/apps/gcc/bin/gcc
+export CXX=$HOME/apps/gcc/bin/g++
+export CXXFLAGS="-fPIC -mtune=native -mcpu=native -ffast-math -std=c++17"
+export CFLAGS=-fPIC
 export LDFLAGS=""
-export LDCXXFLAGS="$LDFLAGS -std=c++11"
+export LDCXXFLAGS="$LDFLAGS -std=c++17"
 
 # Clang compiled and installed in $HOME/apps/llvm
 export CLANG_ROOT=$HOME/apps/llvm
@@ -29,7 +30,6 @@ export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
 export CXXFLAGS="-fPIC -fsanitize=address -mtune=native -ffast-math -std=c++17 -stdlib=libc++ -I$CLANG_ROOT/include/c++/v1"
 export LDFLAGS=" -fsanitize=address -lpthread -L$CLANG_ROOT/lib -rpath $CLANG_ROOT/lib"
 export LDCXXFLAGS="$LDFLAGS -std=c++17 -stdlib=libc++"
-
 
 # Apex output
 export APEX_OTF2=1
@@ -66,7 +66,12 @@ tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh --with-toolset=clang
 # --layout=versioned
+
+# CLANG
 ./b2 toolset=clang architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=tagged threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
+
+# GCC
+./b2 toolset=gcc architecture=power cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=tagged threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 
 ### HWLoc
@@ -93,12 +98,12 @@ make -j8 -k install
 ### cpptest
 ```
 # for debugging add -DBoost_DEBUG=OFF
+#  -DBoost_COMPILER=-clang70 \
 
 cmake \
   -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
   -DBOOST_ROOT=$HOME/apps/boost/$BOOST_VER \
   -DBoost_ADDITIONAL_VERSIONS=$BOOST_VER \
-  -DBoost_COMPILER=-clang70 \
   ~/src/cpptest/
 ```
 
