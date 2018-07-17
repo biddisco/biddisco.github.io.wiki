@@ -10,10 +10,10 @@ export PATH=$HOME/apps/gcc/bin:$PATH
 export LD_LIBRARY_PATH=$HOME/apps/gcc/lib64/:$LD_LIBRARY_PATH
 export CC=$HOME/apps/gcc/bin/gcc
 export CXX=$HOME/apps/gcc/bin/g++
-export CXXFLAGS="-fPIC -mtune=native -mcpu=native -ffast-math -std=c++17"
+export CXXFLAGS="-fPIC -mtune=native -mcpu=native -ffast-math -std=c++14"
 export CFLAGS=-fPIC
 export LDFLAGS=""
-export LDCXXFLAGS="$LDFLAGS -std=c++17"
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
 # Clang compiled and installed in $HOME/apps/llvm
 export CLANG_ROOT=$HOME/apps/llvm
