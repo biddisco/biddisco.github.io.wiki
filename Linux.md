@@ -85,18 +85,17 @@ cmake \
  -DCUDA_PROPAGATE_HOST_FLAGS=OFF \
  -DDCA_WITH_THREADED_SOLVER:BOOL=ON \
  -DDCA_WITH_MPI:BOOL=ON \
- -DMPI_C_LIBRARIES=$HOME/apps/mpich/lib/libmpich.so \
- -DMPI_C_INCLUDE_PATH=$HOME/apps/mpich/include/ \
- -DMPI_CXX_LIBRARIES=$HOME/apps/mpich/lib/libmpich.so \
- -DMPI_CXX_INCLUDE_PATH=$HOME/apps/mpich/include/ \
+ -DMPI_C_COMPILER=$HOME/apps/mpich/bin/mpicc \
  -DTEST_RUNNER=$HOME/apps/mpich/bin/mpiexec \
- -DDCA_WITH_HPX=ON \
- -DHPX_DIR=$HOME/build/hpx-debug/lib/cmake/HPX \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
  -DDCA_WITH_TESTS_EXTENSIVE:BOOL=ON \
  -DDCA_WITH_TESTS_FAST:BOOL=ON \
  -DDCA_WITH_TESTS_PERFORMANCE:BOOL=ON \
  -DDCA_WITH_TESTS_VALIDATION:BOOL=ON \
+ ~/src/dca
+
+ -DDCA_WITH_HPX=ON \
+ -DHPX_DIR=$HOME/build/hpx-debug/lib/cmake/HPX \
  ~/src/dca
 ```
 ### #libfabric
