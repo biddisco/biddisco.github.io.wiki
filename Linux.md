@@ -28,7 +28,7 @@ export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
 export LDFLAGS=""
 export LDCXXFLAGS="$LDFLAGS -std=c++14"
 
-export Boost_COMPILER=-gcc81
+export Boost_COMPILER=-gcc82
 ```
 
 ### #Settings for all builds
