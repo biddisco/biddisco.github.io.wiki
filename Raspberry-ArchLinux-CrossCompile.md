@@ -22,8 +22,9 @@ using gcc
 ```
 ./b2 toolset=gcc-pi target-os=linux architecture=arm \
  address-model=32 abi=aapcs binary-format=elf \
+ threading=multi link=shared variant=release \
  --debug-configuration --without-python -s NO_BZIP2=1 \
- --layout=versioned threading=multi link=shared variant=release \
+ --layout=versioned \
  --prefix=$HOME/pi/apps/boost-1_65_0 \
  --without-mpi --without-python --without-graph --without-graph_parallel \
  -j8 install
@@ -31,6 +32,9 @@ using gcc
 ## cpptest
 ```
 cmake \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS" \
+ -DCMAKE_C_FLAGS="$CFLAGS" \
  -DBOOST_ROOT=$HOME/pi/apps/boost-1_65_0 \
  -DBoost_NO_SYSTEM_PATHS=ON \
  -DBOOST_INCLUDEDIR=$HOME/pi/apps/boost-1_65_0/include/boost-1_65/ \
@@ -60,4 +64,20 @@ cmake \
  -DHPX_WITH_CXX17=OFF \
  -DHPX_WITH_GENERIC_CONTEXT_COROUTINES=ON \
  ~/pi/src/hpx-master
+```
+## update_pi.sh
+```
+#!/bin/bash -x
+
+SRC=$HOME/pi/build/
+DST=/home/pi/build
+HOST=pi@pi
+EXCLUDES='--exclude=.git --exclude=boost* --exclude=*.o --exclude=*CMakeFiles*'
+
+echo "mirroring to $HOST:$DST"
+
+rsync -avzrhu --times --stats --checksum --acls --itemize-changes --progress \
+   --out-format='[%i] (bytes: %-10l) %-100n' \
+   --exclude .ptp-sync --exclude .ptp-sync-folder $EXCLUDES \
+   $SRC $HOST:$DST
 ```
