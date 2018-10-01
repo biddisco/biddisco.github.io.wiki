@@ -87,11 +87,12 @@ cmake \
  -DDCA_WITH_MPI:BOOL=ON \
  -DMPI_C_COMPILER=$HOME/apps/mpich/bin/mpicc \
  -DTEST_RUNNER=$HOME/apps/mpich/bin/mpiexec \
+ -DHDF5_ROOT=$HOME/apps/hdf5/1.8.17/ \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
  -DDCA_WITH_TESTS_EXTENSIVE:BOOL=ON \
  -DDCA_WITH_TESTS_FAST:BOOL=ON \
  -DDCA_WITH_TESTS_PERFORMANCE:BOOL=ON \
- -DDCA_WITH_TESTS_VALIDATION:BOOL=ON \
+ -DDCA_WITH_TESTS_STOCHASTIC:BOOL=ON \
  ~/src/dca
 
  -DDCA_WITH_HPX=ON \
