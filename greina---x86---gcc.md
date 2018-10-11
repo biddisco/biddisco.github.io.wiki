@@ -1,4 +1,68 @@
-# Greina
+# Greina - x86 - gcc
+
+INSTALL_ROOT=$HOME/apps/x86/gcc
+
+module load gcc/7.2.0
+export CC=gcc
+export CXX=g++
+export CPP=g++
+
+export CFLAGS=-fPIC
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
+export LDFLAGS=""
+export LDCXXFLAGS="$LDFLAGS -std=c++14"
+
+BOOST_VER=1.67.1
+BOOST_SUFFIX=1_67_1
+BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
+Boost_COMPILER=-gcc72
+HWLOC_VER=2.0.2
+JEMALLOC_VER=5.1.0
+OTF2_VER=2.0
+PAPI_VER=5.5.1
+
+### #Boost
+```
+cdb
+wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
+tar -xzf boost_$BOOST_SUFFIX.tar.gz
+cd boost_$BOOST_SUFFIX
+./bootstrap.sh 
+./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --without-mpi --without-python --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+```
+
+### #cpptest
+```
+cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST_ROOT -DBoost_COMPILER=$Boost_COMPILER ~/src/cpptest/
+```
+### #hwloc
+```
+cdb
+wget --no-check-certificate https://download.open-mpi.org/release/hwloc/v2.0/hwloc-$HWLOC_VER.tar.gz
+tar -xzf hwloc-$HWLOC_VER.tar.gz
+cd hwloc-$HWLOC_VER
+./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER
+make -j8 install
+```
+### #jemalloc
+```
+cdb
+wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
+tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
+cd jemalloc-$JEMALLOC_VER
+./autogen.sh --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
+make -j8 -k install
+```
+### #OTF2 (for APEX)
+```
+cdb
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2_VER.tar.gz
+tar -xzf otf2-$OTF2_VER.tar.gz
+cd otf2-$OTF2_VER/
+./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
+make -j8 install
+```
+
 #########################
 ### setup for POWER architecture nodes using Clang
 #########################
