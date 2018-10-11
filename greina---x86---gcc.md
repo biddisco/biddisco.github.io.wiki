@@ -1,5 +1,5 @@
-# Greina - x86 - gcc
-
+## Greina - x86 - gcc
+```
 INSTALL_ROOT=$HOME/apps/x86/gcc
 
 module load gcc/7.2.0
@@ -20,7 +20,7 @@ HWLOC_VER=2.0.2
 JEMALLOC_VER=5.1.0
 OTF2_VER=2.0
 PAPI_VER=5.5.1
-
+```
 ### #Boost
 ```
 cdb
