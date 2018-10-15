@@ -23,7 +23,7 @@ export APEX_SCREEN_OUTPUT=1
 
 # Versions
 INSTALL_ROOT=/apps/daint/UES/6.0.UP04/HPX
-HWLOC_VER=1.11.7
+HWLOC_VER=2.0.2
 JEMALLOC_VER=5.1.0
 OTF2_VER=2.0
 BOOST_VER=1.65.0
@@ -49,7 +49,7 @@ cd boost_$BOOST_SUFFIX
 ### #hwloc
 ```
 cdb
-wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v2.0/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
 ./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER
