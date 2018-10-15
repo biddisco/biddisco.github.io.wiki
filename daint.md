@@ -67,7 +67,7 @@ cd jemalloc-$JEMALLOC_VER
 make -j8 -k install
 ```
 
-### OTF2 (for APEX)
+### #OTF2 (for APEX)
 ```
 cdb
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
@@ -76,7 +76,7 @@ cd otf2-2.0/
 ./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
 ```
-### PAPI 
+### #PAPI 
 ```
 cdb
 wget http://icl.utk.edu/projects/papi/downloads/papi-${PAPI_VER}.tar.gz
@@ -86,7 +86,7 @@ cd papi-${PAPI_VER}/src
 make -j8 install
 ```
 
-### HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
+### #HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
