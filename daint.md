@@ -25,7 +25,7 @@ export APEX_SCREEN_OUTPUT=1
 INSTALL_ROOT=/apps/daint/UES/6.0.UP04/HPX
 HWLOC_VER=2.0.2
 JEMALLOC_VER=5.1.0
-OTF2_VER=2.0
+OTF2_VER=2.1.1
 BOOST_VER=1.65.0
 BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
@@ -70,9 +70,9 @@ make -j8 -k install
 ### #OTF2 (for APEX)
 ```
 cdb
-wget http://www.vi-hps.org/upload/packages/otf2/otf2-2.0.tar.gz
-tar -xzf otf2-2.0.tar.gz
-cd otf2-2.0/
+wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2-VER.tar.gz
+tar -xzf otf2-$OTF2_VER.tar.gz
+cd otf2-$OTF2_VER/
 ./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
 ```
