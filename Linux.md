@@ -56,7 +56,7 @@ wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_S
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --without-mpi --without-python --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --without-mpi --without-python --layout=versioned threading=multi link=shared variant=release,debug address-model=64 architecture=x86 -j8 install
 ```
 
 ### #cpptest
