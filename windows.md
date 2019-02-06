@@ -4,8 +4,11 @@
 # cxxflags="-DBOOST_PROGRAM_OPTIONS_DYN_LINK=1"
 
 .\bootstrap.bat
-b2 --prefix=c:\Boost\1_67_0 cxxflags="-DBOOST_PROGRAM_OPTIONS_DYN_LINK=1" link=shared variant=release,debug architecture=x86 address-model=64 threading=multi --without-mpi --without-python --without-graph --without-graph_parallel install
-
+b2 --prefix=c:\Boost\1_68_0 cxxflags="-DBOOST_PROGRAM_OPTIONS_DYN_LINK=1" link=shared variant=release,debug architecture=x86 address-model=64 threading=multi --without-mpi --without-python --without-graph --without-graph_parallel install
+```
+### HPX
+```
+ -DHPX_WITH_BOOST_ALL_DYNAMIC_LINK=On
 ```
 
 ### pv-bbp
