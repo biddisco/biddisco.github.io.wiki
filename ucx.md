@@ -1,13 +1,13 @@
 ### Greina
-on a conmpute node to ensure valib libs are present
-```
+on a compute node to ensure valib libs are present
+```sh
 git clone git@github.com:openucx/ucx.git
 cd ucx
 ./autogen.sh
 ./configure --prefix=$HOME/apps/ucx --with-verbs --disable-numa
 ```
 To run perf test
-```
+```sh
 # on server node
 $HOME/apps/ucx2/bin/ucx_perftest 
 # on client node
