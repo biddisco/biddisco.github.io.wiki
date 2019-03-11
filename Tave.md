@@ -1,4 +1,4 @@
-```
+```sh
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
 export CXXFLAGS=-fPIC
@@ -6,7 +6,7 @@ export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
 ```
 
-```
+```sh
 # Versions
 
 INSTALL_ROOT=$HOME/apps/tave
@@ -18,7 +18,7 @@ BOOST_SUFFIX=1_63_0
 ```
 
 ### #libfabric
-```
+```sh
 cdc
 cd libfabric
 
@@ -34,7 +34,7 @@ autoconf
 make -j install
 ```
 ### #hwloc
-```
+```sh
 cdb
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
@@ -44,7 +44,7 @@ make -j8 install
 ```
 
 ### #jemalloc
-```
+```sh
 cdb
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
@@ -54,7 +54,7 @@ make -j8 -k install
 ```
 
 ### #Boost
-```
+```sh
 cdb
 wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
@@ -64,7 +64,7 @@ cd boost_$BOOST_SUFFIX
 ```
 
 ### #OTF2 (for APEX)
-```
+```sh
 cdb
 wget http://www.vi-hps.org/upload/packages/otf2/otf2-$OTF2_VER.tar.gz
 tar -xzf otf2-$OTF2_VER.tar.gz
@@ -73,7 +73,7 @@ cd otf2-$OTF2_VER/
 make -j8 install
 ```
 
-```
+```sh
 cmake \
  -DCMAKE_TOOLCHAIN_FILE=/project/csstaff/biddisco/src/hvtkm/hpx/cmake/toolchains/CrayKNL.cmake \
  -DCMAKE_BUILD_TYPE="Release" \
@@ -104,7 +104,7 @@ cmake \
 ```
 
 ### HPX libfabric
-```
+```sh
 cdb
 cd hpx
 cmake \
