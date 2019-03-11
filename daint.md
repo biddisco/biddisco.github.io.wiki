@@ -18,7 +18,8 @@ BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
 PAPI_VER=5.5.1
 VC_VER=1.4.1
-HDF5_VERSION=1.10.4
+HDF5_VER=1.10.4
+
 # Modules
 module unload PrgEnv-cray
 module load   PrgEnv-gnu
@@ -130,7 +131,7 @@ cmake \
 
 ### #HDF5
 ```
-git clone --branch=hdf5_${HDF5_VERSION//./_} --depth=1 https://github.com/live-clones/hdf5
+git clone --branch=hdf5_${HDF5_VER//./_} --depth=1 https://github.com/live-clones/hdf5
 cd hdf5
 mkdir build
 cd build
@@ -141,12 +142,22 @@ cmake \
  -DALLOW_UNSUPPORTED=ON \
  -DHDF5_ENABLE_PARALLEL:BOOL=ON \
  -DHDF5_BUILD_CPP_LIB:BOOL=ON \
- -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VERSION \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VER \
  ..
+```
+### #Silo
+```
+cdb
+wget http://phys.lsu.edu/~dmarcel/silo-${SILO_VERSION}.tar.gz
+tar -xf silo-4.10.2.tar.gz 
+cd silo-4.10.2/
+autoreconf -ifv
+./configure --prefix=${INSTALL_ROOT}/silo --with-hdf5=$INSTALL_ROOT/hdf5/$HDF5_VER/include,$INSTALL_ROOT/hdf5/$HDF5_VER/lib/ --enable-optimization
 ```
 
 ### #HPX with Cuda for Octotiger 
 ```
+# note: export HPX_VERSION=65c22662ccd5c63f43421cf76ca29d8222bf7f23
 cdb ; mkdir hpocto ; cd hpocto
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
@@ -199,6 +210,29 @@ cmake \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
  $SRC/hpx
 ```
+
+### #Octotiger
+```
+cmake \
+    -DCMAKE_PREFIX_PATH=${INSTALL_ROOT}/hpx \
+    -DCMAKE_CXX_FLAGS="$CXXFLAGS -fpermissive" \
+    -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS -lz -L$INSTALL_ROOT/hdf5/$HDF5_VER/lib -lhdf5" \
+    -DCMAKE_SHARED_LINKER_FLAGS="$LDCXXFLAGS" \
+    -DBOOST_ROOT=$BOOST_ROOT \
+    -DOCTOTIGER_WITH_CUDA=ON \
+    -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
+    -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
+    -DOCTOTIGER_WITH_SILO=ON \
+    -DBOOST_ROOT=$BOOST_ROOT \
+    -DHPX_DIR=$INSTALL_ROOT/hpx/$LIBHPX/cmake/HPX/ \
+    -DHDF5_INCLUDE_DIR=$INSTALL_ROOT/hdf5/include \
+    -DHDF5_LIBRARY=$INSTALL_ROOT/hdf5/$HDF5_VERN/lib/libhdf5.a \
+    -DSilo_DIR=$INSTALL_ROOT/silo \
+    -DCMAKE_CUDA_FLAGS="-arch=$CUDA_SM -ccbin $INSTALL_ROOT/gcc/bin -std=c++14" \
+    -DOCTOTIGER_WITH_BLAST_TEST=OFF \
+    /project/csstaff/biddisco/src/octotiger
+```
+
 #########################################################################
 \#\#\# #Everything below this line is old material that is kept for reference\
 \#\#\# #Do not use it. Just take ideas from it
