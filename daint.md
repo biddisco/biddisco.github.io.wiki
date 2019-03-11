@@ -224,9 +224,9 @@ cmake \
     -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
     -DOCTOTIGER_WITH_SILO=ON \
     -DBOOST_ROOT=$BOOST_ROOT \
-    -DHPX_DIR=$INSTALL_ROOT/hpx/$LIBHPX/cmake/HPX/ \
+    -DHPX_DIR=$INSTALL_ROOT//apps/daint/UES/biddisco/gcc/7.3.0/hpx4octotiger-release/lib64/cmake/HPX/ \
     -DHDF5_INCLUDE_DIR=$INSTALL_ROOT/hdf5/include \
-    -DHDF5_LIBRARY=$INSTALL_ROOT/hdf5/$HDF5_VERN/lib/libhdf5.a \
+    -DHDF5_LIBRARY=$INSTALL_ROOT/hdf5/$HDF5_VER/lib/libhdf5.a \
     -DSilo_DIR=$INSTALL_ROOT/silo \
     -DCMAKE_CUDA_FLAGS="-arch=$CUDA_SM -ccbin $INSTALL_ROOT/gcc/bin -std=c++14" \
     -DOCTOTIGER_WITH_BLAST_TEST=OFF \
