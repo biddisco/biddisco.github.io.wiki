@@ -1,4 +1,4 @@
-```
+```ini
 [alias]
 # shortcut to show current status
         st = status
