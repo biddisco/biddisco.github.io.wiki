@@ -43,7 +43,7 @@ export CXX=/opt/cray/pe/craype/default/bin/CC
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
 export LDFLAGS="-dynamic"
-export LDCXXFLAGS="$LDFLAGS -std=c++14"
+export LDCXXFLAGS="$LDFLAGS -std=c++14 -latomic"
 
 # Apex output
 export APEX_OTF2=1
