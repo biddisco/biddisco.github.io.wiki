@@ -18,7 +18,7 @@ BOOST_SUFFIX=1_65_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
 PAPI_VER=5.5.1
 VC_VER=1.4.1
-
+HDF5_VERSION=1.10.4
 # Modules
 module unload PrgEnv-cray
 module load   PrgEnv-gnu
@@ -123,12 +123,36 @@ git clone --branch=1.4.1 --depth=1 https://github.com/VcDevel/Vc.git
 cdb ; mkdir vc ; cd vc
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/Vc \
  $SRC/Vc
 ```
 
+### #HDF5
+```
+git clone --branch=hdf5_${HDF5_VERSION//./_} --depth=1 https://github.com/live-clones/hdf5
+cd hdf5
+mkdir build
+cd build
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DALLOW_UNSUPPORTED=ON \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VERSION \
+ ..
+```
+
+#########################################################################
+### Everything below this line is old material that is kept for refernece
+### Do not use it. Just take ideas from it
+#########################################################################
+
 ### #HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
 ```
+cdb ; mkdir hpocto ; cd vhpocto
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/rmaster \
@@ -358,23 +382,7 @@ cmake \
  -DBoost_ADDITIONAL_VERSIONS=1.65 \
  /scratch/snx3000/biddisco/src/hvtkm/linear_algebra
 ```
-### #HDF5
-```
-wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.20.tar.gz
-tar -xzf hdf5-1.8.20.tar.gz
-cd hdf5-1.8.20
-mkdir build
-cd build
-cmake \
- -DCMAKE_BUILD_TYPE=Release \
- -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
- -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
- -DALLOW_UNSUPPORTED=ON \
- -DHDF5_ENABLE_PARALLEL:BOOL=ON \
- -DHDF5_BUILD_CPP_LIB:BOOL=ON \
- -DCMAKE_INSTALL_PREFIX=$HOME//apps/hdf5/1.8.20 \
- ..
-```
+
 ## Portals
 ### NB. for project d69 installation use these directories
 ```
