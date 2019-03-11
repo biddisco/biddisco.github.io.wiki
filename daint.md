@@ -1,12 +1,41 @@
-# Daint
+# Daint for Octotiger
 
 ## prerequisites
 ```
+GCC_version=7.3.0
+CMAKE_version=3.12.0
+MPI_version=7.7.2
+
+# Install location
+INSTALL_ROOT=/apps/daint/UES/biddisco/gcc/$GCC_version
+
+# Versions
+HWLOC_VER=2.0.3
+JEMALLOC_VER=5.1.0
+OTF2_VER=2.1.1
+BOOST_VER=1.65.0
+BOOST_SUFFIX=1_65_0
+BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
+PAPI_VER=5.5.1
+VC_VER=1.4.1
+
+# Modules
 module unload PrgEnv-cray
-module load PrgEnv-gnu
+module load   PrgEnv-gnu
 #
 module unload gcc
-module load gcc/6.2.0
+module load   gcc/7.3.0
+module unload cray-libsci
+module unload cray-mpich
+module load   cray-mpich/$MPI_version
+module load   daint-gpu
+module load   CMake/$CMAKE_version
+module load   cudatoolkit
+
+# MKL, Vampir, Papi, etc
+#module load intel
+#module load  papi
+
 #
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
@@ -21,15 +50,15 @@ export APEX_OTF2=1
 export APEX_PROFILE=1
 export APEX_SCREEN_OUTPUT=1
 
-# Versions
-INSTALL_ROOT=/apps/daint/UES/biddisco/gcc/7.3.0
-HWLOC_VER=2.0.2
-JEMALLOC_VER=5.1.0
-OTF2_VER=2.1.1
-BOOST_VER=1.65.0
-BOOST_SUFFIX=1_65_0
-BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
-PAPI_VER=5.5.1
+# defaults for JB
+export SRC=/project/csstaff/biddisco/src/
+export BLD=$SCRATCH/build/
+
+# Aliases
+alias cds='cd $SCRATCH'
+alias cdc='cd $SRC'
+alias cdb='cd $BLD'
+
 ```
 
 ### #Boost
@@ -46,6 +75,7 @@ cd boost_$BOOST_SUFFIX
 ```
 ./configure --disable-verbs --disable-sockets --disable-usnic --disable-udp --disable-rxm --disable-rxd --disable-shm --disable-mrail --disable-tcp --enable-gni --prefix=$HOME/apps/daint/libfabric --no-recursion
 ```
+
 ### #hwloc
 ```
 cdb
@@ -76,6 +106,7 @@ cd otf2-$OTF2_VER/
 ./configure --prefix=$INSTALL_ROOT/otf2/$OTF2_VER --enable-shared
 make -j8 install
 ```
+
 ### #PAPI 
 ```
 cdb
@@ -84,6 +115,16 @@ tar -xzf papi-${PAPI_VER}.tar.gz
 cd papi-${PAPI_VER}/src
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 make -j8 install
+```
+### #Vc
+```
+cdc
+git clone --branch=1.4.1 --depth=1 https://github.com/VcDevel/Vc.git
+cdb ; mkdir vc ; cd vc
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/Vc \
+ $SRC/Vc
 ```
 
 ### #HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
@@ -131,7 +172,7 @@ cmake \
  -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
- /project/csvis/biddisco/src/hpx
+ $SRC/hpx
 ```
 ### HPX tutorial RelWithDebInfo + profiling APEX/papi/OTF2
 ```
@@ -165,7 +206,7 @@ cmake \
  -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
- /project/csvis/biddisco/src/hpx
+ $SRC/hpx
 ```
 ### libfabric settings for HPX on Cray
 ```
