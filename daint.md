@@ -146,8 +146,8 @@ cmake \
 ```
 
 #########################################################################
-### Everything below this line is old material that is kept for refernece
-### Do not use it. Just take ideas from it
+### #Everything below this line is old material that is kept for reference
+### #Do not use it. Just take ideas from it
 #########################################################################
 
 ### #HPX : disable logging, perf counters, parcelport, timer/IO pools. (Libfabric OFF)
