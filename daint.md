@@ -220,15 +220,17 @@ cmake \
     -DCMAKE_SHARED_LINKER_FLAGS="$LDCXXFLAGS" \
     -DBOOST_ROOT=$BOOST_ROOT \
     -DOCTOTIGER_WITH_CUDA=ON \
+    -DCUDA_HOST_COMPILER=/opt/gcc/6.2.0/bin/gcc \
     -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
     -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
     -DOCTOTIGER_WITH_SILO=ON \
     -DBOOST_ROOT=$BOOST_ROOT \
-    -DHPX_DIR=$INSTALL_ROOT//apps/daint/UES/biddisco/gcc/7.3.0/hpx4octotiger-release/lib64/cmake/HPX/ \
+    -DHDF5_ROOT=$INSTALL_ROOT/hdf5/$HDF5_VER \
+    -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/ \
     -DHDF5_INCLUDE_DIR=$INSTALL_ROOT/hdf5/include \
     -DHDF5_LIBRARY=$INSTALL_ROOT/hdf5/$HDF5_VER/lib/libhdf5.a \
     -DSilo_DIR=$INSTALL_ROOT/silo \
-    -DCMAKE_CUDA_FLAGS="-arch=$CUDA_SM -ccbin $INSTALL_ROOT/gcc/bin -std=c++14" \
+    -DCMAKE_CUDA_FLAGS="-arch=sm_60 -std=c++14" \
     -DOCTOTIGER_WITH_BLAST_TEST=OFF \
     /project/csstaff/biddisco/src/octotiger
 ```
