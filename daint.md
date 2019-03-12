@@ -213,7 +213,8 @@ cmake \
 
 ### #Octotiger
 ```
-# make sure you add cmake_policy(SET CMP0074 NEW) to octotiger cmakelists and use HDF5_ROOT in cmake invocation
+# make sure you add cmake_policy(SET CMP0074 NEW) to octotiger cmakelists 
+# and use HDF5_ROOT in cmake invocation
 cmake \
      -DCMAKE_PREFIX_PATH=${INSTALL_ROOT}/hpx \
      -DCMAKE_CXX_FLAGS="$CXXFLAGS -fpermissive" \
