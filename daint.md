@@ -31,7 +31,7 @@ module unload cray-mpich
 module load   cray-mpich/$MPI_version
 module load   daint-gpu
 module load   CMake/$CMAKE_version
-module load   cudatoolkit
+module load   cudatoolkit/9.2.148_3.19-6.0.7.1_2.1__g3d9acc8
 
 # MKL, Vampir, Papi, etc
 #module load intel
