@@ -224,7 +224,6 @@ cmake \
      -DCUDA_HOST_COMPILER=/opt/gcc/6.2.0/bin/gcc \
      -DCMAKE_BUILD_TYPE=Release \
      -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
-     -DOCTOTIGER_WITH_SILO=ON \
      -DBOOST_ROOT=$BOOST_ROOT \
      -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/ \
      -DSilo_DIR=$INSTALL_ROOT/silo \
