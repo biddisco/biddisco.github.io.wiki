@@ -97,7 +97,21 @@ cd jemalloc-$JEMALLOC_VER
 ./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
 ```
+### tcmalloc
+```
+./configure --prefix=$INSTALL_ROOT/gperftools --enable-minimal
+```
+# if error `configure: error: cannot find install-sh, install.sh, or shtool in "." "./.." "./../.."`
+```
+libtoolize --force
+aclocal
+autoheader
+automake --force-missing --add-missing
+autoconf
+./configure --prefix=$INSTALL_ROOT/gperftools --enable-minimal
+```
 
+```
 ### #OTF2 (for APEX)
 ```
 cdb
