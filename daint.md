@@ -101,7 +101,7 @@ make -j8 -k install
 ```
 ./configure --prefix=$INSTALL_ROOT/gperftools --enable-minimal
 ```
-# if error `configure: error: cannot find install-sh, install.sh, or shtool in "." "./.." "./../.."`
+\# if error `configure: error: cannot find install-sh, install.sh, or shtool in "." "./.." "./../.."`
 ```
 libtoolize --force
 aclocal
@@ -111,7 +111,6 @@ autoconf
 ./configure --prefix=$INSTALL_ROOT/gperftools --enable-minimal
 ```
 
-```
 ### #OTF2 (for APEX)
 ```
 cdb
