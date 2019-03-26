@@ -1,4 +1,29 @@
-### Setup args
+### Laptop libfabric SOCKETS testing
+\# 4 cores, 8 pus, bind 2 threads per process to separate cores
+```
+# agas server 
+bin/network_storage --iterations=20 --localMB=8 --transferKB=1 --no-local=1 \
+  --hpx:agas=localhost:7910 --hpx:hpx=localhost:7910 --hpx:localities=3 \
+  -Ihpx.parcel.libfabric.enable=1 -Ihpx.parcel.bootstrap=libfabric \
+  --hpx:threads=2 --hpx:high-priority-threads=1 \
+  --hpx:bind=thread:0-1=numanode:0.core:2.pu:0-1 --hpx:print-bind
+
+# worker #0
+bin/network_storage --iterations=20 --localMB=8 --transferKB=1 --no-local=1 \
+  --hpx:agas=localhost:7910 --hpx:hpx=localhost:7911 --hpx:localities=3 --hpx:worker \
+  -Ihpx.parcel.libfabric.enable=1 -Ihpx.parcel.bootstrap=libfabric \
+  --hpx:threads=2 --hpx:high-priority-threads=1 \
+  --hpx:bind=thread:0-1=numanode:0.core:0.pu:0-1 --hpx:print-bind
+ 
+# worker 1
+bin/network_storage --iterations=20 --localMB=8 --transferKB=1 --no-local=1 \
+  --hpx:agas=localhost:7910 --hpx:hpx=localhost:7912 --hpx:localities=3 --hpx:worker \
+  -Ihpx.parcel.libfabric.enable=1 -Ihpx.parcel.bootstrap=libfabric \
+  --hpx:threads=2 --hpx:high-priority-threads=1 \
+  --hpx:bind=thread:0-1=numanode:0.core:1.pu:0-1 --hpx:print-bind
+```
+
+### Greina Infiniband parcelport Setup
 ```
 HPX_ARGS='--hpx:agas=greina14:7910 --hpx:localities=2 -Ihpx.parcel.tcp.enable=1 -Ihpx.parcel.bootstrap=tcp -Ihpx.parcel.verbs.enable=1 --hpx:threads=1'
 ```
