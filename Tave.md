@@ -10,11 +10,15 @@ export CXX=/opt/cray/pe/craype/default/bin/CC
 # Versions
 
 INSTALL_ROOT=$HOME/apps/tave
-HWLOC_VER=1.11.7
-JEMALLOC_VER=4.5.0
-OTF2_VER=2.0
-BOOST_VER=1.63.0
-BOOST_SUFFIX=1_63_0
+HWLOC_VER=2.0.3
+JEMALLOC_VER=5.1.0
+OTF2_VER=2.1.1
+BOOST_VER=1.65.0
+BOOST_SUFFIX=1_65_0
+BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
+PAPI_VER=5.5.1
+VC_VER=1.4.1
+HDF5_VER=1.10.4
 ```
 
 ### #libfabric
@@ -34,25 +38,24 @@ autoconf
 make -j install
 ```
 ### #hwloc
-```sh
+```
 cdb
-wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v2.0/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
 ./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER
 make -j8 install
 ```
-
 ### #jemalloc
-```sh
+```
 cdb
 wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
 tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
 cd jemalloc-$JEMALLOC_VER
-./autogen.sh --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
+./autogen.sh
+./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
 ```
-
 ### #Boost
 ```sh
 cdb
@@ -62,7 +65,6 @@ cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
 ./b2 cxxflags="-std=c++11 -fPIC" cflags="-fPIC" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
 ```
-
 ### #OTF2 (for APEX)
 ```sh
 cdb
