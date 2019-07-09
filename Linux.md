@@ -28,8 +28,6 @@ export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++${CXX_STANDARD}"
 export LDFLAGS=""
 export LDCXXFLAGS="$LDFLAGS -std=c++${CXX_STANDARD}"
-
-export Boost_COMPILER=-gcc82
 ```
 
 ### #Settings for all builds
@@ -40,8 +38,8 @@ INSTALL_ROOT=$HOME/apps
 HWLOC_VER=2.1.0
 JEMALLOC_VER=5.1.0
 OTF2_VER=2.1
-BOOST_VER=1.70.0
-BOOST_SUFFIX=1_70_0
+BOOST_VER=1.69.0
+BOOST_SUFFIX=1_69_0
 BOOST_ROOT=$INSTALL_ROOT/cxx${CXX_STANDARD}/boost/$BOOST_VER
 PAPI_VER=5.5.1
 
@@ -62,7 +60,7 @@ cd boost_$BOOST_SUFFIX
 
 ### #cpptest
 ```
-cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST_ROOT -DBoost_COMPILER=$Boost_COMPILER ~/src/cpptest/
+cmake -DCMAKE_CXX_FLAGS=$CXXFLAGS -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$BOOST_ROOT ~/src/cpptest/
 ```
 ### #MAGMA
 ```
