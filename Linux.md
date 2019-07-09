@@ -23,10 +23,11 @@ export CC=/usr/bin/gcc
 export CXX=/usr/bin/g++
 export CPP=/usr/bin/g++
 
+export CXX_STANDARD=17
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
+export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++${CXX_STANDARD}"
 export LDFLAGS=""
-export LDCXXFLAGS="$LDFLAGS -std=c++14"
+export LDCXXFLAGS="$LDFLAGS -std=c++${CXX_STANDARD}"
 
 export Boost_COMPILER=-gcc82
 ```
@@ -36,12 +37,12 @@ export Boost_COMPILER=-gcc82
 # Versions
 
 INSTALL_ROOT=$HOME/apps
-HWLOC_VER=1.11.7
-JEMALLOC_VER=5.0.1
-OTF2_VER=2.0
-BOOST_VER=1.65.0
-BOOST_SUFFIX=1_65_0
-BOOST_ROOT=$INSTALL_ROOT/boost/$BOOST_VER
+HWLOC_VER=2.1.0
+JEMALLOC_VER=5.1.0
+OTF2_VER=2.1
+BOOST_VER=1.70.0
+BOOST_SUFFIX=1_70_0
+BOOST_ROOT=$INSTALL_ROOT/cxx${CXX_STANDARD}/boost/$BOOST_VER
 PAPI_VER=5.5.1
 
 # Optional shortcuts for Apex output in HPX
@@ -56,7 +57,7 @@ wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_S
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$INSTALL_ROOT/boost/$BOOST_VER --without-mpi --without-python --layout=versioned threading=multi link=shared variant=release,debug address-model=64 architecture=x86 -j8 install
+./b2 cxxflags="$CXXFLAGS" linkflags="$LDCXXFLAGS" --prefix=$BOOST_ROOT --without-mpi --without-python --layout=tagged threading=multi link=shared variant=release address-model=64 architecture=x86 -j8 install
 ```
 
 ### #cpptest
