@@ -91,7 +91,7 @@ jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/build/libfabric/util/fi_
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/ \
- -DHPX_WITH_MAX_CPU_COUNT=128 \
+ -DHPX_WITH_MAX_CPU_COUNT=168\
  -DHPX_WITH_CXX17=ON \
  -DCMAKE_CXX_FLAGS=$CXXFLAGS \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
