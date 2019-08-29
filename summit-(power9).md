@@ -77,7 +77,8 @@ cd libfabric
 $SRC/libfabric/configure --prefix=$INSTALL_ROOT/libfabric --enable-verbs --disable-gni --disable-usnic --disable-udp --disable-rxm --disable-rxd
 make -j install
 ```
-### HPX (release, benchmarking)
+### #HPX (release, benchmarking)
+```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/ \
@@ -102,4 +103,5 @@ cmake \
  -DHPX_WITH_TESTS_REGRESSIONS:BOOL=ON \
  -DHPX_WITH_TESTS_UNIT:BOOL=ON \
  -DHPX_WITH_EXAMPLES:BOOL=ON \
- $HOME/src/hpx
+  $HOME/src/hpx
+```
