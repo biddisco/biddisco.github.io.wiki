@@ -1,4 +1,4 @@
-### Env
+### #environment
 ```
 # setup versions we will use
 GCC_version=9.1.0
@@ -29,10 +29,8 @@ export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -mcpu=power9 -mtune=power9 -ffast-math -std=c++17"
 export LDFLAGS=-dynamic
 export LDCXXFLAGS="$LDFLAGS -std=c++17"
-
 ```
-
-## Boost
+### #Boost
 ```
 wget http://vorboss.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_SUFFIX.tar.gz
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
@@ -40,12 +38,12 @@ cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
 ./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=system threading=multi link=shared variant=release architecture=power address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
-## cpptest
+### #cpptest
 ```
 git clone git@github.com:biddisco/cpptest.git
 cmake -DBOOST_ROOT=$BOOST_ROOT ~/src/cpptest/
 ```
-## HWLOC
+### #hwloc
 ```
 cdb
 wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v2.0/downloads/hwloc-$HWLOC_VER.tar.gz
@@ -58,4 +56,24 @@ cd hwloc-$HWLOC_VER
 # no cuda
 ./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER 
 make -j8 install
+```
+### #jemalloc
+```
+cdb
+wget https://github.com/jemalloc/jemalloc/releases/download/$JEMALLOC_VER/jemalloc-$JEMALLOC_VER.tar.bz2
+tar -xjf jemalloc-$JEMALLOC_VER.tar.bz2
+cd jemalloc-$JEMALLOC_VER
+./autogen.sh --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
+make -j8 -k install
+```
+### #libfabric
+```
+cdc
+git clone git@github.com:ofiwg/libfabric.git
+cd libfabric
+./autogen.sh
+cdb
+cd libfabric
+$SRC/libfabric/configure --prefix=$INSTALL_ROOT/libfabric --enable-verbs --disable-gni --disable-usnic --disable-udp --disable-rxm --disable-rxd
+make -j install
 ```
