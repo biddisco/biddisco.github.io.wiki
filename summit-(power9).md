@@ -58,6 +58,10 @@ cd hwloc-$HWLOC_VER
 ./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER 
 make -j8 install
 ```
+```
+# example of 1 node layout
+jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/apps/gcc/9.1.0/hwloc/2.0.4/bin/lstopo
+```
 ### #jemalloc
 ```
 cdb
@@ -77,6 +81,10 @@ cdb
 cd libfabric
 $SRC/libfabric/configure --prefix=$INSTALL_ROOT/libfabric --enable-verbs --disable-gni --disable-usnic --disable-udp --disable-rxm --disable-rxd
 make -j install
+```
+```
+# example of 1 node providers
+jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/build/libfabric/util/fi_info
 ```
 ### #HPX (release, benchmarking)
 ```
