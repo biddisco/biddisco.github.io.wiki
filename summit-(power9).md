@@ -4,7 +4,6 @@
 # setup versions we will use
 GCC_version=9.1.0
 CMAKE_version=3.15.2
-MPI_version=7.7.2
 
 # Versions
 INSTALL_ROOT=$HOME/apps/gcc/$GCC_version
