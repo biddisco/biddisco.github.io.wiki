@@ -25,7 +25,7 @@ module unload PrgEnv-cray
 module load   PrgEnv-gnu
 #
 module unload gcc
-module load   gcc/7.3.0
+module load   gcc/$GCC_version
 module unload cray-libsci
 module unload cray-mpich
 module load   cray-mpich/$MPI_version
@@ -33,14 +33,15 @@ module load   daint-gpu
 module load   CMake/$CMAKE_version
 module load   cudatoolkit/9.2.148_3.19-6.0.7.1_2.1__g3d9acc8
 
-# MKL, Vampir, Papi, etc
-#module load intel
-#module load  papi
+# Optional MKL, Vampir, Papi, etc
+# module load intel
+# module load  papi
 
-#
+# Make sure compiler is detected well
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
-#
+
+# flags we want CMake and configure to pick up
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
 export LDFLAGS="-dynamic"
