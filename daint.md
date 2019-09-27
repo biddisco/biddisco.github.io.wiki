@@ -60,7 +60,6 @@ export BLD=/apps/daint/UES/biddisco/build
 alias cds='cd $SCRATCH'
 alias cdc='cd $SRC'
 alias cdb='cd $BLD'
-
 ```
 
 ### #Boost
@@ -98,6 +97,7 @@ cd jemalloc-$JEMALLOC_VER
 ./configure --prefix=$INSTALL_ROOT/jemalloc/$JEMALLOC_VER
 make -j8 -k install
 ```
+
 ### tcmalloc
 ```
 ./configure --prefix=$INSTALL_ROOT/gperftools --enable-minimal
@@ -131,6 +131,7 @@ cd papi-${PAPI_VER}/src
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
 make -j8 install
 ```
+
 ### #Vc
 ```
 cdc
