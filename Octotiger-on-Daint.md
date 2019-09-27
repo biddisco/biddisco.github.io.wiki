@@ -1,5 +1,3 @@
-# Octotiger on Daint
-
 ## prerequisites
 ```
 GCC_version=7.3.0
