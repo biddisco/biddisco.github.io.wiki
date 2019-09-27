@@ -120,7 +120,7 @@ cmake \
 # for build dir -DHPX_DIR=$BLD/hpx-master-release/lib/cmake/HPX/
 # for install dir -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/
 cmake \
-     -DCMAKE_PREFIX_PATH=${INSTALL_ROOT}/octotiger \
+     -DCMAKE_INSTALL_PREFIX=${INSTALL_ROOT}/octotiger \
      -DCMAKE_CXX_FLAGS="$CXXFLAGS -fpermissive" \
      -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS -lz" \
      -DCMAKE_SHARED_LINKER_FLAGS="$LDCXXFLAGS" \
