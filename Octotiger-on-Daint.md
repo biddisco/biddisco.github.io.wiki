@@ -115,24 +115,27 @@ cmake \
 
 ### #Octotiger
 ```
-# make sure you add cmake_policy(SET CMP0074 NEW) to octotiger cmakelists 
+# make sure you add `cmake_policy(SET CMP0074 NEW)` to octotiger cmakelists 
 # and use HDF5_ROOT in cmake invocation
+# for build dir -DHPX_DIR=$BLD/hpx-master-release/lib/cmake/HPX/
+# for install dir -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/
 cmake \
-     -DCMAKE_PREFIX_PATH=${INSTALL_ROOT}/hpx \
+     -DCMAKE_PREFIX_PATH=${INSTALL_ROOT}/octotiger \
      -DCMAKE_CXX_FLAGS="$CXXFLAGS -fpermissive" \
      -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS -lz" \
      -DCMAKE_SHARED_LINKER_FLAGS="$LDCXXFLAGS" \
      -DOCTOTIGER_WITH_CUDA=ON \
      -DCUDA_HOST_COMPILER=/opt/gcc/6.2.0/bin/gcc \
      -DCMAKE_BUILD_TYPE=Release \
-     -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
      -DBOOST_ROOT=$BOOST_ROOT \
-     -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/ \
      -DSilo_DIR=$INSTALL_ROOT/silo \
      -DCMAKE_CUDA_FLAGS="-arch=sm_60 -std=c++14" \
      -DHDF5_ROOT=$INSTALL_ROOT/hdf5/$HDF5_VER \
      -DOCTOTIGER_WITH_BLAST_TEST=OFF \
-     /project/csstaff/biddisco/src/octotiger
+     -DOCTOTIGER_WITH_Vc=ON \
+     -DVc_ROOT=${INSTALL_ROOT}/Vc \
+     -DHPX_DIR=$INSTALL_ROOT/hpx4octotiger-release/lib64/cmake/HPX/ \
+     $SRC/octotiger
 ```
 
 ## #Build settings for HPX/Octotiger Dependencies
