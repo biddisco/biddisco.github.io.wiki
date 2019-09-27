@@ -3,22 +3,22 @@
 ## prerequisites
 ```
 GCC_version=7.3.0
-CMAKE_version=3.12.0
-MPI_version=7.7.2
-
-# Install location
-INSTALL_ROOT=/apps/daint/UES/biddisco/gcc/$GCC_version
+CMAKE_version=3.14.5
+MPI_version=7.7.9
 
 # Versions
-HWLOC_VER=2.0.3
-JEMALLOC_VER=5.1.0
+INSTALL_ROOT=/apps/daint/UES/biddisco/gcc/$GCC_version
+
+HWLOC_VER=2.0.4
+JEMALLOC_VER=5.2.1
 OTF2_VER=2.1.1
-BOOST_VER=1.65.0
-BOOST_SUFFIX=1_65_0
+BOOST_VER=1.68.0
+BOOST_SUFFIX=1_68_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
 PAPI_VER=5.5.1
 VC_VER=1.4.1
-HDF5_VER=1.10.4
+HDF5_VER=1.10.5
+SILO_VER=4.10.2
 
 # Modules
 module unload PrgEnv-cray
@@ -52,8 +52,8 @@ export APEX_PROFILE=1
 export APEX_SCREEN_OUTPUT=1
 
 # defaults for JB
-export SRC=/project/csstaff/biddisco/src/
-export BLD=$SCRATCH/build/
+export SRC=/apps/daint/UES/biddisco/src
+export BLD=/apps/daint/UES/biddisco/build
 
 # Aliases
 alias cds='cd $SCRATCH'
@@ -144,8 +144,10 @@ cmake \
 
 ### #HDF5
 ```
-git clone --branch=hdf5_${HDF5_VER//./_} --depth=1 https://github.com/live-clones/hdf5
-cd hdf5
+cdb
+wget https://github.com/live-clones/hdf5/archive/hdf5-${HDF5_VER//./_}.tar.gz
+tar -xzf hdf5-${HDF5_VER//./_}.tar.gz
+cd hdf5-hdf5-${HDF5_VER//./_}
 mkdir build
 cd build
 cmake \
@@ -157,13 +159,14 @@ cmake \
  -DHDF5_BUILD_CPP_LIB:BOOL=ON \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VER \
  ..
+make -j8 install
 ```
 ### #Silo
 ```
 cdb
-wget http://phys.lsu.edu/~dmarcel/silo-${SILO_VERSION}.tar.gz
-tar -xf silo-4.10.2.tar.gz 
-cd silo-4.10.2/
+wget https://wci.llnl.gov/content/assets/docs/simulation/computer-codes/silo/silo-${SILO_VER}/silo-${SILO_VER}.tar.gz
+tar -xf silo-${SILO_VER}.tar.gz 
+cd silo-${SILO_VER}/
 autoreconf -ifv
 ./configure --prefix=${INSTALL_ROOT}/silo --with-hdf5=$INSTALL_ROOT/hdf5/$HDF5_VER/include,$INSTALL_ROOT/hdf5/$HDF5_VER/lib/ --enable-optimization
 ```
