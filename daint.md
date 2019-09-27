@@ -17,7 +17,7 @@ BOOST_SUFFIX=1_68_0
 BOOST_ROOT=$INSTALL_ROOT/boost/$GCC_version/$BOOST_VER
 PAPI_VER=5.5.1
 VC_VER=1.4.1
-HDF5_VER=1.10.5
+HDF5_VER=1.8.12
 SILO_VER=4.10.2
 
 # Modules
@@ -44,7 +44,7 @@ export CXX=/opt/cray/pe/craype/default/bin/CC
 # flags we want CMake and configure to pick up
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -march=native -mtune=native -ffast-math -std=c++14"
-export LDFLAGS="-dynamic"
+export LDFLAGS="-ldl"
 export LDCXXFLAGS="$LDFLAGS -std=c++14 -latomic"
 
 # Apex output
@@ -157,12 +157,12 @@ cmake \
  -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
  -DALLOW_UNSUPPORTED=ON \
  -DHDF5_ENABLE_PARALLEL:BOOL=ON \
- -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=OFF \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VER \
  ..
 make -j8 install
 ```
-### #Silo
+### #Silo (needs older 1.8.12 version of hdf5 due to H5Pset_fapl_mpiposix link error)
 ```
 cdb
 wget https://wci.llnl.gov/content/assets/docs/simulation/computer-codes/silo/silo-${SILO_VER}/silo-${SILO_VER}.tar.gz
@@ -194,7 +194,7 @@ cmake \
  -DVc_DIR=$INSTALL_ROOT/Vc/lib/cmake/Vc \
  -DLIBFABRIC_ROOT=$INSTALL_ROOT/libfabric \
  -DOTF2_ROOT=$INSTALL_ROOT/otf2/$OTF2_VER \
- -DHPX_WITH_DATAPAR_VC:BOOL=ON \
+ -DHPX_WITH_DATAPAR_VC:BOOL=OFF \
  -DHPX_WITH_HWLOC:BOOL=ON \
  -DHPX_WITH_MALLOC=JEMALLOC \
  -DHPX_WITH_PAPI:BOOL=OFF \
