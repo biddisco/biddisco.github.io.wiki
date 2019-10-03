@@ -49,7 +49,7 @@ wget https://dl.bintray.com/boostorg/release/$BOOST_VER/source/boost_$BOOST_SUFF
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=system threading=multi link=shared variant=debug,release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
+./b2 cxxflags="$CXXFLAGS" --prefix=$BOOST_ROOT --layout=system threading=multi link=shared variant=release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 ### #hwloc
 ```
