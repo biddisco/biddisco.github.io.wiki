@@ -225,3 +225,11 @@ cd silo-${SILO_VER}/
 autoreconf -ifv
 ./configure --prefix=${INSTALL_ROOT}/silo --with-hdf5=$INSTALL_ROOT/hdf5/$HDF5_VER/include,$INSTALL_ROOT/hdf5/$HDF5_VER/lib/ --enable-optimization
 ```
+### #Vc
+```
+cmake
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/Vc \
+  ~/src/Vc 
+```
