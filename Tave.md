@@ -1,7 +1,7 @@
 ```sh
 export LDFLAGS=-dynamic
 export CFLAGS=-fPIC
-export CXXFLAGS=-fPIC
+export CXXFLAGS="-fPIC -std=c++17"
 export CC=/opt/cray/pe/craype/default/bin/cc
 export CXX=/opt/cray/pe/craype/default/bin/CC
 ```
@@ -63,7 +63,7 @@ wget netcologne.dl.sourceforge.net/project/boost/boost/$BOOST_VER/boost_$BOOST_S
 tar -xzf boost_$BOOST_SUFFIX.tar.gz
 cd boost_$BOOST_SUFFIX
 ./bootstrap.sh 
-./b2 cxxflags="-std=c++11 -fPIC" cflags="-fPIC" --prefix=$BOOST_ROOT --layout=versioned threading=multi link=shared variant=release,debug address-model=64 -j8 install
+./b2 cxxflags=$CXXFLAGS cflags=$CFLAGS --prefix=$BOOST_ROOT --layout=system threading=multi link=shared variant=release address-model=64 --without-mpi --without-python --without-graph --without-graph_parallel -j8 install
 ```
 ### #OTF2 (for APEX)
 ```sh
