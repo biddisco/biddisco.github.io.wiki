@@ -117,12 +117,13 @@ make -j install
 ### #hwloc
 ```
 cdb
-wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-$HWLOC_VER.tar.gz
+wget --no-check-certificate https://www.open-mpi.org/software/hwloc/v2.1/downloads/hwloc-$HWLOC_VER.tar.gz
 tar -xzf hwloc-$HWLOC_VER.tar.gz
 cd hwloc-$HWLOC_VER
-export CPPFLAGS='-I/opt/cuda/include'
-export LDFLAGS='-L/opt/cuda/lib64 -L/usr/lib64/nvidia'
-./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER  --enable-cuda
+#export CPPFLAGS='-I/opt/cuda/include'
+#export LDFLAGS='-L/opt/cuda/lib64 -L/usr/lib64/nvidia'
+#./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER  --enable-cuda
+./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER  --disable-cuda --disable-opencl
 make -j8 install
 ```
 
