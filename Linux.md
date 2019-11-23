@@ -127,6 +127,28 @@ cd hwloc-$HWLOC_VER
 make -j8 install
 ```
 
+### #HDF5
+```
+cdb
+wget https://github.com/live-clones/hdf5/archive/hdf5-${HDF5_VER//./_}.tar.gz
+tar -xzf hdf5-${HDF5_VER//./_}.tar.gz
+cd hdf5-hdf5-${HDF5_VER//./_}
+mkdir build
+cd build
+cmake \
+ -DCMAKE_BUILD_TYPE=Release \
+ -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+ -DCMAKE_EXE_LINKER_FLAGS="$LDCXXFLAGS" \
+ -DALLOW_UNSUPPORTED=ON \
+ -DHDF5_ENABLE_PARALLEL:BOOL=ON \
+ -DHDF5_BUILD_CPP_LIB:BOOL=OFF \
+ -DMPI_C_COMPILER=$HOME/apps/mpich/3.3.1/bin/mpicc \
+ -DMPI_CXX_COMPILER=$HOME/apps/mpich/3.3.1/bin/mpicxx \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hdf5/$HDF5_VER \
+ ..
+make -j8 install
+```
+
 ### #jemalloc
 ```
 cdb
