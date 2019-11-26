@@ -72,6 +72,17 @@ cmake \
  -DLAPACK_LIBRARIES="/opt/intel/mkl/lib/intel64/libmkl_core.so;/opt/intel/mkl/lib/intel64/libmkl_sequential.so;/opt/intel/mkl/lib/intel64/libmkl_rt.so" \
  ~/src/magma-2.3.0
 ```
+```
+cmake
+ -DCMAKE_BUILD_TYPE=Release \
+ -DUSE_FORTRAN=OFF \
+ -DCMAKE_CXX_FLAGS="-fPIC -march=native -mtune=native -ffast-math" \
+ -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/magma \
+ -DCUDA_HOST_COMPILER=/usr/bin/gcc-8 \
+ -DMKLROOT=$MKL_ROOT \
+ -DLAPACK_LIBRARIES="$HOME/intel/mkl/lib/intel64/libmkl_core.so;$HOME/intel/mkl/lib/intel64 /libmkl_sequential.so;$HOME/intel/mkl/lib/intel64/libmkl_rt.so" \
+ ..
+```
 ### #DCA++
 ```
 cmake \
