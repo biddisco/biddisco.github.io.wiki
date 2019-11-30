@@ -1,15 +1,12 @@
-###### updated 29/08/2019
-### #environment
-```
+###### updated 29/11/2019
 # setup versions we will use
-GCC_version=9.1.0
-CMAKE_version=3.15.2
+GCC_version=8.1.1
 
 # Versions
 INSTALL_ROOT=$HOME/apps/gcc/$GCC_version
 
 HWLOC_VER=2.0.4
-JEMALLOC_VER=5.1.0
+JEMALLOC_VER=5.2.1
 OTF2_VER=2.1.1
 BOOST_VER=1.68.0
 BOOST_SUFFIX=1_68_0
@@ -18,22 +15,43 @@ PAPI_VER=5.5.1
 VC_VER=1.4.1
 HDF5_VER=1.10.4
 
-module unload gcc 
-module load   gcc/$GCC_version
-module load   cmake/$CMAKE_version
-module load cuda
+export OLCF_MAGMA_ROOT="/gpfs/alpine/cph102/proj-shared/lib/magma-2.5.1-gcc8"
 
-export CC=gcc
+# Modules
+module reset
+module load gcc/$GCC_version
+module load cuda
+module load hdf5
+module load fftw
+module load cmake
+module load netlib-lapack
+module load essl
+module unload boost
+
+# Summit compiler wrapper (if needed)
+alias SUMMIT='export CC=mpicc; export CXX=mpicxx'
+
+# ENV vars
+export  CC=gcc
 export CXX=g++
 export CFLAGS=-fPIC
 export CXXFLAGS="-fPIC -mcpu=power9 -mtune=power9 -ffast-math -std=c++14"
 export LDFLAGS=-dynamic
 export LDCXXFLAGS="$LDFLAGS"
 ```
+# Aliases
+```
+export SRC=$HOME/src
+export BLD=/gpfs/alpine/proj-shared/cph102/biddisco/build
+
+alias cdc='cd $SRC'
+alias cdb='cd $BLD'
+alias cdp='cd $PROJWORK/cph102/biddisco'
+```
 # jsrun : examples of 1 node layout
 ```
+jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs /ccs/home/biddisco/apps/gcc/8.1.1/hwloc/2.0.4/bin/lstopo
 jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/build/libfabric/util/fi_info
-jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/apps/gcc/9.1.0/hwloc/2.0.4/bin/lstopo
 ```
 ### #Boost
 ```
