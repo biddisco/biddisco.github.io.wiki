@@ -26,9 +26,14 @@ module load cuda
 export CC=gcc
 export CXX=g++
 export CFLAGS=-fPIC
-export CXXFLAGS="-fPIC -mcpu=power9 -mtune=power9 -ffast-math -std=c++17"
+export CXXFLAGS="-fPIC -mcpu=power9 -mtune=power9 -ffast-math -std=c++14"
 export LDFLAGS=-dynamic
-export LDCXXFLAGS="$LDFLAGS -std=c++17"
+export LDCXXFLAGS="$LDFLAGS"
+```
+# jsrun : examples of 1 node layout
+```
+jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/build/libfabric/util/fi_info
+jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/apps/gcc/9.1.0/hwloc/2.0.4/bin/lstopo
 ```
 ### #Boost
 ```
@@ -57,10 +62,6 @@ cd hwloc-$HWLOC_VER
 ./configure --prefix=$INSTALL_ROOT/hwloc/$HWLOC_VER 
 make -j8 install
 ```
-```
-# example of 1 node layout
-jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/apps/gcc/9.1.0/hwloc/2.0.4/bin/lstopo
-```
 ### #jemalloc
 ```
 cdb
@@ -82,16 +83,13 @@ $SRC/libfabric/configure --prefix=$INSTALL_ROOT/libfabric --enable-verbs --disab
 make -j install
 ```
 ```
-# example of 1 node providers
-jsrun -n 1 -a 1 -c 42 -r 1 -l CPU-CPU -d cyclic -b rs ~/build/libfabric/util/fi_info
-```
 ### #HPX (release, benchmarking)
 ```
 cmake \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_INSTALL_PREFIX=$INSTALL_ROOT/hpx/ \
- -DHPX_WITH_MAX_CPU_COUNT=168\
- -DHPX_WITH_CXX17=ON \
+ -DHPX_WITH_MAX_CPU_COUNT=256\
+ -DHPX_WITH_CXX14=ON \
  -DCMAKE_CXX_FLAGS=$CXXFLAGS \
  -DCMAKE_EXE_LINKER_FLAGS=-dynamic \
  -DHWLOC_ROOT=$INSTALL_ROOT/hwloc/$HWLOC_VER \
