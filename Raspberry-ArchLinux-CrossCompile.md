@@ -7,17 +7,20 @@ sudo git clone https://github.com/raspberrypi/tools.git pi-tools
 ```
 MY_UID=$(id -u biddisco)
 MY_GID=$(id -g biddisco)
+
+# create dirs for pi paths
 sudo mkdir /lib/arm-linux-gnueabihf
 sudo chown $MY_UID:$MY_GID /lib/arm-linux-gnueabihf/
-# mount remote filesystem
-sshfs pi@pi:/lib/arm-linux-gnueabihf /lib/arm-linux-gnueabihf/
 sudo mkdir /usr/lib/arm-linux-gnueabihf
 sudo chown $MY_UID:$MY_GID /usr/lib/arm-linux-gnueabihf/
-# mount remote filesystem
+mkdir -p $HOME/mnt/pi
+
+# mount remote filesystem in pi paths
+sshfs pi@pi:/lib/arm-linux-gnueabihf /lib/arm-linux-gnueabihf/
 sshfs pi@pi:/usr/lib/arm-linux-gnueabihf /usr/lib/arm-linux-gnueabihf/
-mkdir -p ~/mnt/pi
-sshfs pi@pi:/ ~/mnt/pi
+sshfs pi@pi:/ $HOME/mnt/pi
 ```
+## Compiler flags
 ```
 export CFLAGS="-fPIC"
 export CXXFLAGS="-fPIC -ffast-math -std=c++14"
