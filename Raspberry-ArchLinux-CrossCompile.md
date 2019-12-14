@@ -1,20 +1,29 @@
+## clone pi compiler toolchain
 ```
 cd /opt
 sudo git clone https://github.com/raspberrypi/tools.git pi-tools
 ```
+## configure environment for building
 ```
 MY_UID=$(id -u biddisco)
 MY_GID=$(id -g biddisco)
 sudo mkdir /lib/arm-linux-gnueabihf
 sudo chown $MY_UID:$MY_GID /lib/arm-linux-gnueabihf/
+# mount remote filesystem
 sshfs pi@pi:/lib/arm-linux-gnueabihf /lib/arm-linux-gnueabihf/
 sudo mkdir /usr/lib/arm-linux-gnueabihf
 sudo chown $MY_UID:$MY_GID /usr/lib/arm-linux-gnueabihf/
+# mount remote filesystem
 sshfs pi@pi:/usr/lib/arm-linux-gnueabihf /usr/lib/arm-linux-gnueabihf/
 mkdir -p ~/mnt/pi
 sshfs pi@pi:/ ~/mnt/pi
 ```
-## CMake Toolchain
+```
+export CFLAGS="-fPIC"
+export CXXFLAGS="-fPIC -ffast-math -std=c++14"
+export LDCXXFLAGS=" -std=c++14"
+```
+## CMake Toolchain `pi-toolchain.cmake`
 ```
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_VERSION 1)
@@ -22,22 +31,20 @@ set(CMAKE_LIBRARY_ARCHITECTURE arm-linux-gnueabihf)
 
 set( CMAKE_C_COMPILER   "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc")
 set( CMAKE_CXX_COMPILER "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++")
-#set( CMAKE_C_COMPILER   "/opt/pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-gcc")
-#set( CMAKE_CXX_COMPILER "/opt/pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-g++")
 
 #set( CMAKE_C_COMPILER   "/usr/bin/arm-linux-gnueabihf-gcc")
 #set( CMAKE_CXX_COMPILER "/usr/bin/arm-linux-gnueabihf-g++")
 
 #set(CMAKE_FIND_ROOT_PATH "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/arm-linux-gnueabihf/sysroot/")
-set(CMAKE_FIND_ROOT_PATH "/home/erik/mnt/pi")
+set(CMAKE_FIND_ROOT_PATH "/home/biddisco/mnt/pi")
 
-#set(CMAKE_CXX_FLAGS "-Wl,-rpath-link,/home/erik/mnt/pi/lib/arm-linux/gnueabihf" CACHE STRING "" FORCE)
+#set(CMAKE_CXX_FLAGS "-Wl,-rpath-link,/home/biddisco/mnt/pi/lib/arm-linux/gnueabihf" CACHE STRING "" FORCE)
 
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
-include_directories(/home/erik/mnt/pi/usr/include/arm-linux-gnueabihf/)
+include_directories(/home/biddisco/mnt/pi/usr/include/arm-linux-gnueabihf/)
 ```
 ## Environment
 ```
