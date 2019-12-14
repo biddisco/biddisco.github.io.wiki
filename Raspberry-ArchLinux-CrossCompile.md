@@ -25,6 +25,7 @@ export LDCXXFLAGS=" -std=c++14"
 ```
 ## CMake Toolchain `pi-toolchain.cmake`
 ```
+# Toolchain for raspberry pi
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_VERSION 1)
 set(CMAKE_LIBRARY_ARCHITECTURE arm-linux-gnueabihf)
@@ -32,19 +33,16 @@ set(CMAKE_LIBRARY_ARCHITECTURE arm-linux-gnueabihf)
 set( CMAKE_C_COMPILER   "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc")
 set( CMAKE_CXX_COMPILER "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++")
 
-#set( CMAKE_C_COMPILER   "/usr/bin/arm-linux-gnueabihf-gcc")
-#set( CMAKE_CXX_COMPILER "/usr/bin/arm-linux-gnueabihf-g++")
-
 #set(CMAKE_FIND_ROOT_PATH "/opt/pi-tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/arm-linux-gnueabihf/sysroot/")
-set(CMAKE_FIND_ROOT_PATH "/home/biddisco/mnt/pi")
+set(CMAKE_FIND_ROOT_PATH "$ENV{HOME}/mnt/pi")
 
-#set(CMAKE_CXX_FLAGS "-Wl,-rpath-link,/home/biddisco/mnt/pi/lib/arm-linux/gnueabihf" CACHE STRING "" FORCE)
+#set(CMAKE_CXX_FLAGS "-Wl,-rpath-link,$ENV{HOME}/mnt/pi/lib/arm-linux/gnueabihf" CACHE STRING "" FORCE)
 
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 
-include_directories(/home/biddisco/mnt/pi/usr/include/arm-linux-gnueabihf/)
+include_directories($ENV{HOME}/mnt/pi/usr/include/arm-linux-gnueabihf/)
 ```
 ## Environment
 ```
