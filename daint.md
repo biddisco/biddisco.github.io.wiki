@@ -1,4 +1,4 @@
-# Daint for Octotiger
+# Daint for Octotiger/DCA++
 
 ## prerequisites
 ```
@@ -19,6 +19,7 @@ PAPI_VER=5.5.1
 VC_VER=1.4.1
 HDF5_VER=1.8.12
 SILO_VER=4.10.2
+FFTW_VER=3.3.8
 
 # Modules
 module unload PrgEnv-cray
@@ -31,7 +32,7 @@ module unload cray-mpich
 module load   cray-mpich/$MPI_version
 module load   daint-gpu
 module load   CMake/$CMAKE_version
-module load   cudatoolkit/9.2.148_3.19-6.0.7.1_2.1__g3d9acc8
+module load   cudatoolkit
 
 # Optional MKL, Vampir, Papi, etc
 # module load intel
@@ -129,6 +130,16 @@ wget http://icl.utk.edu/projects/papi/downloads/papi-${PAPI_VER}.tar.gz
 tar -xzf papi-${PAPI_VER}.tar.gz
 cd papi-${PAPI_VER}/src
 ./configure --prefix=$INSTALL_ROOT/papi/$PAPI_VER --enable-shared
+make -j8 install
+```
+
+### #FFTW3 
+```
+cdb
+wget http://www.fftw.org/${FFTW_VER}.tar.gz
+tar -xf fftw-${FFTW_VER}.tar.gz 
+fftw-${FFTW_VER}/
+./configure --prefix=$INSTALL_ROOT/fftw/3.3.8
 make -j8 install
 ```
 
