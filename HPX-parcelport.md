@@ -1,4 +1,27 @@
-### Laptop libfabric SOCKETS testing
+### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
+\# 8 localities using 1 thread each - bind threads to separate pus
+```
+
+```
+
+### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
+\# 2 localities using 4 threads each - node 0 on cores 0-1, node 1 on cores 2-3
+```
+# node 0
+bin/network_storage --hpx:threads=4 --hpx:bind=thread:0-3=numanode:0.core:0-1.pu:0-1 --hpx:print-bind --localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 --hpx:localities=2 --hpx:node=0
+# node 1
+bin/network_storage --hpx:threads=4 --hpx:bind=thread:0-3=numanode:0.core:2-3.pu:0-1 --hpx:print-bind --localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 --hpx:localities=2 --hpx:node=1
+```
+### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
+\# 2 localities using 4 cores each - bind threads on node 0 to pu-0 and node 1 to pu-1 on each core
+```
+# node 0
+bin/network_storage --hpx:threads=4 --hpx:bind=thread:0-3=numanode:0.core:0-3.pu:0 --hpx:print-bind --localMB=16 --transferKB=8 --iterations=128 -Ihpx.parcel.libfabric.enable=1 --hpx:localities=2 --hpx:node=0
+# node 1
+bin/network_storage --hpx:threads=4 --hpx:bind=thread:0-3=numanode:0.core:0-3.pu:1 --hpx:print-bind --localMB=16 --transferKB=8 --iterations=128 -Ihpx.parcel.libfabric.enable=1 --hpx:localities=2 --hpx:node=1
+```
+
+### Laptop: libfabric SOCKETS testing (old, uses tcp parcelport for booting)
 \# 4 cores, 8 pus, bind 2 threads per process to separate cores
 ```
 # agas server 
