@@ -1,7 +1,27 @@
 ### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
+\# 4 localities using 2 threads each - bind threads to separate cores
+```
+# test print out command-line
+for l in {0..3}; do echo "$l : " bin/network_storage --hpx:localities=4 --hpx:node=$l \
+--hpx:threads=2 --hpx:bind=thread:0-1=numanode:0.core:$l.pu:0-1 --hpx:print-bind \
+--localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 ; done
+
+# run 8 jobs on 8 pus (2 pus per core)
+for l in {0..3}; do bin/network_storage --hpx:localities=4 --hpx:node=$l \
+--hpx:threads=2 --hpx:bind=thread:0-1=numanode:0.core:$l.pu:0-1 --hpx:print-bind \
+--localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 & done
+```
 \# 8 localities using 1 thread each - bind threads to separate pus
 ```
+# test print out command-line
+for l in {0..7}; do echo "$l : " bin/network_storage --hpx:localities=8 --hpx:node=$l \
+--hpx:threads=1 --hpx:bind=thread:0=numanode:0.core:$(($l/2)).pu:$(($l%2)) --hpx:print-bind \
+--localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 ; done
 
+# run 8 jobs on 8 pus (2 pus per core)
+for l in {0..7}; do bin/network_storage --hpx:localities=8 --hpx:node=$l \
+--hpx:threads=1 --hpx:bind=thread:0=numanode:0.core:$(($l/2)).pu:$(($l%2)) --hpx:print-bind \
+--localMB=64 --transferKB=1 --iterations=128 -Ihpx.parcel.libfabric.enable=1 & done
 ```
 
 ### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
