@@ -11,6 +11,10 @@ cmd="/home/biddisco/spack/linux-pop20-skylake/gcc-8.4.0/openmpi-3.1.6-y344sa2o3k
 # loop over above command N times and stop when it fails
 tries=1; count=0; for i in `seq 1 $tries`; do echo $i; output=`$cmd `; if [ $? -eq 0 ]; then count=$(($count+1)); else break; fi; done; echo "$count out of $tries completed successfully"
 ```
+enable ptrace
+```
+echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+```
 
 * [[greina x86 gcc]]
 * [[Mac OSX]]
