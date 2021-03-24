@@ -16,6 +16,12 @@ tries=1; count=0; for i in `seq 1 $tries`; do echo $i; output=`$cmd `; if [ $? -
 # enable ptrace
 echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
 ```
+```
+# LOG messages with libfabric
+export UGNI_DEBUG=10
+FI_LOG_LEVEL=info OMP_NUM_THREADS=2 LIBFABRIC_ENDPOINT_TYPE=scalable srun --unbuffered -n 1 /scratch/snx3000/biddisco/ghexbuild/benchmarks/transport/ghex_p2p_pp_ft_avail_mt_libfabric 5 1000000 8
+FI_LOG_LEVEL=debug OMP_NUM_THREADS=2 LIBFABRIC_ENDPOINT_TYPE=scalable srun --unbuffered -n 1 /scratch/snx3000/biddisco/ghexbuild/benchmarks/transport/ghex_p2p_pp_ft_avail_mt_libfabric 5 1000000 8
+```
 
 * [[greina x86 gcc]]
 * [[Mac OSX]]
