@@ -1,5 +1,22 @@
 ### script snippets
 ```
+# debug mpi job by running over and over again with gdb attached until it crashes
+# large fonts = -fn 10x20
+# -e execute ... on start
+# -ex=run : run the process automatically on gdb start  
+# -ex=quit : quit gdb on process exit automatically 
+# -ex='set confirm on' : prompt for quit if there was an error - hit 'n' to debug 
+
+for i in {1..100}; do srun -n 2 xterm -fn 10x20 -e gdb -ex='set confirm on' -ex=run -ex=quit --args bin/mpi_ring_async_executor_test ; done
+```
+```
+# run a job many times, and count fails
+
+tries=100; count=0; for i in `seq 1 $tries`; do echo $i; output=`bin/thing --hpx:queuing=shared-priority 2>&1 > xxx.x`; if [ -z "$output" ]; then count=$(($count+1)); else break; fi; done; echo "$count out of $tries completed successfully"
+
+mpiexec -n 2 --oversubscribe konsole -e gdb -ex='set confirm on' -ex=run -ex=quit --args /home/biddisco/build/ghex/benchmarks/transport/ghex_p2p_bi_ft_avail_mt_libfabric 500000 1 4
+```
+```
 # extract settings from existing cmake build
 cmake -L . > ../build-rma.txt
 # convert to equivalent cmake command line string
