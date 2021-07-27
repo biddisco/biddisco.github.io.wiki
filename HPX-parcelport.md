@@ -1,3 +1,21 @@
+## July 2021 : libfabric over sockets laptop
+### node 0 
+\# use --hpx:node=0 or --hpx:console
+```
+bin/network_storage  \
+  --hpx:node=0 --hpx:localities=2 \
+  -Ihpx.parcel.bootstrap=libfabric -Ihpx.parcel.libfabric.enable=1 -Ihpx.parcel.mpi.enable=0 -Ihpx.parcel.message_handlers=0 \
+  --hpx:threads=1 --localMB=2 --transferKB=1024  
+```
+### node 1..N
+\# use --hpx:worker and hpx:agas=address of node 0
+```
+bin/network_storage \
+  --hpx:agas=127.0.0.1:7910 --hpx:worker --hpx:localities=2 \
+  -Ihpx.parcel.bootstrap=libfabric -Ihpx.parcel.libfabric.enable=1 -Ihpx.parcel.mpi.enable=0 -Ihpx.parcel.message_handlers=0 \
+  --hpx:threads=1 --localMB=2 --transferKB=1024
+```
+
 ### Laptop (8.pus on 4.cores): libfabric SOCKETS testing (libfabric parcelport boot)
 \# 4 localities using 2 threads each - bind threads to separate cores
 ```
