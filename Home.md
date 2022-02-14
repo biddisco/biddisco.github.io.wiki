@@ -19,8 +19,12 @@ mpiexec -n 2 --oversubscribe konsole -e gdb -ex='set confirm on' -ex=run -ex=qui
 ```
 # extract settings from existing cmake build
 cmake -L . > ../build-rma.txt
+
 # convert to equivalent cmake command line string
 grep -E "PARCELPORT|LIBFABRIC|NETWORK" ../build-rma.txt | grep -v _MPI | grep -v " " | sed 's/^/ -D/g' | sed 's/$/ \\/g'
+
+# extract all cache settings
+cmake -L . 2>&1 | grep -A 999 -- "-- Cache values" | grep -v -- "--" | sed 's/^/ -D/g' | tr '\n' ' ' ; echo 
 ```
 ```
 # run valgrind on mpi job and store output for each rank
