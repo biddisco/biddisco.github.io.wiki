@@ -1,3 +1,9 @@
+### pika: Bind mpich to cores on laptop (nearly)
+```
+# 4 cores per thread (8 hwthreads allocated)
+HYDRA_TOPO_DEBUG=1 mpiexec -n 2 -bind-to hwthread:8 bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind --pika:threads=4
+```
+
 ### Debug mpi using xterm, rerun until fail
 ```
 # debug mpi job by running over and over again with gdb attached until it crashes
