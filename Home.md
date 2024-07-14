@@ -1,6 +1,9 @@
 ### pika: Bind mpich to cores on laptop (nearly)
 ```
-# 4 cores per thread (8 hwthreads allocated)
+# openmpi : 4 cores per rank
+mpirun -n 2 --map-by socket:PE=4 /home/biddisco/build/pika-mpi/bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind 
+
+# mpich 4 cores per rank (8 hwthreads allocated)
 HYDRA_TOPO_DEBUG=1 mpiexec -n 2 -bind-to hwthread:8 bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind --pika:threads=4
 ```
 
