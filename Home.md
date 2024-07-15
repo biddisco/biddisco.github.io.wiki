@@ -1,8 +1,26 @@
-### pika: Bind mpich to cores on laptop (nearly)
+### pika: Bind openmpi to cores on laptop
 ```
 # openmpi : 4 cores per rank
-mpirun -n 2 --map-by socket:PE=4 /home/biddisco/build/pika-mpi/bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind 
+mpirun -n 2 --map-by socket:PE=4 --bind-to core /home/biddisco/build/pika-mpi/bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind 
+```
+```
+*******************************************************************************
+MPI rank: 1
+   0: PU L#8(P#8), Core L#4(P#16), Socket L#0(P#0), on pool "default"
+   1: PU L#10(P#10), Core L#5(P#20), Socket L#0(P#0), on pool "default"
+   2: PU L#12(P#12), Core L#6(P#24), Socket L#0(P#0), on pool "default"
+   3: PU L#13(P#13), Core L#7(P#25), Socket L#0(P#0), on pool "default"
+*******************************************************************************
+MPI rank: 0
+   0: PU L#0(P#0), Core L#0(P#0), Socket L#0(P#0), on pool "default"
+   1: PU L#2(P#2), Core L#1(P#4), Socket L#0(P#0), on pool "default"
+   2: PU L#4(P#4), Core L#2(P#8), Socket L#0(P#0), on pool "default"
+   3: PU L#6(P#6), Core L#3(P#12), Socket L#0(P#0), on pool "default"
+CSVData-2, in_flight, 128, ranks, 2, threads, 4, iterations, 5000, rounds, 100, completion_mode, 0, message-size, 64, polling-size, 16, time, 5.702773131, 
+```
 
+### pika: Bind mpich to cores on laptop (nearly)
+```
 # mpich 4 cores per rank (8 hwthreads allocated)
 HYDRA_TOPO_DEBUG=1 mpiexec -n 2 -bind-to hwthread:8 bin/mpi_ring_async_sender_receiver_test --iterations=5000 --rounds=100 --standalone --pika:print-bind --pika:threads=4
 ```
