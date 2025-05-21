@@ -1,3 +1,8 @@
+### OpenMPI enable debugging logs
+```
+ompi_info -a | grep verbose | sed 's/[^"]*\"\([^"]*\)\".*/export OMPI_MCA_\1=9/' | grep export 
+```
+
 ### pika: Bind openmpi to cores on laptop
 ```
 # openmpi : 4 cores per rank
